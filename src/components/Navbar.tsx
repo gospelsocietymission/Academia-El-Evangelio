@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Menu, X, GraduationCap, ChevronRight, MessageCircle, Heart } from 'lucide-react';
+import { BookOpen, Menu, X, GraduationCap, ChevronRight, MessageCircle, Heart, FileText } from 'lucide-react';
 import { INSTITUTION_INFO, buildWhatsAppUrl } from '../data/academyData';
 
 export type NavPage = 'inicio' | 'programas' | 'quienes-somos' | 'facultad' | 'aliados' | 'acuerdo' | 'proyectos' | 'maestrias-srl';
@@ -122,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Donar + WhatsApp + Inscríbete + Mobile hamburger */}
+        {/* Zone 3: Donar + WhatsApp + NOTAS + Mobile hamburger */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           
           {/* Prominent Donar Button */}
@@ -145,13 +145,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>WhatsApp</span>
           </a>
 
-          <button
-            onClick={onOpenEnrollment}
-            className="inline-flex items-center gap-1 px-2.5 sm:px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-[11px] sm:text-xs tracking-wider uppercase shadow-md hover:shadow-amber-500/20 active:scale-95 transition-all whitespace-nowrap cursor-pointer"
+          <a
+            href="https://notas.academiabiblica.net/"
+            target="_blank"
+            rel="noreferrer"
+            title="Ir al portal de Notas"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-[11px] sm:text-xs tracking-wider uppercase shadow-md hover:shadow-amber-500/20 active:scale-95 transition-all whitespace-nowrap"
           >
-            <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            <span>Inscríbete</span>
-          </button>
+            <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <span>NOTAS</span>
+          </a>
 
           {/* Mobile Button */}
           <button
