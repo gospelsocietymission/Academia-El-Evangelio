@@ -167,7 +167,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
 📍 *Lugar:* Nicaragua y El Salvador
 ⏰ *Tiempo de conferencia:* De 8:00 a 10:00 (2 horas)
 🗓️ *Fecha:* Pendiente
-🎓 *Beneficios:* Entrega de Certificado de participación
+🎓 *Beneficios:* Entrega de Certificado de participación. Cada participante recibirá una App de inteligencia artificial para su negocio o ministerio. Valorado en $1,250 dólares.
 💵 *Costo:* Confirmar en la inscripción
 
 ✨ *Detalles de la conferencia:*
@@ -770,11 +770,14 @@ _Enviado desde academiabiblica.net_`;
                     <span className="text-amber-300 font-bold">Pendiente</span>
                   </div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-slate-950/85 border border-emerald-500/30 flex items-center gap-2.5">
-                  <Award className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <div>
+                <div className="p-3.5 rounded-xl bg-slate-950/85 border border-emerald-500/30 flex items-start gap-2.5 sm:col-span-2 lg:col-span-1">
+                  <Award className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <div className="space-y-1">
                     <span className="text-emerald-300 block text-[10px] uppercase tracking-wider font-semibold">Beneficios</span>
-                    <span className="text-white font-bold">Entrega de Certificado de participación</span>
+                    <span className="text-white font-bold block leading-snug">Entrega de Certificado de participación</span>
+                    <span className="text-emerald-200/95 font-medium block leading-snug">
+                      Cada participante recibirá una App de inteligencia artificial para su negocio o ministerio. Valorado en $1,250 dólares.
+                    </span>
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-950/85 border border-amber-500/40 flex items-center justify-between gap-2">
@@ -947,9 +950,16 @@ _Enviado desde academiabiblica.net_`;
                               <span className="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold text-[11px]">
                                 {conf.date}
                               </span>
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
-                                {conf.country}
-                              </span>
+                              <div className="flex items-center gap-1.5">
+                                {conf.status && (
+                                  <span className="px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-[10px] uppercase tracking-wider">
+                                    {conf.status}
+                                  </span>
+                                )}
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
+                                  {conf.country}
+                                </span>
+                              </div>
                             </div>
 
                             <h4 className="font-serif font-bold text-white text-base sm:text-lg leading-snug">

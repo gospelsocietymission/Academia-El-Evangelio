@@ -371,8 +371,8 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
   };
 
   const renderManaguaConference = () => {
-    const waText = `Hola, deseo registrarme para la conferencia "Amando a tu Prójimo como a ti Mismo" con el Pastor José Luis Amézquita (4 al 7 de Febrero, 2027 en Managua, Nicaragua). ¡Quedo atento para apartar mi cupo!`;
-    const shareText = `📖 *Amando a tu Prójimo como a ti Mismo*\n4 al 7 de Febrero, 2027 · Managua, Nicaragua\nConferencia especial con el Pastor José Luis Amézquita (Cornerstone Church, Simi Valley, CA)\n¡Los cupos son limitados! Más información: https://academiabiblica.net`;
+    const waText = `Hola, deseo registrarme para la conferencia "Principios de Liderazgo Ministerial" con el Pastor José Luis Amézquita (4 al 7 de Febrero, 2027 en Managua, Nicaragua). ¡Quedo atento para apartar mi cupo!`;
+    const shareText = `📖 *Principios de Liderazgo Ministerial*\n4 al 7 de Febrero, 2027 · Nicaragua\nConferencia especial con el Pastor José Luis Amézquita (Cornerstone Church, Simi Valley, CA)\n¡Los cupos son limitados! Más información: https://academiabiblica.net`;
 
     return (
       <>
@@ -386,7 +386,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
                 4 al 7 de Febrero, 2027 · Nicaragua
               </span>
               <h2 className="font-serif text-lg sm:text-2xl font-bold text-white truncate">
-                Amando a tu Prójimo como a ti Mismo
+                Principios de Liderazgo Ministerial
               </h2>
             </div>
           </div>
@@ -423,7 +423,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
             <div className="space-y-2 text-center sm:text-left">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
                 <Calendar className="w-3.5 h-3.5" />
-                <span>4 al 7 de Febrero, 2027 · Managua, Nicaragua</span>
+                <span>4 al 7 de Febrero, 2027 · Nicaragua</span>
               </div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
                 Pastor José Luis Amézquita
@@ -441,6 +441,9 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
             </h4>
             <div className="space-y-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
               <p>
+                El carácter del líder es esencial en la misión, por lo que vamos a aprender sobre su integridad, su relación personal con Dios, su filosofía bíblica de ministerio, entre muchos aspectos personales del liderazgo.
+              </p>
+              <p>
                 Tenemos el inmenso honor de recibir al <strong className="text-white">Pastor José Luis Amézquita</strong>, un hombre de Dios con una amplia y fructífera trayectoria ministerial. A lo largo de los años, ha liderado numerosas misiones de Red de Misericordia, dedicando su vida a servir y a enseñarnos con su ejemplo el verdadero significado de amar al prójimo.
               </p>
               <p>
@@ -448,7 +451,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
               </p>
               <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-100">
                 <p>
-                  ¿Alguna vez te has preguntado cómo mejorar tus relaciones? Te invitamos a nuestra próxima conferencia: <strong>"Amando a tu prójimo como a ti mismo"</strong>. Un espacio para reflexionar sobre el amor propio, la empatía y cómo transformar nuestro entorno desde el corazón. <strong>¡Los cupos son limitados! Regístrate hoy mismo.</strong>
+                  Te invitamos a nuestra próxima conferencia: <strong>"Principios de Liderazgo Ministerial"</strong>. Un espacio para aprender sobre integridad, carácter cristiano, fidelidad en el servicio y liderazgo bíblico. <strong>¡Los cupos son limitados! Regístrate hoy mismo.</strong>
                 </p>
               </div>
             </div>
@@ -481,9 +484,14 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
               <BookOpen className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block truncate">
-                20 de Noviembre, 2026 · 9:00 AM · El Salvador
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest truncate">
+                  20 de Noviembre, 2026 · 9:00 AM · El Salvador
+                </span>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+                  Realizada
+                </span>
+              </div>
               <h2 className="font-serif text-lg sm:text-xl font-bold text-white truncate">
                 ¿Cómo nos Llegaron las Sagradas Escrituras en Español?
               </h2>
@@ -635,9 +643,14 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
               <BookOpen className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block truncate">
-                26, 27 y 28 de Noviembre, 2026 · Guatemala
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest truncate">
+                  26, 27 y 28 de Noviembre, 2026 · Guatemala
+                </span>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+                  Realizada
+                </span>
+              </div>
               <h2 className="font-serif text-lg sm:text-xl font-bold text-white truncate">
                 Liderazgo de Jesús: modelo de servicio, relación y propósito
               </h2>
@@ -985,7 +998,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
 📍 *Lugar:* Nicaragua y El Salvador
 ⏰ *Tiempo de conferencia:* De 8:00 a 10:00 (2 horas)
 🗓️ *Fecha:* Pendiente
-🎓 *Beneficios:* Entrega de Certificado de participación
+🎓 *Beneficios:* Entrega de Certificado de participación. Cada participante recibirá una App de inteligencia artificial para su negocio o ministerio. Valorado en $1,250 dólares.
 💵 *Costo:* Confirmar en la inscripción
 
 ✨ *Detalles de la conferencia:*
@@ -1064,8 +1077,15 @@ Ver detalles completos aquí: https://academiabiblica.net/#ia-sabiduria-eterna`;
                 <span className="text-amber-300">Costo: <span className="text-white">Confirmar en la inscripción</span></span>
                 <span className="text-slate-600">·</span>
                 <span className="text-slate-200">Tiempo: De 8:00 a 10:00 (2 horas)</span>
-                <span className="text-slate-600">·</span>
-                <span className="text-emerald-300">Entrega de Certificado de participación</span>
+              </div>
+              <div className="mt-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs space-y-1 text-left">
+                <span className="text-emerald-300 font-bold uppercase tracking-wider text-[10px] block">
+                  Beneficios
+                </span>
+                <p className="text-white font-bold">Entrega de Certificado de participación</p>
+                <p className="text-emerald-200 font-medium">
+                  Cada participante recibirá una App de inteligencia artificial para su negocio o ministerio. Valorado en $1,250 dólares.
+                </p>
               </div>
             </div>
           </div>

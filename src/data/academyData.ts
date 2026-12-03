@@ -516,7 +516,8 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     modality: "Presencial",
     speakers: "Pastor Isaías Martínez",
     description: "Enseñanza histórica sobre el origen, transmisión y traducción de la Biblia al español y la fidelidad textual.",
-    availableSpots: "Invitación de la Asociación de Pastores de San Francisco Gotera"
+    availableSpots: "Invitación de la Asociación de Pastores de San Francisco Gotera",
+    status: "Realizada"
   },
   {
     id: "conf-tacana-liderazgo-nov-2026",
@@ -529,7 +530,8 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     modality: "Presencial",
     speakers: "Pastor Isaías Martínez",
     description: "Conferencia especial sobre el liderazgo de Jesús: modelo de servicio, relación y propósito con sus discípulos en la sede de Cheguate, Tacaná, Guatemala.",
-    availableSpots: "Pastores, líderes y congregaciones"
+    availableSpots: "Pastores, líderes y congregaciones",
+    status: "Realizada"
   },
 
   // DICIEMBRE 2026
@@ -630,8 +632,8 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
   // FEBRERO 2027 (Ordenado cronológicamente)
   {
     id: "conf-managua-feb-2027",
-    title: "Amando a tu Prójimo como a ti Mismo",
-    theme: "Amando a tu prójimo como a ti mismo",
+    title: "Principios de Liderazgo Ministerial",
+    theme: "Principios de Liderazgo Ministerial",
     date: "4 al 7 de Febrero, 2027",
     time: "Jornadas Regionales",
     location: "Managua, Nicaragua",

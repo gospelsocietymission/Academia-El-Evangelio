@@ -40,6 +40,7 @@ export interface ConferenceEvent {
   speakers: string;
   description: string;
   availableSpots: string;
+  status?: string;
 }
 
 export interface PastConferenceEvent {
