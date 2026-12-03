@@ -373,7 +373,7 @@ export const QUIENES_SOMOS_DATA = {
   acreditacion: {
     titulo: "Acreditación de la Academia Bíblica El Evangelio",
     texto: "Dada la naturaleza religiosa de nuestros programas, estos están diseñados específicamente para cumplir con los requisitos ministeriales, basándonos en el principio bíblico: 'Por sus frutos los conoceréis' (Mateo 7:16). Nuestro objetivo principal es formar líderes cuya vida y ministerio reflejen el impacto transformador de su aprendizaje. Contamos con acreditación regional en los países donde operamos, con programas pastorales avalados y reconocidos internacionalmente mediante convenios educativos.",
-    apostilla: "Para facilitar el reconocimiento global, nuestros títulos pueden ser legalizados a través de la Apostilla de La Haya. Este proceso, que consiste en la estampación de un sello único, permite que los documentos emitidos por nuestra Academia sean válidos y aceptados en cualquier país que forme parte de este convenio internacional."
+    apostilla: "Para facilitar el reconocimiento global, nuestros títulos pueden ser legalizados a través de la Apostilla Notarial y consular. Este proceso, que consiste de auténtica notarial demostrando la capacitación libre, sirve para presentar el expediente y permite que los documentos emitidos por nuestra Academia sean válidos y aceptados en cualquier país que forme parte de la red de este convenio internacional."
   },
   credenciales: {
     titulo: "Credenciales: Quienes Hablan por Nosotros",
@@ -772,7 +772,7 @@ export const METHODOLOGY_STEPS = [
     step: "04",
     title: "Acreditación Pastoral con Validez Internacional",
     tagline: "Reconocimiento y solidez académica",
-    description: "Al culminar satisfactoriamente los 12 meses de estudio por correspondencia y las evaluaciones prácticas, el egresado recibe su diploma acreditado con respaldo nacional e internacional y opción de Apostilla de La Haya.",
+    description: "Al culminar satisfactoriamente los 12 meses de estudio por correspondencia y las evaluaciones prácticas, el egresado recibe su diploma acreditado con respaldo nacional e internacional y opción de Apostilla Notarial y consular.",
     metric: "Validez Nacional e Internacional",
     accent: "Acreditación Oficial"
   }
@@ -800,7 +800,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "faq-4",
     question: "¿Qué validez y acreditación tienen los programas?",
-    answer: "Nuestros programas cuentan con certificación pastoral respaldada por declaraciones de instituciones teológicas, sínodos y presbiterios. Los títulos pueden ser legalizados a través de la Apostilla de La Haya para reconocimiento internacional en cualquier país miembro.",
+    answer: "Nuestros programas cuentan con certificación pastoral respaldada por declaraciones de instituciones teológicas, sínodos y presbiterios. Los títulos pueden ser legalizados a través de la Apostilla Notarial y consular mediante auténtica notarial para reconocimiento internacional en cualquier país de la red de este convenio.",
     category: "Acreditación"
   },
   {

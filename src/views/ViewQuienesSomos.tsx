@@ -104,7 +104,7 @@ export const ViewQuienesSomos: React.FC<ViewQuienesSomosProps> = () => {
           </div>
         </div>
 
-        {/* 2. Acreditación de la Academia Bíblica El Evangelio y Apostilla de La Haya */}
+        {/* 2. Acreditación de la Academia Bíblica El Evangelio y Apostilla Notarial */}
         <div className="bg-slate-900 rounded-2xl p-5 sm:p-10 border border-amber-500/30 shadow-xl space-y-6">
           <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
             <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
@@ -125,11 +125,11 @@ export const ViewQuienesSomos: React.FC<ViewQuienesSomosProps> = () => {
               {QUIENES_SOMOS_DATA.acreditacion.texto}
             </p>
 
-            {/* Apostilla de La Haya Highlight Box */}
+            {/* Apostilla Notarial Highlight Box */}
             <div className="p-5 rounded-xl bg-slate-950 border border-amber-500/20 space-y-2">
               <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
                 <Globe className="w-4 h-4 shrink-0" />
-                <span>Legalización Internacional: Apostilla de La Haya</span>
+                <span>Legalización Internacional: Apostilla Notarial</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
                 {QUIENES_SOMOS_DATA.acreditacion.apostilla}
