@@ -13,6 +13,7 @@ import {
   Check,
   FileText,
   Sparkles,
+  Clock,
 } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/academyData';
 
@@ -68,6 +69,18 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
     }
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
+  };
+
+  const handleSharePopup = async (title: string, text: string, url: string) => {
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({ title, text, url });
+        return;
+      } catch {
+        // Fallback to clipboard copy
+      }
+    }
+    await handleCopyText(text);
   };
 
   // Determine modal content based on modalId
@@ -371,8 +384,18 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
   };
 
   const renderManaguaConference = () => {
-    const waText = `Hola, deseo registrarme para la conferencia "Principios de Liderazgo Ministerial" con el Pastor José Luis Amézquita (4 al 7 de Febrero, 2027 en Managua, Nicaragua). ¡Quedo atento para apartar mi cupo!`;
-    const shareText = `📖 *Principios de Liderazgo Ministerial*\n4 al 7 de Febrero, 2027 · Nicaragua\nConferencia especial con el Pastor José Luis Amézquita (Cornerstone Church, Simi Valley, CA)\n¡Los cupos son limitados! Más información: https://academiabiblica.net`;
+    const popupUrl = 'https://academiabiblica.net/#principios-liderazgo-ministerial';
+    const waText = `Hola, deseo registrarme gratis en la conferencia "Principios de Liderazgo Ministerial" con el Pastor José Luis Amézquita (6 de Febrero, 2027 · 9:00 a.m. - 12:00 mediodía en Hotel Holiday Inn, Managua, Nicaragua · incluye almuerzo). ¡Quedo atento para apartar mi cupo!`;
+    const shareText = `📖 *Principios de Liderazgo Ministerial*
+👨‍🏫 *Expositor:* Pastor José Luis Amézquita (Cornerstone Church, Simi Valley, CA)
+🗓️ *Fecha:* 6 de Febrero, 2027 · Nicaragua
+📍 *Lugar:* Hotel Holiday Inn, Managua, Nicaragua
+⏰ *Horario:* 9:00 a.m. - 12:00 mediodía (incluye almuerzo)
+💵 *Costo:* Gratis totalmente
+
+El carácter del líder es esencial en la misión, por lo que vamos a aprender sobre su integridad, su relación personal con Dios y su filosofía bíblica de ministerio.
+
+Ver detalles completos e inscribirse aquí: ${popupUrl}`;
 
     return (
       <>
@@ -383,7 +406,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
             </div>
             <div className="min-w-0">
               <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block truncate">
-                4 al 7 de Febrero, 2027 · Nicaragua
+                6 de Febrero, 2027 · Nicaragua · Gratis totalmente
               </span>
               <h2 className="font-serif text-lg sm:text-2xl font-bold text-white truncate">
                 Principios de Liderazgo Ministerial
@@ -393,11 +416,19 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
 
           <div className="flex items-center gap-2 shrink-0">
             <button
-              onClick={() => handleCopyText(shareText)}
+              type="button"
+              onClick={() =>
+                handleSharePopup(
+                  'Principios de Liderazgo Ministerial — Academia Bíblica El Evangelio',
+                  shareText,
+                  popupUrl
+                )
+              }
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-bold transition-colors cursor-pointer"
+              title="Compartir enlace directo a los detalles de la conferencia"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
-              <span className="hidden sm:inline">{copied ? 'Copiado' : 'Compartir'}</span>
+              <span className="hidden sm:inline">{copied ? '¡Copiado!' : 'Compartir'}</span>
             </button>
             <button
               onClick={onClose}
@@ -423,7 +454,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
             <div className="space-y-2 text-center sm:text-left">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
                 <Calendar className="w-3.5 h-3.5" />
-                <span>4 al 7 de Febrero, 2027 · Nicaragua</span>
+                <span>6 de Febrero, 2027 · Nicaragua</span>
               </div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
                 Pastor José Luis Amézquita
@@ -431,6 +462,57 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
               <p className="text-xs sm:text-sm text-amber-200/90 font-medium">
                 Pastor en Cornerstone Church en Simi Valley, California, USA · Equipping the Church International (ECI)
               </p>
+            </div>
+          </div>
+
+          {/* Key Event Details: Fecha, Lugar, Horario y Costos */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-start gap-3">
+              <Calendar className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  Fecha
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-white">
+                  6 de Febrero, 2027 · Nicaragua
+                </span>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-start gap-3">
+              <MapPin className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  Lugar
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-white">
+                  Hotel Holiday Inn, Managua, Nicaragua
+                </span>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-start gap-3">
+              <Clock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  Horario
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-white">
+                  9:00 a.m. - 12:00 mediodía (incluye almuerzo)
+                </span>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/40 flex items-start gap-3">
+              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block">
+                  Costos
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-white">
+                  Gratis totalmente
+                </span>
+              </div>
             </div>
           </div>
 
@@ -451,22 +533,39 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
               </p>
               <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-100">
                 <p>
-                  Te invitamos a nuestra próxima conferencia: <strong>"Principios de Liderazgo Ministerial"</strong>. Un espacio para aprender sobre integridad, carácter cristiano, fidelidad en el servicio y liderazgo bíblico. <strong>¡Los cupos son limitados! Regístrate hoy mismo.</strong>
+                  Te invitamos a nuestra próxima conferencia: <strong>"Principios de Liderazgo Ministerial"</strong>. Un espacio para aprender sobre integridad, carácter cristiano, fidelidad en el servicio y liderazgo bíblico. <strong>¡Los cupos son limitados! Regístrate hoy mismo (Gratis totalmente · incluye almuerzo).</strong>
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Registration CTA */}
-          <a
-            href={buildWhatsAppUrl(waText)}
-            target="_blank"
-            rel="noreferrer"
-            className="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all"
-          >
-            <MessageCircle className="w-4 h-4 fill-white" />
-            <span>Inscribirse Ahora (Cupos Limitados)</span>
-          </a>
+          {/* Registration & Share CTAs */}
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a
+              href={buildWhatsAppUrl(waText)}
+              target="_blank"
+              rel="noreferrer"
+              className="flex-1 py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all"
+            >
+              <MessageCircle className="w-4 h-4 fill-white" />
+              <span>Inscribirse Gratis (Cupos Limitados)</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() =>
+                handleSharePopup(
+                  'Principios de Liderazgo Ministerial — Academia Bíblica El Evangelio',
+                  shareText,
+                  popupUrl
+                )
+              }
+              className="py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer shrink-0"
+            >
+              {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
+              <span>{copied ? '¡Enlace Copiado!' : 'Compartir Detalles'}</span>
+            </button>
+          </div>
         </div>
       </>
     );

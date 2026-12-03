@@ -72,9 +72,11 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
   const [isSuccess, setIsSuccess] = useState(false);
   const [confFilter, setConfFilter] = useState<'all' | 'Noviembre 2026' | 'Diciembre 2026' | 'Enero 2027' | 'Febrero 2027'>('all');
   const [isTierraBibliaOpen, setIsTierraBibliaOpen] = useState(() => window.location.hash === '#tierra-de-la-biblia');
-  const [specialModalId, setSpecialModalId] = useState<SpecialConferenceModalId>(() =>
-    window.location.hash === '#ia-sabiduria-eterna' ? 'conf-ia-sabiduria-eterna' : null
-  );
+  const [specialModalId, setSpecialModalId] = useState<SpecialConferenceModalId>(() => {
+    if (window.location.hash === '#ia-sabiduria-eterna') return 'conf-ia-sabiduria-eterna';
+    if (window.location.hash === '#principios-liderazgo-ministerial') return 'conf-managua-feb-2027';
+    return null;
+  });
   const [isHistoriaBibliaOpen, setIsHistoriaBibliaOpen] = useState(false);
   const [sharedCopied, setSharedCopied] = useState(false);
   const [sharedWestminsterCopied, setSharedWestminsterCopied] = useState(false);
@@ -86,6 +88,8 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
         setIsTierraBibliaOpen(true);
       } else if (window.location.hash === '#ia-sabiduria-eterna') {
         setSpecialModalId('conf-ia-sabiduria-eterna');
+      } else if (window.location.hash === '#principios-liderazgo-ministerial') {
+        setSpecialModalId('conf-managua-feb-2027');
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -1237,7 +1241,15 @@ _Enviado desde academiabiblica.net_`;
 
       <ConferenceCourseDetailModal
         modalId={specialModalId}
-        onClose={() => setSpecialModalId(null)}
+        onClose={() => {
+          setSpecialModalId(null);
+          if (
+            window.location.hash === '#principios-liderazgo-ministerial' ||
+            window.location.hash === '#ia-sabiduria-eterna'
+          ) {
+            window.history.replaceState(null, '', '#inicio');
+          }
+        }}
       />
 
       <HistoriaBibliaRequestModal
