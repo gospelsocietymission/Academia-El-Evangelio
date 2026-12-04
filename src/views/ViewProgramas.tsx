@@ -80,7 +80,7 @@ export const ViewProgramas: React.FC<ViewProgramasProps> = ({
               onClick={onNavigateToMaestriasSrl}
               className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer shrink-0"
             >
-              <span>Ver las Maestrías de SRL</span>
+              <span>Ver la Maestría de SRL</span>
               <ChevronRight className="w-4 h-4 shrink-0" />
             </button>
           </div>

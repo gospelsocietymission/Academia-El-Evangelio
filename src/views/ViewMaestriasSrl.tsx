@@ -10,7 +10,6 @@ import {
   DollarSign,
   FileCheck2,
   GraduationCap,
-  Layers,
   MessageCircle,
   Share2,
 } from 'lucide-react';
@@ -21,173 +20,74 @@ interface ViewMaestriasSrlProps {
   onBackToProgramas: () => void;
 }
 
-type MasterKey = 'macb' | 'maet';
-
 interface StudyPlanCourse {
   area: 'Área Exegética' | 'Área Sistemática' | 'Área Histórica' | 'Área Práctica';
   course: string;
 }
 
-interface SrlMasterProgram {
-  key: MasterKey;
-  acronym: string;
-  title: string;
-  shortTitle: string;
-  semestersLabel: string;
-  creditsLabel: string;
-  coursesCount: number;
-  inscriptionCost: string;
-  courseCost: string;
-  frequencyLabel: string;
-  description: string;
-  objectives: string[];
-  planIntro: string;
-  semesters: { semester: string; courses: StudyPlanCourse[] }[];
-}
-
-const SRL_MASTERS: Record<MasterKey, SrlMasterProgram> = {
-  macb: {
-    key: 'macb',
-    acronym: 'MACB',
-    title: 'Maestría en Artes en Consejería Bíblica',
-    shortTitle: 'Consejería Bíblica',
-    semestersLabel: '4 semestres (aprox. 2 años)',
-    creditsLabel: '60 créditos · 20 cursos',
-    coursesCount: 20,
-    inscriptionCost: '$40 USD',
-    courseCost: '$60 USD',
-    frequencyLabel: 'Una materia cada 7 semanas',
-    description:
-      'Diseñada para proporcionar una comprensión profunda de los principios bíblicos y teológicos que forman la consejería cristiana, integrando la teología reformada y la práctica pastoral para acompañar a creyentes en crisis, matrimonio, familia e iglesia local.',
-    objectives: [
-      'Integrar la teología cristiana reformada con la práctica de la consejería bíblica.',
-      'Abordar crisis personales, familiares, finanzas y desafíos culturales desde las Escrituras.',
-      'Equipar a pastores y consejeros con herramientas éticas, espirituales y prácticas en la iglesia local.',
-    ],
-    planIntro:
-      'Un programa diseñado para abordar las Escrituras desde las principales ramas de la teología y las enseñanzas de los reformadores del siglo XVI, aplicado a la consejería bíblica.',
-    semesters: [
-      {
-        semester: 'Semestre I',
-        courses: [
-          { area: 'Área Exegética', course: 'Introducción a la Apologética' },
-          { area: 'Área Exegética', course: 'Principios de Interpretación Bíblica' },
-          { area: 'Área Exegética', course: 'Introducción a la Teología Sistemática' },
-          { area: 'Área Práctica', course: 'Introducción a la Consejería Bíblica' },
-          { area: 'Área Sistemática', course: 'Introducción a la Antropología' },
-        ],
-      },
-      {
-        semester: 'Semestre II',
-        courses: [
-          { area: 'Área Práctica', course: 'Ética Cristiana' },
-          { area: 'Área Histórica', course: 'Teología del Antiguo Testamento' },
-          { area: 'Área Histórica', course: 'Teología del Nuevo Testamento' },
-          { area: 'Área Sistemática', course: 'Unión con Cristo' },
-          { area: 'Área Práctica', course: 'Consejería en la Iglesia Local' },
-        ],
-      },
-      {
-        semester: 'Semestre III',
-        courses: [
-          { area: 'Área Práctica', course: 'Consejería de Niños y Orientación a Adolescentes' },
-          { area: 'Área Práctica', course: 'Aconsejando en Medio de los Desafíos de la Cultura' },
-          { area: 'Área Práctica', course: 'Consejería Familiar Integral' },
-          { area: 'Área Práctica', course: 'Seminario I' },
-          { area: 'Área Práctica', course: 'Práctica en Consejería' },
-        ],
-      },
-      {
-        semester: 'Semestre IV',
-        courses: [
-          { area: 'Área Práctica', course: 'Consejería en Finanzas' },
-          { area: 'Área Práctica', course: 'Modelos de Fe: Personajes Bíblicos y su Relevancia para la Consejería' },
-          { area: 'Área Práctica', course: 'Aconsejando en Situaciones de Crisis y Manejo de Emociones' },
-          { area: 'Área Práctica', course: 'Seminario II' },
-          { area: 'Área Práctica', course: 'Práctica en Consejería II' },
-        ],
-      },
-    ],
-  },
-  maet: {
-    key: 'maet',
-    acronym: 'MAET',
-    title: 'Maestría en Artes en Estudios Teológicos',
-    shortTitle: 'Estudios Teológicos',
-    semestersLabel: '3 semestres (aprox. 2 años)',
-    creditsLabel: '45 créditos · 15 cursos',
-    coursesCount: 15,
-    inscriptionCost: '$40 USD',
-    courseCost: '$80 USD',
-    frequencyLabel: 'Una materia cada 7 semanas',
-    description:
-      'Formación teológica integral de posgrado orientada a profundizar en las áreas exegética, sistemática, histórica y práctica, brindando bases bíblicas e históricas sólidas para la enseñanza, la predicación expositiva y el liderazgo pastoral.',
-    objectives: [
-      'Fortalecer el dominio hermenéutico y expositivo del Antiguo y Nuevo Testamento.',
-      'Recorrer sistemáticamente las doctrinas centrales de la fe cristiana y la Reforma.',
-      'Potenciar el ministerio pastoral y la predicación expositiva centrada en el Evangelio.',
-    ],
-    planIntro:
-      'Un programa diseñado para abordar las Escrituras desde las principales ramas de la teología y las enseñanzas de los reformadores del siglo XVI.',
-    semesters: [
-      {
-        semester: 'Semestre I',
-        courses: [
-          { area: 'Área Exegética', course: 'Introducción al Antiguo Testamento' },
-          { area: 'Área Exegética', course: 'Introducción al Nuevo Testamento' },
-          { area: 'Área Exegética', course: 'Hermenéutica' },
-          { area: 'Área Sistemática', course: 'Teología Propia' },
-          { area: 'Área Sistemática', course: 'Antropología' },
-        ],
-      },
-      {
-        semester: 'Semestre II',
-        courses: [
-          { area: 'Área Sistemática', course: 'Cristología' },
-          { area: 'Área Histórica', course: 'Historia de la Iglesia Antigua' },
-          { area: 'Área Sistemática', course: 'Soteriología' },
-          { area: 'Área Histórica', course: 'Historia de la Iglesia Medieval' },
-          { area: 'Área Histórica', course: 'Historia de la Reforma Protestante' },
-        ],
-      },
-      {
-        semester: 'Semestre III',
-        courses: [
-          { area: 'Área Histórica', course: 'Teología de la Reforma' },
-          { area: 'Área Sistemática', course: 'Eclesiología' },
-          { area: 'Área Sistemática', course: 'Escatología' },
-          { area: 'Área Práctica', course: 'Teología Pastoral' },
-          { area: 'Área Práctica', course: 'Predicación Expositiva' },
-        ],
-      },
-    ],
-  },
+const MAET_PROGRAM = {
+  acronym: 'MAET',
+  title: 'Maestría en Artes en Estudios Teológicos',
+  semestersLabel: '3 semestres (aprox. 2 años)',
+  creditsLabel: '45 créditos · 15 cursos',
+  inscriptionCost: '$40 USD',
+  monthlyCost: '$47 USD',
+  description:
+    'Formación teológica integral de posgrado orientada a profundizar en las áreas exegética, sistemática, histórica y práctica, brindando bases bíblicas e históricas sólidas para la enseñanza, la predicación expositiva y el liderazgo pastoral.',
+  objectives: [
+    'Fortalecer el dominio hermenéutico y expositivo del Antiguo y Nuevo Testamento.',
+    'Recorrer sistemáticamente las doctrinas centrales de la fe cristiana y la Reforma.',
+    'Potenciar el ministerio pastoral y la predicación expositiva centrada en el Evangelio.',
+  ],
+  planIntro:
+    'Un programa diseñado para abordar las Escrituras desde las principales ramas de la teología y las enseñanzas de los reformadores del siglo XVI.',
+  semesters: [
+    {
+      semester: 'Semestre I',
+      courses: [
+        { area: 'Área Exegética', course: 'Introducción al Antiguo Testamento' },
+        { area: 'Área Exegética', course: 'Introducción al Nuevo Testamento' },
+        { area: 'Área Exegética', course: 'Hermenéutica' },
+        { area: 'Área Sistemática', course: 'Teología Propia' },
+        { area: 'Área Sistemática', course: 'Antropología' },
+      ] as StudyPlanCourse[],
+    },
+    {
+      semester: 'Semestre II',
+      courses: [
+        { area: 'Área Sistemática', course: 'Cristología' },
+        { area: 'Área Histórica', course: 'Historia de la Iglesia Antigua' },
+        { area: 'Área Sistemática', course: 'Soteriología' },
+        { area: 'Área Histórica', course: 'Historia de la Iglesia Medieval' },
+        { area: 'Área Histórica', course: 'Historia de la Reforma Protestante' },
+      ] as StudyPlanCourse[],
+    },
+    {
+      semester: 'Semestre III',
+      courses: [
+        { area: 'Área Histórica', course: 'Teología de la Reforma' },
+        { area: 'Área Sistemática', course: 'Eclesiología' },
+        { area: 'Área Sistemática', course: 'Escatología' },
+        { area: 'Área Práctica', course: 'Teología Pastoral' },
+        { area: 'Área Práctica', course: 'Predicación Expositiva' },
+      ] as StudyPlanCourse[],
+    },
+  ],
 };
 
 const SHARE_URL = 'https://academiabiblica.net/#maestrias-srl';
 
-const SHARE_TEXT = `🎓 *Maestrías de SRL Recomendadas por la Academia Bíblica El Evangelio*
-SRL Sede Semipresencial · Profesores con Doctorados en Teología
+const SHARE_TEXT = `🎓 *Maestría en Artes en Estudios Teológicos — SRL Sede Semipresencial*
+Recomendada por la Academia Bíblica El Evangelio
 
-1) Maestría en Artes en Consejería Bíblica (60 créditos · $40 inscripción / $60 por materia)
-2) Maestría en Artes en Estudios Teológicos (45 créditos · $40 inscripción / $80 por materia)
+Profesores con Doctorados en Teología · 3 semestres (45 créditos · 15 cursos).
+Costos 2027-2028: Inscripción $40 USD (*anual) · Mensual $47 USD.
 
-Consulta requisitos, admisión, costos y planes de estudio completos aquí:
+Consulta requisitos, admisión, costos y plan de estudios completo aquí:
 ${SHARE_URL}`;
 
 export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProgramas }) => {
-  const [selectedMasterKey, setSelectedMasterKey] = useState<MasterKey>('macb');
   const [copied, setCopied] = useState(false);
-
-  const selectedMaster = SRL_MASTERS[selectedMasterKey];
-
-  const handleSelectMaster = (key: MasterKey) => {
-    setSelectedMasterKey(key);
-    const detailEl = document.getElementById('detalle-maestria-srl');
-    if (detailEl) {
-      detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -200,7 +100,7 @@ export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProg
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: 'Maestrías de SRL Recomendadas — Academia Bíblica El Evangelio',
+          title: 'Maestría en Artes en Estudios Teológicos (SRL) — Academia Bíblica El Evangelio',
           text: SHARE_TEXT,
           url: SHARE_URL,
         });
@@ -246,7 +146,7 @@ export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProg
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
           >
             {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
-            <span>{copied ? '¡Enlace Copiado!' : 'Compartir Maestrías SRL'}</span>
+            <span>{copied ? '¡Enlace Copiado!' : 'Compartir Maestría SRL'}</span>
           </button>
         </div>
 
@@ -261,158 +161,74 @@ export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProg
               />
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2.5 flex-1">
               <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest text-amber-400 uppercase">
                 <GraduationCap className="w-4 h-4" />
                 <span>Recomendación de Estudios · Posgrado · SRL Sede Semipresencial</span>
               </div>
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
-                Maestrías de SRL
+                {MAET_PROGRAM.title}
               </h1>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
-                La <strong>Academia Bíblica El Evangelio</strong> recomienda los dos programas de Maestría del <strong>Seminario Reformado Latinoamericano (SRL)</strong> en sede semipresencial, impartidos por <strong>Profesores con Doctorados en Teología</strong>.
+                {MAET_PROGRAM.description}
               </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2 border-t border-slate-800/80 text-xs">
+            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block">
+                Modalidad y Docencia
+              </span>
+              <span className="text-white font-semibold block">SRL Sede Semipresencial</span>
+              <span className="text-amber-300 text-[11px] block">Profesores con Doctorados en Teología</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block">
+                Duración y Créditos
+              </span>
+              <span className="text-white font-semibold block">{MAET_PROGRAM.semestersLabel}</span>
+              <span className="text-amber-300 text-[11px] block">{MAET_PROGRAM.creditsLabel}</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/35 space-y-1">
+              <span className="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold block">
+                Costos 2027-2028
+              </span>
+              <span className="text-white font-semibold block">
+                Inscripción: {MAET_PROGRAM.inscriptionCost} <span className="text-[10px] text-slate-400 font-normal">(*anual)</span>
+              </span>
+              <span className="text-emerald-300 font-bold text-xs block">
+                Mensual: {MAET_PROGRAM.monthlyCost}
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Comparison Cards for the 2 Master's Programs */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {(['macb', 'maet'] as MasterKey[]).map((key) => {
-            const master = SRL_MASTERS[key];
-            const isSelected = selectedMasterKey === key;
-            return (
-              <div
-                key={master.key}
-                className={`rounded-2xl p-6 sm:p-7 border transition-all flex flex-col justify-between space-y-5 ${
-                  isSelected
-                    ? 'bg-slate-900 border-amber-400 shadow-2xl ring-1 ring-amber-400/40'
-                    : 'bg-slate-900/70 border-slate-800 hover:border-amber-500/40 shadow-xl'
-                }`}
-              >
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold uppercase tracking-widest">
-                      {master.acronym} · SRL Sede Semipresencial
-                    </span>
-                    <span className="text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg">
-                      {master.courseCost} USD / materia
-                    </span>
-                  </div>
-
-                  <div>
-                    <h2 className="font-serif text-xl sm:text-2xl font-bold text-white">
-                      {master.title}
-                    </h2>
-                    <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-                      {master.description}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-800 text-xs">
-                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-0.5">
-                      <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block">
-                        Duración y Créditos
-                      </span>
-                      <span className="text-white font-semibold block">{master.semestersLabel}</span>
-                      <span className="text-amber-300 text-[11px] block">{master.creditsLabel}</span>
-                    </div>
-                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-0.5">
-                      <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block">
-                        Costos 2027-2028
-                      </span>
-                      <span className="text-white font-semibold block">
-                        Inscripción: {master.inscriptionCost} <span className="text-[10px] text-slate-400 font-normal">(*anual)</span>
-                      </span>
-                      <span className="text-emerald-300 font-bold text-[11px] block">
-                        Materia: {master.courseCost} ({master.frequencyLabel.toLowerCase()})
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-2 flex flex-col sm:flex-row gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => handleSelectMaster(master.key)}
-                    className={`flex-1 py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 ${
-                      isSelected
-                        ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg'
-                        : 'bg-slate-950 hover:bg-slate-800 text-amber-300 border border-amber-500/40'
-                    }`}
-                  >
-                    <Layers className="w-4 h-4" />
-                    <span>{isSelected ? 'Viendo Plan y Detalles Abajo' : 'Ver Plan de Estudio y Detalles'}</span>
-                  </button>
-
-                  <a
-                    href={buildWhatsAppUrl(
-                      `Hola, deseo recibir orientación de la Academia Bíblica El Evangelio sobre la ${master.title} (${master.acronym}) en SRL Sede Semipresencial.`
-                    )}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow"
-                  >
-                    <MessageCircle className="w-4 h-4 fill-white" />
-                    <span>Consultar</span>
-                  </a>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Detailed Section for Selected Master's Program */}
+        {/* Detailed Section for Maestría en Artes en Estudios Teológicos */}
         <div
           id="detalle-maestria-srl"
           className="bg-slate-900 rounded-3xl border border-slate-800 shadow-2xl overflow-hidden scroll-mt-24"
         >
-          {/* Switcher + Tabs Bar */}
+          {/* Header + Responsive Quick-Jump Links */}
           <div className="bg-slate-950 border-b border-slate-800 p-5 sm:p-7 space-y-5">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-amber-400 block">
-                  Detalles Completos · {selectedMaster.acronym}
+            <div className="space-y-1">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-amber-400 block">
+                Detalles Completos · {MAET_PROGRAM.acronym}
+              </span>
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-white">
+                {MAET_PROGRAM.title}
+              </h2>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300 pt-0.5">
+                <span className="inline-flex items-center gap-1.5 text-amber-200 font-medium">
+                  <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
+                  Profesores con Doctorados en Teología
                 </span>
-                <h2 className="font-serif text-xl sm:text-2xl font-bold text-white">
-                  {selectedMaster.title}
-                </h2>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300 pt-0.5">
-                  <span className="inline-flex items-center gap-1.5 text-amber-200 font-medium">
-                    <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
-                    Profesores con Doctorados en Teología
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-amber-400" />
-                    {selectedMaster.semestersLabel} · {selectedMaster.creditsLabel}
-                  </span>
-                </div>
-              </div>
-
-              {/* Quick Program Switcher */}
-              <div className="grid grid-cols-1 sm:inline-flex gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800 w-full lg:w-auto self-start">
-                <button
-                  type="button"
-                  onClick={() => setSelectedMasterKey('macb')}
-                  className={`px-3.5 py-2.5 sm:py-2 rounded-lg text-xs font-bold transition-all cursor-pointer text-center ${
-                    selectedMasterKey === 'macb'
-                      ? 'bg-amber-500 text-slate-950 shadow'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  Consejería Bíblica ($60)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedMasterKey('maet')}
-                  className={`px-3.5 py-2.5 sm:py-2 rounded-lg text-xs font-bold transition-all cursor-pointer text-center ${
-                    selectedMasterKey === 'maet'
-                      ? 'bg-amber-500 text-slate-950 shadow'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  Estudios Teológicos ($80)
-                </button>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-amber-400" />
+                  {MAET_PROGRAM.semestersLabel} · {MAET_PROGRAM.creditsLabel}
+                </span>
               </div>
             </div>
 
@@ -460,10 +276,10 @@ export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProg
               <div className="space-y-2">
                 <h3 className="font-serif text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                   <BookOpen className="w-5 h-5 text-amber-400 shrink-0" />
-                  <span>Plan de Estudios ({selectedMaster.creditsLabel})</span>
+                  <span>Plan de Estudios ({MAET_PROGRAM.creditsLabel})</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {selectedMaster.planIntro}
+                  {MAET_PROGRAM.planIntro}
                 </p>
               </div>
 
@@ -478,12 +294,8 @@ export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProg
                 ))}
               </div>
 
-              <div
-                className={`grid grid-cols-1 md:grid-cols-2 ${
-                  selectedMaster.semesters.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
-                } gap-4`}
-              >
-                {selectedMaster.semesters.map((sem) => (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {MAET_PROGRAM.semesters.map((sem) => (
                   <div
                     key={sem.semester}
                     className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3"
@@ -518,7 +330,7 @@ export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProg
             <section id="srl-costos" className="space-y-5 pt-8 border-t border-slate-800 scroll-mt-28">
               <h3 className="font-serif text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                 <DollarSign className="w-5 h-5 text-amber-400 shrink-0" />
-                <span>Costos, Aranceles y Becas — {selectedMaster.acronym}</span>
+                <span>Costos, Aranceles y Becas — {MAET_PROGRAM.acronym}</span>
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 El <strong>Seminario Reformado Latinoamericano (SRL)</strong> maneja los aranceles de su programa en sede semipresencial mediante matrícula e inscripción, los cuales se actualizan en cada convocatoria oficial; consúltanos para este dato.
@@ -527,17 +339,17 @@ export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProg
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5">
                   <h4 className="font-serif font-bold text-amber-300 text-base">
-                    Costos Oficiales de 2027-2028 ({selectedMaster.shortTitle})
+                    Costos 2027-2028
                   </h4>
                   <ul className="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
                     <li>
                       <strong>Montos vigentes en dólares estadounidenses (USD).</strong>
                     </li>
                     <li>
-                      • <strong>Inscripción:</strong> {selectedMaster.inscriptionCost} <em>(*una vez anual)</em>.
+                      • <strong>Inscripción:</strong> {MAET_PROGRAM.inscriptionCost} <em>(*anual)</em>
                     </li>
                     <li>
-                      • <strong>Cada curso (materia):</strong> {selectedMaster.courseCost}, se recibe una materia cada 7 semanas.
+                      • <strong>Mensual:</strong> {MAET_PROGRAM.monthlyCost}
                     </li>
                     <li>
                       • Puedes recibirla <strong>presencial o semipresencial</strong>.
@@ -561,7 +373,7 @@ export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProg
               <div className="space-y-3">
                 <h3 className="font-serif text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                   <FileCheck2 className="w-5 h-5 text-amber-400 shrink-0" />
-                  <span>Requisitos de Admisión — {selectedMaster.shortTitle}</span>
+                  <span>Requisitos de Admisión — Estudios Teológicos</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   De acuerdo con los lineamientos del Seminario Reformado Latinoamericano (SRL) para la sede semipresencial de posgrado, el aspirante debe reunir los siguientes requisitos:
@@ -605,7 +417,7 @@ export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProg
                   Objetivos Destacados del Programa
                 </span>
                 <ul className="space-y-1.5 text-xs text-slate-300">
-                  {selectedMaster.objectives.map((obj, idx) => (
+                  {MAET_PROGRAM.objectives.map((obj, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                       <span>{obj}</span>
@@ -626,7 +438,7 @@ export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProg
             <section id="srl-admision" className="space-y-5 pt-8 border-t border-slate-800 scroll-mt-28">
               <h3 className="font-serif text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                 <ClipboardList className="w-5 h-5 text-amber-400 shrink-0" />
-                <span>Pasos de Admisión — {selectedMaster.shortTitle}</span>
+                <span>Pasos de Admisión — Estudios Teológicos</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
@@ -650,7 +462,7 @@ export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProg
                 <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
                   <span className="font-serif font-bold text-amber-400 text-base block">04. Registro en Línea</span>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Completa el formulario oficial de inscripción seleccionando por SRL en la sede semipresencial — {selectedMaster.title}, adjunta los documentos requeridos y acepta las normativas estudiantiles.
+                    Completa el formulario oficial de inscripción seleccionando por SRL en la sede semipresencial — {MAET_PROGRAM.title}, adjunta los documentos requeridos y acepta las normativas estudiantiles.
                   </p>
                 </div>
               </div>
@@ -665,7 +477,7 @@ export const ViewMaestriasSrl: React.FC<ViewMaestriasSrlProps> = ({ onBackToProg
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-center sm:justify-end">
               <a
                 href={buildWhatsAppUrl(
-                  `Hola, deseo recibir orientación de la Academia Bíblica El Evangelio sobre la ${selectedMaster.title} (${selectedMaster.acronym}) en SRL Sede Semipresencial.`
+                  `Hola, deseo recibir orientación de la Academia Bíblica El Evangelio sobre la ${MAET_PROGRAM.title} (${MAET_PROGRAM.acronym}) en SRL Sede Semipresencial.`
                 )}
                 target="_blank"
                 rel="noreferrer"
