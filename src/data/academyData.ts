@@ -971,22 +971,10 @@ export const FIELD_MENTORS: FieldMentor[] = [
     location: "Honorífico Donante de terreno para la Biblioteca y Centro de estudios en Cheguate, Tacaná, Guatemala"
   },
   {
-    id: "m-12",
-    name: "Pastor Edwin Guzmán",
-    role: "Presidente de la Fraternidad de Pastores Ministerio Oasis, Chinandega, Nicaragua",
-    location: "Colaborador de Academia"
-  },
-  {
     id: "m-24",
     name: "Pastor Elías Carbajal",
     role: "Pastor Iglesia Reformada Príncipe de Paz",
     details: "Masaya, Nicaragua",
-    location: "Colaborador de Academia"
-  },
-  {
-    id: "m-16",
-    name: "Pastor Eliezer",
-    role: "Pastor de Iglesia Independiente en Niquivil, Chiapas, México",
     location: "Colaborador de Academia"
   },
   {
