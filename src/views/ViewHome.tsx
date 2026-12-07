@@ -1035,7 +1035,6 @@ _Enviado desde academiabiblica.net_`;
                             </button>
                           ) : (
                             conf.id !== 'conf-nicaragua-reynaldo-enero-2027' &&
-                            conf.id !== 'conf-nicaragua-isaias-enero-2027' &&
                             conf.id !== 'conf-tipitapa-feb-2027' &&
                             conf.id !== 'conf-tacana-guatemala-feb-2027' && (
                               <button

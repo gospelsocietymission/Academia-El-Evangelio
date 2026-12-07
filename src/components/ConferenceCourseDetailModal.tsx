@@ -860,9 +860,14 @@ Ver detalles completos e inscribirse aquí: ${popupUrl}`;
               <BookOpen className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block truncate">
-                5 de Diciembre, 2026 · Nicaragua
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest truncate">
+                  5 de Diciembre, 2026 · Nicaragua
+                </span>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+                  Realizada
+                </span>
+              </div>
               <h2 className="font-serif text-lg sm:text-xl font-bold text-white truncate">
                 La economía y "el presente siglo malo"
               </h2>
@@ -979,9 +984,14 @@ Ver detalles completos e inscribirse aquí: ${popupUrl}`;
               <BookOpen className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block truncate">
-                6 de Diciembre, 2026 · Honduras
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest truncate">
+                  6 de Diciembre, 2026 · Honduras
+                </span>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+                  Realizada
+                </span>
+              </div>
               <h2 className="font-serif text-lg sm:text-xl font-bold text-white truncate">
                 Tal corazón como este — Dr. Richard L. Smith
               </h2>

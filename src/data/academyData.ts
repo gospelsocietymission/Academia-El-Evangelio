@@ -546,7 +546,8 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     modality: "Presencial",
     speakers: "Pastor Isaías Martínez",
     description: "Enseñanza en Tipitapa, Nicaragua sobre el artículo del Dr. Richard Smith del Centro Kyper, Argentina.",
-    availableSpots: "Entrada libre · Materiales PDF gratuitos"
+    availableSpots: "Entrada libre · Materiales PDF gratuitos",
+    status: "Realizada"
   },
   {
     id: "conf-honduras-corazon-dic-2026",
@@ -559,7 +560,8 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     modality: "Presencial",
     speakers: "Pastor Isaías Martínez",
     description: "Enseñanza en Centro Misionero \"Heme aquí, envíame a mí\" sobre la obra del Dr. Richard Smith del Centro Kyper, Argentina.",
-    availableSpots: "Entrada libre · Materiales PDF gratuitos"
+    availableSpots: "Entrada libre · Materiales PDF gratuitos",
+    status: "Realizada"
   },
 
   // ENERO 2027 (Ordenado cronológicamente)
@@ -567,27 +569,14 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     id: "conf-nicaragua-reynaldo-enero-2027",
     title: "Gira Catecismo Menor de Westminster — Occidente",
     theme: "Catecismo Menor de Westminster",
-    date: "1, 2 y 3 de Enero, 2027",
-    time: "01 Ene Corinto · 02 Ene Tonalá · 03 Ene León",
-    location: "Puerto Corinto (01 Ene), Tonalá (02 Ene) y León (03 Ene), Nicaragua",
+    date: "8, 9 y 10 de Enero, 2027",
+    time: "08 Ene Corinto · 09 Ene Tonalá · 10 Ene León",
+    location: "Puerto Corinto (08 Ene), Tonalá (09 Ene) y León (10 Ene), Nicaragua",
     country: "Nicaragua",
     modality: "Presencial",
     speakers: "Pastor Reynaldo Acuña",
-    description: "Serie intensiva por el occidente nicaragüense: 01 de Enero en Puerto Corinto, 02 de Enero en Tonalá y 03 de Enero en León.",
+    description: "Serie intensiva por el occidente nicaragüense: 08 de Enero en Puerto Corinto, 09 de Enero en Tonalá y 10 de Enero en León.",
     availableSpots: "Iglesias y obreros de occidente"
-  },
-  {
-    id: "conf-nicaragua-isaias-enero-2027",
-    title: "Catecismo Menor de Westminster — Nicaragua",
-    theme: "Catecismo Menor de Westminster",
-    date: "2 y 3 de Enero, 2027",
-    time: "02 Enero Chinandega · 03 Enero Tipitapa",
-    location: "Chinandega (02 Ene) y Tipitapa (03 Ene), Nicaragua",
-    country: "Nicaragua",
-    modality: "Presencial",
-    speakers: "Pastor Isaías Martínez",
-    description: "Enseñanza expositiva sobre el Catecismo Menor de Westminster: 02 de Enero en Chinandega y 03 de Enero en Tipitapa.",
-    availableSpots: "Pastores y congregaciones locales"
   },
   {
     id: "conf-ahuachapan-enero-2027",
