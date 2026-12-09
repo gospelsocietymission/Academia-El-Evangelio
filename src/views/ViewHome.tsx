@@ -70,7 +70,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
   });
 
   const [isSuccess, setIsSuccess] = useState(false);
-  const [confFilter, setConfFilter] = useState<'all' | 'Noviembre 2026' | 'Diciembre 2026' | 'Enero 2027' | 'Febrero 2027'>('all');
+  const [confFilter, setConfFilter] = useState<'all' | 'Noviembre 2026' | 'Diciembre 2026' | 'Enero 2027' | 'Febrero 2027' | 'Marzo 2027'>('all');
   const [isTierraBibliaOpen, setIsTierraBibliaOpen] = useState(() => window.location.hash === '#tierra-de-la-biblia');
   const [specialModalId, setSpecialModalId] = useState<SpecialConferenceModalId>(() => {
     if (window.location.hash === '#ia-sabiduria-eterna') return 'conf-ia-sabiduria-eterna';
@@ -885,6 +885,16 @@ _Enviado desde academiabiblica.net_`;
             >
               Febrero 2027
             </button>
+            <button
+              onClick={() => setConfFilter('Marzo 2027')}
+              className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                confFilter === 'Marzo 2027'
+                  ? 'bg-amber-500 text-slate-950 shadow'
+                  : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700'
+              }`}
+            >
+              Marzo 2027
+            </button>
           </div>
 
           {/* Conferences Grouped by Month (zero empty spaces across breakpoints) */}
@@ -896,10 +906,12 @@ _Enviado desde academiabiblica.net_`;
                 const dicItems = filteredConferences.filter((c) => c.date.toLowerCase().includes('diciembre'));
                 const eneroItems = filteredConferences.filter((c) => c.date.toLowerCase().includes('enero'));
                 const febreroItems = filteredConferences.filter((c) => c.date.toLowerCase().includes('febrero'));
+                const marzoItems = filteredConferences.filter((c) => c.date.toLowerCase().includes('marzo'));
                 if (novItems.length) monthSections.push({ label: 'Noviembre 2026', items: novItems });
                 if (dicItems.length) monthSections.push({ label: 'Diciembre 2026', items: dicItems });
                 if (eneroItems.length) monthSections.push({ label: 'Enero 2027', items: eneroItems });
                 if (febreroItems.length) monthSections.push({ label: 'Febrero 2027', items: febreroItems });
+                if (marzoItems.length) monthSections.push({ label: 'Marzo 2027', items: marzoItems });
               } else {
                 monthSections.push({ label: confFilter, items: filteredConferences });
               }

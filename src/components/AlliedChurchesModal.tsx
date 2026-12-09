@@ -47,13 +47,15 @@ const INITIAL_CHURCHES: ChurchEntry[] = [
   { id: 'int-5', name: 'Third Millennium Ministries', location: 'USA', country: 'Internacional' },
   { id: 'int-6', name: 'Chapel Library', location: 'USA', country: 'Internacional' },
   { id: 'int-7', name: 'Iglesia Bíblica Maranatha Lynn', location: 'Mass, USA', country: 'Internacional' },
-  { id: 'int-8', name: 'Equipping the Church International (ECI) by Pastor José Amézquita', location: 'USA', country: 'Internacional' }
+  { id: 'int-8', name: 'Equipping the Church International (ECI) by Pastor José Amézquita', location: 'USA', country: 'Internacional' },
+  { id: 'int-9', name: 'Mission of Harmony medical teams for Honduras.', location: 'USA / Honduras', country: 'Internacional' },
+  { id: 'int-10', name: 'Fishbait medical teams for El Salvador.', location: 'USA / El Salvador', country: 'Internacional' }
 ];
 
 export const AlliedChurchesModal: React.FC<AlliedChurchesModalProps> = ({ isOpen, onClose }) => {
   const [churches, setChurches] = useState<ChurchEntry[]>(() => {
     try {
-      const saved = localStorage.getItem('abe_allied_churches_v3');
+      const saved = localStorage.getItem('abe_allied_churches_v4');
       if (saved) return JSON.parse(saved);
     } catch {}
     return INITIAL_CHURCHES;
@@ -74,7 +76,7 @@ export const AlliedChurchesModal: React.FC<AlliedChurchesModalProps> = ({ isOpen
 
   useEffect(() => {
     try {
-      localStorage.setItem('abe_allied_churches_v3', JSON.stringify(churches));
+      localStorage.setItem('abe_allied_churches_v4', JSON.stringify(churches));
     } catch {}
   }, [churches]);
 

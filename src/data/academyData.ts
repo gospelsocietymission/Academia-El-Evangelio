@@ -107,6 +107,21 @@ export const PHYSICAL_BRANCHES: PhysicalBranch[] = [
 
 export const MISSIONARY_PROJECTS: MissionaryProject[] = [
   {
+    id: "el-crucero-nicaragua",
+    title: "Eco-Well Health El Crucero",
+    location: "El Crucero",
+    country: "Nicaragua",
+    category: "Salud Integral y Adicciones Conductuales",
+    image: "https://images.trvl-media.com/place/553248635974587720/625f08fd-7bb9-47d9-87fa-1c2d6deca7b9.jpg",
+    description: "En Eco-Well Health somos un espacio dedicado al aprendizaje y acompañamiento especializado en adicciones conductuales. Brindamos herramientas prácticas para ayudar a las personas a retomar el control frente a las adicciones a los videojuegos, las redes sociales y las compras impulsivas en internet. Además, contamos con un programa premium enfocado en sanar y superar la codependencia maternal, paternal o conyugal.",
+    missionaryCall: "Buscamos misioneros y consejeros con vocación de acompañamiento espiritual y psicológico-pastoral para apoyar talleres de recuperación, prevención y mentoría a jóvenes y familias afectadas.",
+    needs: [
+      "Consejeros bíblicos y acompañantes espirituales.",
+      "Líderes de talleres para jóvenes y adolescentes.",
+      "Facilitadores en sanidad de relaciones y codependencia."
+    ]
+  },
+  {
     id: "cheguate-tacana-guatemala",
     title: "Centro de Estudios y Biblioteca \"El Evangelio\"",
     location: "Cheguate, Tacaná",
@@ -617,6 +632,19 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     description: "Estudio de la Tierra de la Biblia: Curso I presencial en Cartago y Curso II disponible en videos grabados asincrónicos.",
     availableSpots: "Pastores, líderes y estudiantes"
   },
+  {
+    id: "conf-brigada-mission-of-harmony-enero-2027",
+    title: "Brigada Médica: Mission of Harmony",
+    theme: "Organización de Brigada Médica Misionera",
+    date: "22 al 27 de Enero, 2027",
+    time: "Jornada de Brigada Médica",
+    location: "Honduras (Centro Misionero \"Heme aquí, envíame a mí\") · Santa Rosa de Copán, Honduras",
+    country: "Honduras",
+    modality: "Presencial",
+    speakers: "Mission of Harmony medical teams for Honduras",
+    description: "Mission of Harmony medical teams for Honduras desarrollará en conjunto una brigada médica en Santa Rosa de Copán, Honduras, por lo que los estudiantes del Centro Misionero \"Heme aquí, envíame a mí\" podrán poner en práctica cómo organizar una brigada médica con los médicos de Mission of Harmony.",
+    availableSpots: "Estudiantes del Centro Misionero \"Heme aquí, envíame a mí\""
+  },
 
   // FEBRERO 2027 (Ordenado cronológicamente)
   {
@@ -670,6 +698,21 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     speakers: "Pastor Isaías Martínez",
     description: "Enseñanza histórica sobre el origen, transmisión y traducción de la Biblia al español y la fidelidad textual.",
     availableSpots: "Estudiantes y pastores de Costa Rica"
+  },
+
+  // MARZO 2027 (Ordenado cronológicamente)
+  {
+    id: "conf-brigada-fishbait-marzo-2027",
+    title: "Brigada Médica: Fishbait Medical Teams",
+    theme: "Organización de Brigada Médica con Equipos Extranjeros",
+    date: "8 al 14 de Marzo, 2027",
+    time: "Jornada de Brigada Médica",
+    location: "Ahuachapán, Sonsonate y Cara Sucia, El Salvador",
+    country: "El Salvador",
+    modality: "Presencial",
+    speakers: "Fishbait medical teams for El Salvador",
+    description: "Fishbait medical teams for El Salvador desarrollará en conjunto una brigada médica en el occidente de El Salvador (Ahuachapán, Sonsonate, Cara Sucia), por lo que los estudiantes del Centro Misionero \"Heme aquí, envíame a mí\" podrán poner en práctica cómo organizar una brigada médica con equipos extranjeros.",
+    availableSpots: "Estudiantes del Centro Misionero \"Heme aquí, envíame a mí\""
   }
 ];
 
@@ -854,7 +897,9 @@ export const MINISTRY_ALLIES_REGIONS: MinistryAlliesRegion[] = [
       { name: "Third Millennium Ministries", location: "USA" },
       { name: "Chapel Library", location: "USA" },
       { name: "Iglesia Bíblica Maranatha Lynn", location: "Mass, USA" },
-      { name: "Equipping the Church International (ECI) by Pastor José Amézquita", location: "USA" }
+      { name: "Equipping the Church International (ECI) by Pastor José Amézquita", location: "USA" },
+      { name: "Mission of Harmony medical teams for Honduras.", location: "USA / Honduras" },
+      { name: "Fishbait medical teams for El Salvador.", location: "USA / El Salvador" }
     ]
   }
 ];
@@ -1092,6 +1137,20 @@ export const MISSIONARY_REPORTS: import('../types').MissionaryReport[] = [
       "Consolidacion de la red de pastores en comunidades montañosas de San Marcos y Chiapas."
     ],
     prayerNeeds: "Oramos por sabiduria para los maestros itinerantes y por las rutas de transporte en zonas montañosas durante la temporada de lluvias."
+  },
+  {
+    id: "reporte-el-crucero-nicaragua-2026",
+    title: "Reporte de Consejeria: Eco-Well Health El Crucero",
+    date: "Agosto 2026",
+    location: "El Crucero, Nicaragua",
+    author: "Equipo de Consejeria Biblica Pastoral",
+    summary: "Balance de los talleres de orientacion familiar, prevencion de adicciones conductuales y restauracion espiritual para jovenes y matrimonios.",
+    highlights: [
+      "Talleres practicos sobre dominio propio frente a adicciones a videojuegos, redes sociales y compras compulsivas.",
+      "Sesiones de acompañamiento pastoral para sanidad de codependencia familiar y conyugal.",
+      "Distribucion de guias de estudio biblico practico para padres y lideres juveniles."
+    ],
+    prayerNeeds: "Oramos por nuevos consejeros voluntarios dispuestos a dedicar fines de semana al cuidado espiritual de jovenes y familias."
   }
 ];
 
