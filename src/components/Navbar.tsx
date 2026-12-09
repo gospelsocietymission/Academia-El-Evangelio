@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { BookOpen, Menu, X, GraduationCap, ChevronRight, MessageCircle, Heart, FileText } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { BookOpen, Menu, X, GraduationCap, ChevronRight, MessageCircle, Heart, FileText, Globe } from 'lucide-react';
 import { INSTITUTION_INFO, buildWhatsAppUrl } from '../data/academyData';
+import { AppLanguage, getStoredLanguage, initGoogleTranslate, switchAppLanguage } from '../utils/translator';
 
 export type NavPage = 'inicio' | 'programas' | 'quienes-somos' | 'facultad' | 'aliados' | 'acuerdo' | 'proyectos' | 'maestrias-srl';
 
@@ -18,6 +19,17 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenDonation,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [language, setLanguage] = useState<AppLanguage>(() => getStoredLanguage());
+
+  useEffect(() => {
+    initGoogleTranslate();
+  }, []);
+
+  const handleLanguageChange = (lang: AppLanguage) => {
+    if (lang === language) return;
+    setLanguage(lang);
+    switchAppLanguage(lang);
+  };
 
   const navItems: { label: string; page: NavPage }[] = [
     { label: 'Inicio', page: 'inicio' },
@@ -122,9 +134,56 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Donar + WhatsApp + NOTAS + Mobile hamburger */}
+        {/* Zone 3: Idioma + Donar + WhatsApp + NOTAS + Mobile hamburger */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           
+          {/* Language Switcher (ES / EN) - Desktop & Tablet */}
+          <div
+            className="notranslate hidden sm:inline-flex items-center p-0.5 rounded-lg bg-slate-950 border border-slate-700/80 shadow-inner"
+            translate="no"
+            role="group"
+            aria-label="Seleccionar idioma"
+          >
+            <Globe className="w-3.5 h-3.5 text-amber-400 ml-1.5 mr-1 shrink-0" />
+            <button
+              type="button"
+              onClick={() => handleLanguageChange('es')}
+              className={`px-2 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                language === 'es'
+                  ? 'bg-amber-500 text-slate-950 shadow'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+              title="Español"
+            >
+              ES
+            </button>
+            <button
+              type="button"
+              onClick={() => handleLanguageChange('en')}
+              className={`px-2 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                language === 'en'
+                  ? 'bg-amber-500 text-slate-950 shadow'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+              title="English (Auto-Translate)"
+            >
+              EN
+            </button>
+          </div>
+
+          {/* Language Toggle - Compact Mobile */}
+          <button
+            type="button"
+            onClick={() => handleLanguageChange(language === 'es' ? 'en' : 'es')}
+            className="notranslate inline-flex sm:hidden items-center gap-1 px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700/80 text-amber-300 font-bold text-[11px] uppercase tracking-wider active:scale-95 transition-all cursor-pointer"
+            translate="no"
+            title={language === 'es' ? 'Traducir al Inglés' : 'Volver a Español'}
+            aria-label="Cambiar idioma"
+          >
+            <Globe className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <span>{language === 'es' ? 'EN' : 'ES'}</span>
+          </button>
+
           {/* Prominent Donar Button */}
           <button
             onClick={onOpenDonation}
@@ -195,6 +254,37 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <div className="pt-3 border-t border-slate-800 flex flex-col gap-2">
+            {/* Mobile Language Selector */}
+            <div
+              className="notranslate grid grid-cols-2 gap-2 p-1 rounded-lg bg-slate-900 border border-slate-800"
+              translate="no"
+            >
+              <button
+                type="button"
+                onClick={() => handleLanguageChange('es')}
+                className={`flex items-center justify-center gap-1.5 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  language === 'es'
+                    ? 'bg-amber-500 text-slate-950 shadow'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <Globe className="w-3.5 h-3.5" />
+                <span>Español</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleLanguageChange('en')}
+                className={`flex items-center justify-center gap-1.5 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  language === 'en'
+                    ? 'bg-amber-500 text-slate-950 shadow'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <Globe className="w-3.5 h-3.5" />
+                <span>English</span>
+              </button>
+            </div>
+
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
