@@ -218,7 +218,8 @@ Ver detalles completos aquí: ${shareUrl}`;
 
   const filteredConferences = CONFERENCES_DATA.filter((conf) => {
     if (confFilter === 'all') return true;
-    return conf.date.toLowerCase().includes(confFilter.toLowerCase().split(' ')[0]);
+    const [monthWord, yearWord] = confFilter.toLowerCase().split(' ');
+    return conf.date.toLowerCase().includes(monthWord) && (!yearWord || conf.date.includes(yearWord));
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -903,7 +904,7 @@ _Enviado desde academiabiblica.net_`;
               const monthSections: { label: string; items: ConferenceEvent[] }[] = [];
               if (confFilter === 'all') {
                 const novItems = filteredConferences.filter((c) => c.date.toLowerCase().includes('noviembre'));
-                const dicItems = filteredConferences.filter((c) => c.date.toLowerCase().includes('diciembre'));
+                const dicItems = filteredConferences.filter((c) => c.date.toLowerCase().includes('diciembre') && c.date.includes('2026'));
                 const eneroItems = filteredConferences.filter((c) => c.date.toLowerCase().includes('enero'));
                 const febreroItems = filteredConferences.filter((c) => c.date.toLowerCase().includes('febrero'));
                 const marzoItems = filteredConferences.filter((c) => c.date.toLowerCase().includes('marzo'));

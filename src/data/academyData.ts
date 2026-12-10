@@ -584,13 +584,13 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     id: "conf-nicaragua-reynaldo-enero-2027",
     title: "Gira Catecismo Menor de Westminster — Occidente",
     theme: "Catecismo Menor de Westminster",
-    date: "8, 9 y 10 de Enero, 2027",
-    time: "08 Ene Corinto · 09 Ene Tonalá · 10 Ene León",
-    location: "Puerto Corinto (08 Ene), Tonalá (09 Ene) y León (10 Ene), Nicaragua",
+    date: "Serie de enseñanza de Enero a Diciembre 2027",
+    time: "Enseñanza Mensual · Enero a Diciembre 2027",
+    location: "Tonalá, Puerto Morazán y Puerto Corinto, Nicaragua",
     country: "Nicaragua",
     modality: "Presencial",
     speakers: "Pastor Reynaldo Acuña",
-    description: "Serie intensiva por el occidente nicaragüense: 08 de Enero en Puerto Corinto, 09 de Enero en Tonalá y 10 de Enero en León.",
+    description: "Serie intensiva de 12 meses de enseñanza por el occidente nicaragüense en Tonalá, Puerto Morazán y Puerto Corinto.",
     availableSpots: "Iglesias y obreros de occidente"
   },
   {
