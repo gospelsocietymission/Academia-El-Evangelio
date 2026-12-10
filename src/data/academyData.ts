@@ -658,7 +658,8 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     modality: "Presencial",
     speakers: "Pastor José Luis Amézquita (Cornerstone Church, Simi Valley CA, USA)",
     description: "Conferencia especial con el Pastor Amézquita sobre integridad y liderazgo ministerial en el Hotel Holiday Inn, Managua (incluye almuerzo). Entrada totalmente gratis.",
-    availableSpots: "Gratis totalmente · Cupos limitados"
+    availableSpots: "Inscripciones cerradas (cupo lleno)",
+    status: "Inscripciones cerradas (cupo lleno)"
   },
   {
     id: "conf-tipitapa-feb-2027",

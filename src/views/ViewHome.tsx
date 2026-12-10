@@ -968,7 +968,13 @@ _Enviado desde academiabiblica.net_`;
                               </span>
                               <div className="flex items-center gap-1.5">
                                 {conf.status && (
-                                  <span className="px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-[10px] uppercase tracking-wider">
+                                  <span
+                                    className={`px-2.5 py-0.5 rounded font-bold text-[10px] uppercase tracking-wider border ${
+                                      conf.status.toLowerCase().includes('cerrada') || conf.status.toLowerCase().includes('lleno')
+                                        ? 'bg-rose-500/15 border-rose-500/40 text-rose-300'
+                                        : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                                    }`}
+                                  >
                                     {conf.status}
                                   </span>
                                 )}

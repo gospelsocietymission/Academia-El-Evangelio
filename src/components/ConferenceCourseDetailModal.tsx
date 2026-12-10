@@ -385,17 +385,17 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
 
   const renderManaguaConference = () => {
     const popupUrl = 'https://academiabiblica.net/#principios-liderazgo-ministerial';
-    const waText = `Hola, deseo registrarme gratis en la conferencia "Principios de Liderazgo Ministerial" con el Pastor José Luis Amézquita (6 de Febrero, 2027 · 9:00 a.m. - 12:00 mediodía en Hotel Holiday Inn, Managua, Nicaragua · incluye almuerzo). ¡Quedo atento para apartar mi cupo!`;
     const shareText = `📖 *Principios de Liderazgo Ministerial*
 👨‍🏫 *Expositor:* Pastor José Luis Amézquita (Cornerstone Church, Simi Valley, CA)
 🗓️ *Fecha:* 6 de Febrero, 2027 · Nicaragua
 📍 *Lugar:* Hotel Holiday Inn, Managua, Nicaragua
 ⏰ *Horario:* 9:00 a.m. - 12:00 mediodía (incluye almuerzo)
 💵 *Costo:* Gratis totalmente
+📌 *Estado:* Inscripciones cerradas (cupo lleno)
 
 El carácter del líder es esencial en la misión, por lo que vamos a aprender sobre su integridad, su relación personal con Dios y su filosofía bíblica de ministerio.
 
-Ver detalles completos e inscribirse aquí: ${popupUrl}`;
+Ver detalles completos aquí: ${popupUrl}`;
 
     return (
       <>
@@ -405,9 +405,14 @@ Ver detalles completos e inscribirse aquí: ${popupUrl}`;
               <Sparkles className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block truncate">
-                6 de Febrero, 2027 · Nicaragua · Gratis totalmente
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest truncate">
+                  6 de Febrero, 2027 · Nicaragua · Gratis totalmente
+                </span>
+                <span className="px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[10px] font-bold uppercase tracking-wider">
+                  Inscripciones cerradas (cupo lleno)
+                </span>
+              </div>
               <h2 className="font-serif text-lg sm:text-2xl font-bold text-white truncate">
                 Principios de Liderazgo Ministerial
               </h2>
@@ -531,26 +536,16 @@ Ver detalles completos e inscribirse aquí: ${popupUrl}`;
               <p>
                 Escucharlo es una experiencia sumamente valiosa y edificante para el espíritu. En esta ocasión, viaja especialmente desde Simi Valley, California, para compartir con nosotros este hermoso encuentro que sin duda marcará nuestras vidas. <strong className="text-amber-300">¡No te lo puedes perder!</strong>
               </p>
-              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-100">
+              <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-100">
                 <p>
-                  Te invitamos a nuestra próxima conferencia: <strong>"Principios de Liderazgo Ministerial"</strong>. Un espacio para aprender sobre integridad, carácter cristiano, fidelidad en el servicio y liderazgo bíblico. <strong>¡Los cupos son limitados! Regístrate hoy mismo (Gratis totalmente · incluye almuerzo).</strong>
+                  <strong>Inscripciones cerradas (cupo lleno).</strong> Agradecemos a todos los pastores y líderes que confirmaron su asistencia a la conferencia <strong>"Principios de Liderazgo Ministerial"</strong> (Gratis totalmente · incluye almuerzo).
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Registration & Share CTAs */}
-          <div className="flex flex-col sm:flex-row gap-3">
-            <a
-              href={buildWhatsAppUrl(waText)}
-              target="_blank"
-              rel="noreferrer"
-              className="flex-1 py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all"
-            >
-              <MessageCircle className="w-4 h-4 fill-white" />
-              <span>Inscribirse Gratis (Cupos Limitados)</span>
-            </a>
-
+          {/* Share CTA */}
+          <div>
             <button
               type="button"
               onClick={() =>
@@ -560,7 +555,7 @@ Ver detalles completos e inscribirse aquí: ${popupUrl}`;
                   popupUrl
                 )
               }
-              className="py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer shrink-0"
+              className="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer"
             >
               {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
               <span>{copied ? '¡Enlace Copiado!' : 'Compartir Detalles'}</span>
