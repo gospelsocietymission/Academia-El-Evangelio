@@ -1,6 +1,6 @@
 import React from 'react';
-import { X, History, Calendar, MapPin, User, MessageCircle } from 'lucide-react';
-import { PAST_CONFERENCES_DATA, buildWhatsAppUrl } from '../data/academyData';
+import { X, History, MapPin, User, MessageCircle } from 'lucide-react';
+import { CONFERENCES_DATA, PAST_CONFERENCES_DATA, buildWhatsAppUrl } from '../data/academyData';
 
 interface PastConferencesModalProps {
   isOpen: boolean;
@@ -9,6 +9,8 @@ interface PastConferencesModalProps {
 
 export const PastConferencesModal: React.FC<PastConferencesModalProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
+
+  const realizedConferences = CONFERENCES_DATA.filter((c) => c.status === 'Realizada');
 
   return (
     <div
@@ -30,7 +32,7 @@ export const PastConferencesModal: React.FC<PastConferencesModalProps> = ({ isOp
                 Memoria Ministerial (2004 - Presente)
               </span>
               <h2 className="font-serif text-lg sm:text-2xl font-bold text-white">
-                Conferencias Pasadas
+                Conferencias Pasadas y Realizadas
               </h2>
             </div>
           </div>
@@ -45,12 +47,57 @@ export const PastConferencesModal: React.FC<PastConferencesModalProps> = ({ isOp
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
             Desde el año 2004 hasta la fecha, hemos celebrado múltiples conferencias, congresos rurales y seminarios de capacitación pastoral a lo largo de Centroamérica.
           </p>
 
+          {realizedConferences.length > 0 && (
+            <div className="space-y-3">
+              <h3 className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                Conferencias Realizadas (2026)
+              </h3>
+              {realizedConferences.map((conf) => (
+                <div
+                  key={conf.id}
+                  className="p-4 rounded-xl bg-slate-950 border border-emerald-500/25 hover:border-emerald-400/50 transition-colors space-y-2"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold text-xs">
+                        {conf.date}
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-[10px] uppercase">
+                        {conf.status}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                      <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                      <span>{conf.location}</span>
+                    </div>
+                  </div>
+
+                  <h4 className="font-serif font-bold text-white text-sm sm:text-base">
+                    {conf.title}
+                  </h4>
+
+                  <p className="text-xs text-slate-300">
+                    {conf.description}
+                  </p>
+
+                  <div className="flex items-center gap-1.5 text-[11px] text-slate-400 pt-1">
+                    <User className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                    <span>Expositores: {conf.speakers}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
           <div className="space-y-3">
+            <h3 className="text-xs font-bold text-amber-400 uppercase tracking-wider">
+              Trayectoria Histórica (2004 – 2025)
+            </h3>
             {PAST_CONFERENCES_DATA.map((conf) => (
               <div
                 key={conf.id}
@@ -66,9 +113,9 @@ export const PastConferencesModal: React.FC<PastConferencesModalProps> = ({ isOp
                   </div>
                 </div>
 
-                <h3 className="font-serif font-bold text-white text-sm sm:text-base">
+                <h4 className="font-serif font-bold text-white text-sm sm:text-base">
                   {conf.title}
-                </h3>
+                </h4>
 
                 <p className="text-xs text-amber-200/90 italic">
                   Tema: {conf.theme}

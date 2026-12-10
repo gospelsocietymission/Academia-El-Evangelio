@@ -15,7 +15,7 @@ import { DonationModal } from './components/DonationModal';
 import { AlliedChurchesModal } from './components/AlliedChurchesModal';
 import { Toast } from './components/Toast';
 import { ConferenceEvent, EnrollmentSubmission } from './types';
-import { MessageCircle, Heart } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { INSTITUTION_INFO, buildWhatsAppUrl } from './data/academyData';
 
 export default function App() {
@@ -181,27 +181,18 @@ export default function App() {
         onClose={() => setToastMessage(null)}
       />
 
-      {/* Floating Pastoral WhatsApp Button & Donar shortcut */}
-      <aside aria-label="Contacto Rápido" className="fixed bottom-5 left-5 z-40 hidden sm:flex items-center gap-2">
+      {/* Floating Pastoral WhatsApp Button */}
+      <aside aria-label="Contacto Rápido" className="fixed bottom-5 left-5 z-40 hidden sm:flex items-center">
         <a
           href={buildWhatsAppUrl(INSTITUTION_INFO.whatsappText)}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-2xl border border-emerald-400/40 transition-all hover:scale-105 active:scale-95 group"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold shadow-xl border border-emerald-500/30 transition-all hover:scale-105 active:scale-95"
           title={`WhatsApp Pastoral Directo: ${INSTITUTION_INFO.phone}`}
         >
-          <MessageCircle className="w-4 h-4 fill-white text-emerald-600 group-hover:animate-bounce" />
+          <MessageCircle className="w-4 h-4" />
           <span>WhatsApp: {INSTITUTION_INFO.phone}</span>
         </a>
-
-        <button
-          onClick={() => setIsDonationModalOpen(true)}
-          className="flex items-center gap-1.5 px-3 py-2.5 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-bold shadow-2xl border border-rose-400/40 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-          title="Donar al ministerio"
-        >
-          <Heart className="w-3.5 h-3.5 fill-white" />
-          <span className="hidden md:inline">Donar</span>
-        </button>
       </aside>
 
     </div>
