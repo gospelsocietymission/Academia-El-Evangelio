@@ -625,7 +625,7 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     theme: "La Tierra de la Biblia (Curso I Presencial y Curso II Virtual)",
     date: "23 de Enero al 2 de Febrero, 2027",
     time: "Presencial Cartago / Videos Asincrónico",
-    location: "Cartago, Costa Rica y Virtual",
+    location: "Cartago, Costa Rica",
     country: "Costa Rica",
     modality: "Presencial y Virtual",
     speakers: "Dr. Joe Fitzpatrick",
@@ -660,19 +660,6 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     description: "Conferencia especial con el Pastor Amézquita sobre integridad y liderazgo ministerial en el Hotel Holiday Inn, Managua (incluye almuerzo). Entrada totalmente gratis.",
     availableSpots: "Inscripciones cerradas (cupo lleno)",
     status: "Inscripciones cerradas (cupo lleno)"
-  },
-  {
-    id: "conf-tipitapa-feb-2027",
-    title: "Predicación Especial en Tipitapa",
-    theme: "Predicación de la Palabra",
-    date: "7 de Febrero, 2027",
-    time: "9:30 AM",
-    location: "Tipitapa, Nicaragua",
-    country: "Nicaragua",
-    modality: "Presencial",
-    speakers: "Pastor Isaías Martínez",
-    description: "Jornada de predicación bíblica y edificación congregacional en la sede de Tipitapa.",
-    availableSpots: "Entrada libre"
   },
   {
     id: "conf-tacana-guatemala-feb-2027",

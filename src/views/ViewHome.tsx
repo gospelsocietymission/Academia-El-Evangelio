@@ -1035,7 +1035,45 @@ _Enviado desde academiabiblica.net_`;
                                 )}
                               </button>
                             </div>
-                          ) : conf.id === 'conf-gotera-escrituras-nov-2026' || conf.id === 'conf-tacana-liderazgo-nov-2026' || conf.id === 'conf-tipitapa-economia-dic-2026' || conf.id === 'conf-honduras-corazon-dic-2026' || conf.id === 'conf-cartago-israel-feb-2027' || conf.id === 'conf-cartago-escrituras-feb-2027' ? (
+                          ) : conf.id === 'conf-cartago-escrituras-feb-2027' ? (
+                            <div className="space-y-2">
+                              <a
+                                href={`https://wa.me/50688566935?text=${encodeURIComponent('Hola, deseo inscribirme en "¿Cómo nos Llegaron las Sagradas Escrituras en Español?" (14 de Febrero, 2027 en Cartago, Costa Rica) con el Pastor Isaías Martínez.')}`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-lg"
+                              >
+                                <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
+                                <span>Inscribirme WhatsApp (+506 8856 6935)</span>
+                              </a>
+                              <button
+                                onClick={() => setSpecialModalId(conf.id as SpecialConferenceModalId)}
+                                className="w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-lg"
+                              >
+                                <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                                <span>Ver Contenido del Curso</span>
+                              </button>
+                            </div>
+                          ) : conf.id === 'conf-cartago-israel-feb-2027' ? (
+                            <div className="space-y-2">
+                              <a
+                                href={`https://wa.me/50688566935?text=${encodeURIComponent('Hola, deseo inscribirme en el curso "La Tierra de Israel — Costa Rica" (23 de Enero al 2 de Febrero, 2027 en Cartago, Costa Rica) con el Dr. Joe Fitzpatrick.')}`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-lg"
+                              >
+                                <MessageCircle className="w-3.5 h-3.5 fill-white shrink-0" />
+                                <span>Inscribirme WhatsApp (+506 8856 6935)</span>
+                              </a>
+                              <button
+                                onClick={() => setSpecialModalId(conf.id as SpecialConferenceModalId)}
+                                className="w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-lg"
+                              >
+                                <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                                <span>Ver Contenido del Curso</span>
+                              </button>
+                            </div>
+                          ) : conf.id === 'conf-gotera-escrituras-nov-2026' || conf.id === 'conf-tacana-liderazgo-nov-2026' || conf.id === 'conf-tipitapa-economia-dic-2026' || conf.id === 'conf-honduras-corazon-dic-2026' ? (
                             <button
                               onClick={() => setSpecialModalId(conf.id as SpecialConferenceModalId)}
                               className="w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-lg"
@@ -1053,7 +1091,6 @@ _Enviado desde academiabiblica.net_`;
                             </button>
                           ) : (
                             conf.id !== 'conf-nicaragua-reynaldo-enero-2027' &&
-                            conf.id !== 'conf-tipitapa-feb-2027' &&
                             conf.id !== 'conf-tacana-guatemala-feb-2027' && (
                               <button
                                 onClick={() => onRegisterConference(conf)}

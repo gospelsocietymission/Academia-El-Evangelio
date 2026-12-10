@@ -233,13 +233,13 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
             </div>
 
             <a
-              href={buildWhatsAppUrl(waText)}
+              href={`https://wa.me/50688566935?text=${encodeURIComponent(waText)}`}
               target="_blank"
               rel="noreferrer"
               className="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
-              <span>Inscribirse Ahora</span>
+              <span>Inscribirse por WhatsApp (+506 8856 6935)</span>
             </a>
           </div>
         </div>
@@ -369,13 +369,13 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
             </div>
 
             <a
-              href={buildWhatsAppUrl(waText)}
+              href={`https://wa.me/50688566935?text=${encodeURIComponent(waText)}`}
               target="_blank"
               rel="noreferrer"
               className="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
-              <span>Inscribirse Ahora</span>
+              <span>Inscribirse por WhatsApp (+506 8856 6935)</span>
             </a>
           </div>
         </div>
