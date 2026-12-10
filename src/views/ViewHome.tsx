@@ -1038,7 +1038,7 @@ _Enviado desde academiabiblica.net_`;
                           ) : conf.id === 'conf-cartago-escrituras-feb-2027' ? (
                             <div className="space-y-2">
                               <a
-                                href={`https://wa.me/50688566935?text=${encodeURIComponent('Hola, deseo inscribirme en "¿Cómo nos Llegaron las Sagradas Escrituras en Español?" (14 de Febrero, 2027 en Cartago, Costa Rica) con el Pastor Isaías Martínez.')}`}
+                                href={`https://wa.me/50688566935?text=${encodeURIComponent('Hola, deseo inscribirme en "¿Cómo nos Llegaron las Sagradas Escrituras en Español?" (14 de Enero, 2027 en Cartago, Costa Rica) con el Pastor Isaías Martínez.')}`}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-lg"

@@ -620,6 +620,19 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     availableSpots: "Estudiantes misioneros y aspirantes"
   },
   {
+    id: "conf-cartago-escrituras-feb-2027",
+    title: "¿Cómo nos Llegaron las Sagradas Escrituras en Español?",
+    theme: "¿Cómo nos llegaron las Sagradas Escrituras en Español?",
+    date: "14 de Enero, 2027",
+    time: "Sesión Especial de Enseñanza",
+    location: "Cartago, Costa Rica",
+    country: "Costa Rica",
+    modality: "Presencial",
+    speakers: "Pastor Isaías Martínez",
+    description: "Enseñanza histórica sobre el origen, transmisión y traducción de la Biblia al español y la fidelidad textual.",
+    availableSpots: "Estudiantes y pastores de Costa Rica"
+  },
+  {
     id: "conf-cartago-israel-feb-2027",
     title: "La Tierra de Israel — Costa Rica",
     theme: "La Tierra de la Biblia (Curso I Presencial y Curso II Virtual)",
@@ -673,19 +686,6 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     speakers: "Hno. Jesús Merino",
     description: "Conferencia especial con el tema 'Amando a mi hermano' en la sede de Cheguate, Tacaná, Guatemala.",
     availableSpots: "Abierto a pastores, estudiantes y congregaciones"
-  },
-  {
-    id: "conf-cartago-escrituras-feb-2027",
-    title: "¿Cómo nos Llegaron las Sagradas Escrituras en Español?",
-    theme: "¿Cómo nos llegaron las Sagradas Escrituras en Español?",
-    date: "14 de Febrero, 2027",
-    time: "Sesión Especial de Enseñanza",
-    location: "Cartago, Costa Rica",
-    country: "Costa Rica",
-    modality: "Presencial",
-    speakers: "Pastor Isaías Martínez",
-    description: "Enseñanza histórica sobre el origen, transmisión y traducción de la Biblia al español y la fidelidad textual.",
-    availableSpots: "Estudiantes y pastores de Costa Rica"
   },
 
   // MARZO 2027 (Ordenado cronológicamente)

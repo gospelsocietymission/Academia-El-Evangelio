@@ -248,8 +248,8 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
   };
 
   const renderEscriturasCostaRica = () => {
-    const waText = `Hola, deseo inscribirme en el curso "¿Cómo nos Llegaron las Sagradas Escrituras en Español?" (14 de Febrero, 2027 en Cartago, Costa Rica).\n\n📖 Material seleccionado: ${escriturasMaterial}\n📍 Sede Presencial: Cartago, Costa Rica\n\nQuedo atento a las indicaciones.`;
-    const shareText = `📖 *¿Cómo nos Llegaron las Sagradas Escrituras en Español?* (14 de Febrero, 2027)\nPastor Isaías Martínez · Cartago, Costa Rica\nAcademia Bíblica El Evangelio\nPDF Online gratuito o documento impreso por $3.\nMás información en: https://academiabiblica.net`;
+    const waText = `Hola, deseo inscribirme en el curso "¿Cómo nos Llegaron las Sagradas Escrituras en Español?" (14 de Enero, 2027 en Cartago, Costa Rica).\n\n📖 Material seleccionado: ${escriturasMaterial}\n📍 Sede Presencial: Cartago, Costa Rica\n\nQuedo atento a las indicaciones.`;
+    const shareText = `📖 *¿Cómo nos Llegaron las Sagradas Escrituras en Español?* (14 de Enero, 2027)\nPastor Isaías Martínez · Cartago, Costa Rica\nAcademia Bíblica El Evangelio\nPDF Online gratuito o documento impreso por $3.\nMás información en: https://academiabiblica.net`;
 
     return (
       <>
@@ -260,7 +260,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
             </div>
             <div className="min-w-0">
               <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block truncate">
-                14 de Febrero, 2027 · Costa Rica
+                14 de Enero, 2027 · Costa Rica
               </span>
               <h2 className="font-serif text-lg sm:text-xl font-bold text-white truncate">
                 ¿Cómo nos Llegaron las Sagradas Escrituras en Español?
@@ -300,7 +300,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
             <div className="space-y-2 text-center sm:text-left">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
                 <Calendar className="w-3.5 h-3.5" />
-                <span>14 de Febrero, 2027 · Cartago, Costa Rica</span>
+                <span>14 de Enero, 2027 · Cartago, Costa Rica</span>
               </div>
               <h3 className="font-serif text-xl font-bold text-white">
                 Pastor Isaías Martínez
