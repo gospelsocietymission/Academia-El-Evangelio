@@ -544,13 +544,70 @@ export const ViewAcuerdoEntendimiento: React.FC<ViewAcuerdoEntendimientoProps> =
                     {renderBlankOrValue(yearLabel, '___')}.
                   </p>
 
-                  <div className="space-y-12">
+                  <div className="space-y-6">
                     <p className="font-sans font-bold text-sm text-slate-900">
                       Firmas:
                     </p>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 pt-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 items-end">
                       <div className="space-y-1.5">
+                        <div className="h-12 flex items-end pb-1">
+                          <svg
+                            viewBox="0 0 175 42"
+                            className="h-11 w-auto text-blue-900"
+                            fill="none"
+                            aria-label="Firma de Pastor Isaías Martínez"
+                          >
+                            <path
+                              d="M10 14 C16 10, 25 8, 30 9.5"
+                              stroke="currentColor"
+                              strokeWidth="1.7"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M21 10 C18 18, 15 26, 12.5 32 C11 35, 16 35, 22 29.5 C25.5 26, 28.5 23, 30.5 25 C32 27, 29 31, 33.5 30 C37.5 29, 40 24, 43 26 C45 28, 42.5 31, 46.5 30 C49.5 29, 51 23.5, 52.5 22 C53.5 25, 52 31, 56.5 30 C60.5 29, 63 24, 66 26 C68 28, 65 31, 69.5 30 C73 29, 75.5 25, 77.5 27 C78.5 29, 75.5 32, 80 30"
+                              stroke="currentColor"
+                              strokeWidth="1.7"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M52 17.5 C53 16.5, 54 16.5, 55 17.5"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M63.5 16.5 C65.5 15, 67.5 14, 69.5 13"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M86 31.5 C88 20, 91 10, 94 12 C96 14, 96 24, 97 28 C99 21.5, 103 11, 106 13 C108 15, 107 25, 108.5 29 C112 27, 115 23, 118 25 C120 27, 118 30, 122.5 29 C126.5 28, 128.5 17, 130.5 14 C131.5 18, 129.5 28, 133.5 29 C137.5 29, 141.5 24, 145.5 26 C148.5 27.5, 146.5 31, 152.5 28 C157 26, 163 24, 169 23"
+                              stroke="currentColor"
+                              strokeWidth="1.7"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M125 19 C129.5 18.2, 134 18, 138 17.5"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M136 14.5 C138 13.2, 140 12.2, 142 11.5"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M14 37.5 C55 34, 105 33, 162 34"
+                              stroke="currentColor"
+                              strokeWidth="1.4"
+                              strokeLinecap="round"
+                            />
+                          </svg>
+                        </div>
                         <div className="border-t-2 border-slate-700 pt-2">
                           <p className="font-bold text-slate-950 text-sm">Por la Academia</p>
                           <p className="text-sm text-slate-800">Pastor Isaías Martínez</p>
@@ -561,6 +618,7 @@ export const ViewAcuerdoEntendimiento: React.FC<ViewAcuerdoEntendimientoProps> =
                       </div>
 
                       <div className="space-y-1.5">
+                        <div className="h-12 hidden sm:block" aria-hidden="true" />
                         <div className="border-t-2 border-slate-700 pt-2">
                           <p className="font-bold text-slate-950 text-sm">
                             Por la Iglesia Aliada / Centro de Capacitación

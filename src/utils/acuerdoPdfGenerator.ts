@@ -25,62 +25,141 @@ interface WordToken {
 function addPageFooter(doc: jsPDF, pageNum: number, totalPages: number) {
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
+  const marginX = 17;
+
   doc.setDrawColor(200, 180, 130);
   doc.setLineWidth(0.3);
-  doc.line(20, pageHeight - 16, pageWidth - 20, pageHeight - 16);
+  doc.line(marginX, pageHeight - 13.5, pageWidth - marginX, pageHeight - 13.5);
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
+  doc.setFontSize(7.8);
   doc.setTextColor(110, 110, 110);
   doc.text(
     'Academia Bíblica El Evangelio · Acuerdo de Entendimiento y Cooperación Ministerial · academiabiblica.net',
-    20,
-    pageHeight - 11
+    marginX,
+    pageHeight - 9
   );
-  doc.text(`Página ${pageNum} de ${totalPages}`, pageWidth - 20, pageHeight - 11, {
+  doc.text(`Página ${pageNum} de ${totalPages}`, pageWidth - marginX, pageHeight - 9, {
     align: 'right',
   });
+}
+
+function drawFounderSignature(doc: jsPDF, originX: number, baselineY: number) {
+  // Renders a crisp vector handwritten ink signature for Pastor Isaías Martínez
+  // Coordinates are designed in a 175 x 42 virtual box and scaled cleanly to ~52 x 12.5 mm
+  const s = 0.295;
+  const topY = baselineY - 12.2;
+  const px = (x: number) => originX + x * s;
+  const py = (y: number) => topY + y * s;
+
+  doc.saveGraphicsState();
+  doc.setDrawColor(25, 55, 130);
+  doc.setLineWidth(0.48);
+
+  // Capital "I" + "saías"
+  doc.moveTo(px(10), py(14));
+  doc.curveTo(px(16), py(10), px(25), py(8), px(30), py(9.5));
+  doc.stroke();
+
+  doc.moveTo(px(21), py(10));
+  doc.curveTo(px(18), py(18), px(15), py(26), px(12.5), py(32));
+  doc.curveTo(px(11), py(35), px(16), py(35), px(22), py(29.5));
+  doc.curveTo(px(25.5), py(26), px(28.5), py(23), px(30.5), py(25));
+  doc.curveTo(px(32), py(27), px(29), py(31), px(33.5), py(30));
+  doc.curveTo(px(37.5), py(29), px(40), py(24), px(43), py(26));
+  doc.curveTo(px(45), py(28), px(42.5), py(31), px(46.5), py(30));
+  doc.curveTo(px(49.5), py(29), px(51), py(23.5), px(52.5), py(22));
+  doc.curveTo(px(53.5), py(25), px(52), py(31), px(56.5), py(30));
+  doc.curveTo(px(60.5), py(29), px(63), py(24), px(66), py(26));
+  doc.curveTo(px(68), py(28), px(65), py(31), px(69.5), py(30));
+  doc.curveTo(px(73), py(29), px(75.5), py(25), px(77.5), py(27));
+  doc.curveTo(px(78.5), py(29), px(75.5), py(32), px(80), py(30));
+  doc.stroke();
+
+  // Accent / dot on "i" and "í"
+  doc.setLineWidth(0.45);
+  doc.moveTo(px(52), py(17.5));
+  doc.curveTo(px(53), py(16.5), px(54), py(16.5), px(55), py(17.5));
+  doc.stroke();
+
+  doc.moveTo(px(63.5), py(16.5));
+  doc.curveTo(px(65.5), py(15), px(67.5), py(14), px(69.5), py(13));
+  doc.stroke();
+
+  // Capital "M" + "artínez"
+  doc.setLineWidth(0.48);
+  doc.moveTo(px(86), py(31.5));
+  doc.curveTo(px(88), py(20), px(91), py(10), px(94), py(12));
+  doc.curveTo(px(96), py(14), px(96), py(24), px(97), py(28));
+  doc.curveTo(px(99), py(21.5), px(103), py(11), px(106), py(13));
+  doc.curveTo(px(108), py(15), px(107), py(25), px(108.5), py(29));
+  doc.curveTo(px(112), py(27), px(115), py(23), px(118), py(25));
+  doc.curveTo(px(120), py(27), px(118), py(30), px(122.5), py(29));
+  doc.curveTo(px(126.5), py(28), px(128.5), py(17), px(130.5), py(14));
+  doc.curveTo(px(131.5), py(18), px(129.5), py(28), px(133.5), py(29));
+  doc.curveTo(px(137.5), py(29), px(141.5), py(24), px(145.5), py(26));
+  doc.curveTo(px(148.5), py(27.5), px(146.5), py(31), px(152.5), py(28));
+  doc.curveTo(px(157), py(26), px(163), py(24), px(169), py(23));
+  doc.stroke();
+
+  // "t" crossbar and "í" acute
+  doc.setLineWidth(0.42);
+  doc.moveTo(px(125), py(19));
+  doc.curveTo(px(129.5), py(18.2), px(134), py(18), px(138), py(17.5));
+  doc.stroke();
+
+  doc.moveTo(px(136), py(14.5));
+  doc.curveTo(px(138), py(13.2), px(140), py(12.2), px(142), py(11.5));
+  doc.stroke();
+
+  // Signature underline flourish
+  doc.setLineWidth(0.4);
+  doc.moveTo(px(14), py(37.5));
+  doc.curveTo(px(55), py(34), px(105), py(33), px(162), py(34));
+  doc.stroke();
+
+  doc.restoreGraphicsState();
 }
 
 function createRichRenderer(doc: jsPDF) {
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
-  const marginX = 20;
+  const marginX = 17;
   const maxWidth = pageWidth - marginX * 2;
-  const topMargin = 22;
-  const bottomMargin = 24;
-  let y = 20;
+  const topMargin = 18;
+  const bottomMargin = 18;
+  let y = 18;
 
   const ensureSpace = (neededHeight: number) => {
     if (y + neededHeight > pageHeight - bottomMargin) {
       doc.addPage();
       y = topMargin;
       doc.setFont('helvetica', 'italic');
-      doc.setFontSize(8);
+      doc.setFontSize(7.8);
       doc.setTextColor(130, 130, 130);
       doc.text(
         'Acuerdo de Entendimiento y Cooperación Ministerial — Academia Bíblica El Evangelio',
         marginX,
-        13
+        11.5
       );
       doc.setDrawColor(217, 119, 6);
       doc.setLineWidth(0.25);
-      doc.line(marginX, 15.5, pageWidth - marginX, 15.5);
+      doc.line(marginX, 13.5, pageWidth - marginX, 13.5);
     }
   };
 
   const renderSectionTitle = (title: string) => {
-    ensureSpace(14);
-    y += 3;
+    ensureSpace(11);
+    y += 1.5;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10.5);
+    doc.setFontSize(9.8);
     doc.setTextColor(15, 23, 42);
     doc.text(title, marginX, y);
-    y += 1.8;
+    y += 1.4;
     doc.setDrawColor(217, 119, 6);
-    doc.setLineWidth(0.5);
+    doc.setLineWidth(0.45);
     doc.line(marginX, y, pageWidth - marginX, y);
-    y += 5;
+    y += 4;
   };
 
   const renderRichParagraph = (
@@ -88,9 +167,9 @@ function createRichRenderer(doc: jsPDF) {
     options?: { indent?: number; fontSize?: number; lineHeight?: number; spaceAfter?: number }
   ) => {
     const indent = options?.indent ?? 0;
-    const fontSize = options?.fontSize ?? 10.5;
-    const lineHeight = options?.lineHeight ?? 5.4;
-    const spaceAfter = options?.spaceAfter ?? 3.5;
+    const fontSize = options?.fontSize ?? 9.6;
+    const lineHeight = options?.lineHeight ?? 4.35;
+    const spaceAfter = options?.spaceAfter ?? 2.2;
     const effectiveWidth = maxWidth - indent;
 
     const tokens: WordToken[] = [];
@@ -153,7 +232,7 @@ function createRichRenderer(doc: jsPDF) {
         if (tok.underline && !/^\s+$/.test(tok.word)) {
           doc.setDrawColor(71, 85, 105);
           doc.setLineWidth(0.25);
-          doc.line(cursorX, y + 0.9, cursorX + tok.width, y + 0.9);
+          doc.line(cursorX, y + 0.8, cursorX + tok.width, y + 0.8);
         }
         cursorX += tok.width;
       }
@@ -164,13 +243,13 @@ function createRichRenderer(doc: jsPDF) {
   };
 
   const renderBullet = (bulletPrefix: string, segments: TextSegment[]) => {
-    const indent = 6;
-    ensureSpace(6);
+    const indent = 5.5;
+    ensureSpace(5);
     doc.setFont('times', 'bold');
-    doc.setFontSize(10.5);
+    doc.setFontSize(9.6);
     doc.setTextColor(180, 83, 9);
-    doc.text(bulletPrefix, marginX + 1.5, y);
-    renderRichParagraph(segments, { indent, spaceAfter: 2.5 });
+    doc.text(bulletPrefix, marginX + 1.2, y);
+    renderRichParagraph(segments, { indent, spaceAfter: 1.5 });
   };
 
   return {
@@ -204,44 +283,44 @@ export function buildAcuerdoPdf(data: AcuerdoFormData): { doc: jsPDF; fileName: 
 
   const r = createRichRenderer(doc);
 
-  // Institutional Top Banner
+  // Institutional Top Banner (compact so full agreement + signatures fits cleanly on 2 pages)
   doc.setFillColor(15, 23, 42);
-  doc.rect(0, 0, r.pageWidth, 34, 'F');
+  doc.rect(0, 0, r.pageWidth, 27, 'F');
   doc.setFillColor(245, 158, 11);
-  doc.rect(0, 34, r.pageWidth, 1.4, 'F');
+  doc.rect(0, 27, r.pageWidth, 1.2, 'F');
 
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9.5);
+  doc.setFontSize(8.8);
   doc.setTextColor(251, 191, 36);
-  doc.text('Academia Bíblica El Evangelio · "Nuestra misión es educar"', r.pageWidth / 2, 11, {
+  doc.text('Academia Bíblica El Evangelio · "Nuestra misión es educar"', r.pageWidth / 2, 8.5, {
     align: 'center',
   });
 
   doc.setFont('times', 'bold');
-  doc.setFontSize(15.5);
+  doc.setFontSize(14.5);
   doc.setTextColor(255, 255, 255);
-  doc.text('Acuerdo de Entendimiento y Cooperación Ministerial', r.pageWidth / 2, 20.5, {
+  doc.text('Acuerdo de Entendimiento y Cooperación Ministerial', r.pageWidth / 2, 16.5, {
     align: 'center',
   });
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
+  doc.setFontSize(8);
   doc.setTextColor(203, 213, 225);
   doc.text(
     'academiabiblica.net  |  WhatsApp: +505 8934-1763  |  gospelsocietymission@gmail.com',
     r.pageWidth / 2,
-    28.5,
+    23,
     { align: 'center' }
   );
 
-  r.setY(45);
+  r.setY(35);
 
   // Entre:
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(10.5);
+  doc.setFontSize(9.8);
   doc.setTextColor(15, 23, 42);
   doc.text('Entre:', r.marginX, r.getY());
-  r.setY(r.getY() + 6);
+  r.setY(r.getY() + 4.8);
 
   r.renderRichParagraph([
     { text: 'Por una parte, ' },
@@ -428,7 +507,7 @@ export function buildAcuerdoPdf(data: AcuerdoFormData): { doc: jsPDF; fileName: 
   ]);
 
   // Closing and signatures
-  r.setY(r.getY() + 2);
+  r.setY(r.getY() + 1);
   r.renderRichParagraph([
     {
       text: 'En señal de conformidad y mutuo acuerdo, las partes firman el presente documento en dos ejemplares del mismo tenor y valor, en la ciudad de ',
@@ -443,51 +522,54 @@ export function buildAcuerdoPdf(data: AcuerdoFormData): { doc: jsPDF; fileName: 
     { text: '.' },
   ]);
 
-  r.ensureSpace(44);
-  r.setY(r.getY() + 4);
+  r.ensureSpace(34);
+  r.setY(r.getY() + 1.5);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(10.5);
+  doc.setFontSize(9.8);
   doc.setTextColor(15, 23, 42);
   doc.text('Firmas:', r.marginX, r.getY());
-  r.setY(r.getY() + 18);
+  r.setY(r.getY() + 14.5);
 
-  const colWidth = 78;
+  const colWidth = 82;
   const leftX = r.marginX;
   const rightX = r.pageWidth - r.marginX - colWidth;
   const lineY = r.getY();
 
+  // Pre-signed handwritten vector signature for Pastor Isaías Martínez
+  drawFounderSignature(doc, leftX + 2, lineY - 0.8);
+
   doc.setDrawColor(51, 65, 85);
-  doc.setLineWidth(0.45);
+  doc.setLineWidth(0.42);
   doc.line(leftX, lineY, leftX + colWidth, lineY);
   doc.line(rightX, lineY, rightX + colWidth, lineY);
 
   // Left signature text
   doc.setFont('times', 'bold');
-  doc.setFontSize(10);
-  doc.setTextColor(15, 23, 42);
-  doc.text('Por la Academia', leftX, lineY + 5);
-  doc.setFont('times', 'normal');
   doc.setFontSize(9.5);
-  doc.text('Pastor Isaías Martínez', leftX, lineY + 10);
+  doc.setTextColor(15, 23, 42);
+  doc.text('Por la Academia', leftX, lineY + 4.5);
+  doc.setFont('times', 'normal');
+  doc.setFontSize(9);
+  doc.text('Pastor Isaías Martínez', leftX, lineY + 9);
   doc.setTextColor(100, 116, 139);
-  doc.setFontSize(8.5);
-  doc.text('Fundador & Director — Academia Bíblica El Evangelio', leftX, lineY + 14.5);
+  doc.setFontSize(8.2);
+  doc.text('Fundador & Director — Academia Bíblica El Evangelio', leftX, lineY + 13);
 
   // Right signature text
   doc.setFont('times', 'bold');
-  doc.setFontSize(10);
-  doc.setTextColor(15, 23, 42);
-  doc.text('Por la Iglesia Aliada / Centro de Capacitación', rightX, lineY + 5);
-  doc.setFont('times', 'normal');
   doc.setFontSize(9.5);
+  doc.setTextColor(15, 23, 42);
+  doc.text('Por la Iglesia Aliada / Centro de Capacitación', rightX, lineY + 4.5);
+  doc.setFont('times', 'normal');
+  doc.setFontSize(9);
   const sigRep = data.representativeName.trim() || 'Nombre y firma del representante';
   const sigEntity = data.entityName.trim() || 'Iglesia / Ministerio / Entidad';
   const repLines = doc.splitTextToSize(sigRep, colWidth);
-  doc.text(repLines, rightX, lineY + 10);
+  doc.text(repLines, rightX, lineY + 9);
   doc.setTextColor(100, 116, 139);
-  doc.setFontSize(8.5);
+  doc.setFontSize(8.2);
   const entLines = doc.splitTextToSize(sigEntity, colWidth);
-  doc.text(entLines, rightX, lineY + 10 + repLines.length * 4.5);
+  doc.text(entLines, rightX, lineY + 9 + repLines.length * 4);
 
   const totalPages = doc.getNumberOfPages();
   for (let p = 1; p <= totalPages; p++) {
