@@ -70,7 +70,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
   });
 
   const [isSuccess, setIsSuccess] = useState(false);
-  const [confFilter, setConfFilter] = useState<'Enero 2027' | 'Febrero 2027' | 'Marzo 2027' | 'all'>('Enero 2027');
+  const [confFilter, setConfFilter] = useState<'all' | 'Enero 2027' | 'Febrero 2027' | 'Marzo 2027'>('all');
   const [showHistoricalPast, setShowHistoricalPast] = useState(false);
   const [isTierraBibliaOpen, setIsTierraBibliaOpen] = useState(() => window.location.hash === '#tierra-de-la-biblia');
   const [specialModalId, setSpecialModalId] = useState<SpecialConferenceModalId>(() => {
@@ -529,8 +529,18 @@ _Enviado desde academiabiblica.net_`;
             </div>
           </div>
 
-          {/* Pestañas de Mes (inicia en Enero 2027 para no saturar con todos los meses a la vez) */}
+          {/* Pestañas de Mes (inicia mostrando Enero a Marzo 2027) */}
           <div className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-stone-100 rounded-xl border border-stone-200">
+            <button
+              onClick={() => setConfFilter('all')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                confFilter === 'all'
+                  ? 'bg-white text-stone-900 shadow-sm'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              Enero – Marzo 2027 ({upcomingConferences.length})
+            </button>
             <button
               onClick={() => setConfFilter('Enero 2027')}
               className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
@@ -560,16 +570,6 @@ _Enviado desde academiabiblica.net_`;
               }`}
             >
               Marzo 2027
-            </button>
-            <button
-              onClick={() => setConfFilter('all')}
-              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
-                confFilter === 'all'
-                  ? 'bg-white text-stone-900 shadow-sm'
-                  : 'text-stone-600 hover:text-stone-900'
-              }`}
-            >
-              Todos ({upcomingConferences.length})
             </button>
           </div>
 
