@@ -30,7 +30,6 @@ const INITIAL_CHURCHES: ChurchEntry[] = [
 
   // Nicaragua
   { id: 'ni-1', name: 'Iglesias Presbiterianas Reformadas de Nicaragua', location: 'Nicaragua', country: 'Nicaragua' },
-  { id: 'ni-2', name: 'Confraternidad Pastoral Ministerio Oasis', location: 'Chinandega, Nicaragua', country: 'Nicaragua' },
 
   // Honduras
   { id: 'hn-1', name: 'Iglesia Bíblica Gracia sin Fin', location: 'Tegucigalpa, Honduras', country: 'Honduras' },
@@ -55,7 +54,7 @@ const INITIAL_CHURCHES: ChurchEntry[] = [
 export const AlliedChurchesModal: React.FC<AlliedChurchesModalProps> = ({ isOpen, onClose }) => {
   const [churches, setChurches] = useState<ChurchEntry[]>(() => {
     try {
-      const saved = localStorage.getItem('abe_allied_churches_v4');
+      const saved = localStorage.getItem('abe_allied_churches_v5');
       if (saved) return JSON.parse(saved);
     } catch {}
     return INITIAL_CHURCHES;
@@ -76,7 +75,7 @@ export const AlliedChurchesModal: React.FC<AlliedChurchesModalProps> = ({ isOpen
 
   useEffect(() => {
     try {
-      localStorage.setItem('abe_allied_churches_v4', JSON.stringify(churches));
+      localStorage.setItem('abe_allied_churches_v5', JSON.stringify(churches));
     } catch {}
   }, [churches]);
 

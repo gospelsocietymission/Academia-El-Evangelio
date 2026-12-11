@@ -854,8 +854,7 @@ export const MINISTRY_ALLIES_REGIONS: MinistryAlliesRegion[] = [
     region: "Nicaragua",
     countryBadge: "🇳🇮 Nicaragua",
     allies: [
-      { name: "Iglesias Presbiterianas Reformadas de Nicaragua", location: "Nicaragua" },
-      { name: "Confraternidad Pastoral Ministerio Oasis", location: "Chinandega, Nicaragua" }
+      { name: "Iglesias Presbiterianas Reformadas de Nicaragua", location: "Nicaragua" }
     ]
   },
   {
