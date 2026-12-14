@@ -584,8 +584,8 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
   // ENERO 2027 (Ordenado cronológicamente)
   {
     id: "conf-nicaragua-reynaldo-enero-2027",
-    title: "Gira Catecismo Menor de Westminster — Occidente",
-    theme: "Catecismo Menor de Westminster",
+    title: "¿Qué nos enseña la Biblia?",
+    theme: "¿Qué nos enseña la Biblia?",
     date: "Serie de enseñanza de Enero a Diciembre 2027",
     time: "Enseñanza Mensual · Enero a Diciembre 2027",
     location: "Tonalá, Puerto Morazán y Puerto Corinto, Nicaragua",
