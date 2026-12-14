@@ -436,7 +436,9 @@ export const PASTOR_ISAIAS_PROFILE = {
     "Colaborador para Seminario Reformado Latinoamericano (SRL).",
     "Colaborador de Sociedad Bíblica Trinitaria.",
     "Colaborador de Centro de Estudios Kuyper de Argentina.",
-    "Colaborador de Equipping the Church International (ECI) by Pastor José Amézquita."
+    "Colaborador de Equipping the Church International (ECI) by Pastor José Amézquita.",
+    "Colaborador de Iglesias Presbiterianas Reformadas de Nicaragua.",
+    "Colaborador como miembro de la junta directiva de Iglesia Bíblica Faro de Gracia Siguatepeque."
   ],
   professionalSkills: [
     "Salud Pública e Investigación Científica en el sector salud",
