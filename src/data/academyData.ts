@@ -600,10 +600,10 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
     title: "La Tierra de la Biblia",
     theme: "La Tierra de la Biblia (Curso I y Curso II)",
     date: "2 al 20 de Enero, 2027",
-    time: "Presencial / Virtual ZOOM Sincrónico / Asincrónico",
+    time: "Presencial · Jueves 6:30 - 7:30 p.m. · Sábado 4:00 - 6:00 p.m.",
     location: "Ahuachapán, El Salvador",
     country: "Ahuachapán, El Salvador",
-    modality: "Presencial y Virtual",
+    modality: "Presencial",
     speakers: "Dr. Joe Fitzpatrick",
     description: "Estudio de la Tierra de la Biblia dividido en dos cursos (5 lecciones c/u): fundamentos, geografía bíblica, pacto y pueblo.",
     availableSpots: "Abierto a pastores, estudiantes y líderes"
@@ -637,14 +637,14 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
   {
     id: "conf-cartago-israel-feb-2027",
     title: "La Tierra de Israel — Costa Rica",
-    theme: "La Tierra de la Biblia (Curso I Presencial y Curso II Virtual)",
+    theme: "La Tierra de la Biblia (Curso I Presencial)",
     date: "23 de Enero al 2 de Febrero, 2027",
-    time: "Presencial Cartago / Videos Asincrónico",
+    time: "Presencial en Cartago, Costa Rica",
     location: "Cartago, Costa Rica",
     country: "Costa Rica",
-    modality: "Presencial y Virtual",
+    modality: "Presencial",
     speakers: "Dr. Joe Fitzpatrick",
-    description: "Estudio de la Tierra de la Biblia: Curso I presencial en Cartago y Curso II disponible en videos grabados asincrónicos.",
+    description: "Estudio de la Tierra de la Biblia: Curso I presencial en Cartago, Costa Rica.",
     availableSpots: "Pastores, líderes y estudiantes"
   },
   {

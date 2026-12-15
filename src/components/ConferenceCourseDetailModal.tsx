@@ -3,7 +3,6 @@ import {
   X,
   BookOpen,
   MapPin,
-  Monitor,
   DollarSign,
   CheckCircle2,
   MessageCircle,
@@ -46,7 +45,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
   modalId,
   onClose,
 }) => {
-  const [crModality, setCrModality] = useState<'Opción Sede Presencial Cartago, Costa Rica' | 'Opción Virtual Videos grabados Asincrónico'>('Opción Sede Presencial Cartago, Costa Rica');
+  const [crModality, setCrModality] = useState<'Opción Sede Presencial Cartago, Costa Rica'>('Opción Sede Presencial Cartago, Costa Rica');
   const [escriturasMaterial, setEscriturasMaterial] = useState<'Solicitar PDF Online Gratuito' | 'Documento Impreso ($3)'>('Solicitar PDF Online Gratuito');
   const [goteraMaterial, setGoteraMaterial] = useState<'Solicitar PDF Online Gratuito' | 'Documento Impreso ($2)'>('Solicitar PDF Online Gratuito');
   const [iaCountry, setIaCountry] = useState<'Nicaragua' | 'El Salvador'>('Nicaragua');
@@ -86,7 +85,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
   // Determine modal content based on modalId
   const renderCostaRicaTierra = () => {
     const waText = `Hola, deseo inscribirme en el curso "La Tierra de Israel — Costa Rica" (23 de Enero al 2 de Febrero, 2027) con el Dr. Joe Fitzpatrick.\n\n📍 Modalidad elegida: ${crModality}\nQuedo atento a las indicaciones y confirmación de costo.`;
-    const shareText = `📖 *La Tierra de Israel — Costa Rica* (23 de Enero al 2 de Febrero, 2027)\nDr. Joe Fitzpatrick · Academia Bíblica El Evangelio\n\nCurso I presencial en Cartago, Costa Rica y Curso II disponible en videos grabados asincrónicos.\nMás información en: https://academiabiblica.net`;
+    const shareText = `📖 *La Tierra de Israel — Costa Rica* (23 de Enero al 2 de Febrero, 2027)\nDr. Joe Fitzpatrick · Academia Bíblica El Evangelio\n\nCurso I presencial en Cartago, Costa Rica.\nMás información en: https://academiabiblica.net`;
 
     return (
       <>
@@ -158,9 +157,6 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
               <p>
                 Nuestro propósito es que la Palabra de Dios ayude a ustedes y crezcamos en amor por Cristo, de quien toda la Escritura da testimonio.
               </p>
-              <p className="text-amber-200 font-medium">
-                El curso está dividido en dos: nosotros veremos el Curso I, y el Curso II puede un alumno continuarlo por medio de videos grabados asincrónicos.
-              </p>
             </div>
           </div>
 
@@ -182,10 +178,6 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
                 </li>
               ))}
             </ul>
-            <div className="pt-3 border-t border-slate-800/80 text-xs text-blue-300 flex items-start gap-2">
-              <Monitor className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-              <span>La segunda parte (Curso II) puede verla en videos grabados asincrónicamente.</span>
-            </div>
           </div>
 
           {/* Cost & Study Location */}
@@ -208,10 +200,6 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
                   <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                   <span><strong className="text-white">Opción Sede Presencial:</strong> Cartago, Costa Rica.</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <Monitor className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
-                  <span><strong className="text-white">Opción Virtual:</strong> Videos grabados Asincrónico</span>
-                </li>
               </ul>
             </div>
           </div>
@@ -228,7 +216,6 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400"
               >
                 <option value="Opción Sede Presencial Cartago, Costa Rica">Opción Sede Presencial Cartago, Costa Rica</option>
-                <option value="Opción Virtual Videos grabados Asincrónico">Opción de Virtual Videos grabados Asincrónico</option>
               </select>
             </div>
 

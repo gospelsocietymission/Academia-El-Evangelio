@@ -3,7 +3,6 @@ import {
   X,
   BookOpen,
   MapPin,
-  Monitor,
   DollarSign,
   CheckCircle2,
   MessageCircle,
@@ -83,7 +82,7 @@ Bienvenidos al estudio de la Tierra de la Biblia: cómo la geografía, el clima,
 • Curso II: La Tierra de la Biblia II (Dios, pacto, tierra y pueblo)
 
 💵 Costo por cada uno de los Cursos: Pendiente por confirmar.
-📍 Lugar de Estudio: Presencial en Ahuachapán, El Salvador (Jueves 6:30 - 7:30 p.m. | Sábado 4:00 - 6:00 p.m.) · o Virtual (Videos grabados Asincrónico)
+📍 Lugar de Estudio: Presencial en Ahuachapán, El Salvador (Jueves 6:30 - 7:30 p.m. | Sábado 4:00 - 6:00 p.m.)
 
 Ver contenido completo e inscribirse aquí:
 ${SHARE_COURSE_URL}`;
@@ -93,7 +92,7 @@ export const TierraBibliaCourseModal: React.FC<TierraBibliaCourseModalProps> = (
   onClose,
 }) => {
   const [selectedCourse, setSelectedCourse] = useState<'Curso I y II - La Tierra de la Biblia'>('Curso I y II - La Tierra de la Biblia');
-  const [selectedModality, setSelectedModality] = useState<'Opción Sede Presencial - Ahuachapán, El Salvador' | 'Opción Virtual - Videos grabados Asincrónico'>('Opción Sede Presencial - Ahuachapán, El Salvador');
+  const [selectedModality, setSelectedModality] = useState<'Opción Sede Presencial - Ahuachapán, El Salvador'>('Opción Sede Presencial - Ahuachapán, El Salvador');
   const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
@@ -340,12 +339,6 @@ export const TierraBibliaCourseModal: React.FC<TierraBibliaCourseModalProps> = (
                     </span>
                   </div>
                 </li>
-                <li className="flex items-start gap-2">
-                  <Monitor className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-white">Opción Virtual:</strong> Videos grabados Asincrónico
-                  </span>
-                </li>
               </ul>
             </div>
           </div>
@@ -380,7 +373,6 @@ export const TierraBibliaCourseModal: React.FC<TierraBibliaCourseModalProps> = (
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400"
                 >
                   <option value="Opción Sede Presencial - Ahuachapán, El Salvador">Opción Sede Presencial - Ahuachapán, El Salvador</option>
-                  <option value="Opción Virtual - Videos grabados Asincrónico">Opción Virtual - Videos grabados Asincrónico</option>
                 </select>
               </div>
             </div>
