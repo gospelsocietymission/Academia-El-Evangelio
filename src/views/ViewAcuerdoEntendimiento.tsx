@@ -37,6 +37,7 @@ const SPANISH_MONTHS = [
 
 const INITIAL_FORM: AcuerdoFormData = {
   entityName: '',
+  entityAddress: '',
   representativeName: '',
   city: '',
   day: '',
@@ -68,6 +69,7 @@ export const ViewAcuerdoEntendimiento: React.FC<ViewAcuerdoEntendimientoProps> =
   const handleReset = () => {
     setFormData({
       entityName: '',
+      entityAddress: '',
       representativeName: '',
       city: '',
       day: '',
@@ -132,6 +134,7 @@ export const ViewAcuerdoEntendimiento: React.FC<ViewAcuerdoEntendimientoProps> =
   };
 
   const entityLabel = formData.entityName.trim();
+  const addressLabel = formData.entityAddress.trim();
   const repLabel = formData.representativeName.trim();
   const cityLabel = formData.city.trim();
   const dayLabel = formData.day.trim();
@@ -142,6 +145,7 @@ export const ViewAcuerdoEntendimiento: React.FC<ViewAcuerdoEntendimientoProps> =
     '*Acuerdo de Entendimiento y Cooperación Ministerial*',
     'Academia Bíblica El Evangelio ("Nuestra misión es educar")',
     entityLabel ? `Iglesia / Entidad: ${entityLabel}` : null,
+    addressLabel ? `Dirección: ${addressLabel}` : null,
     repLabel ? `Representante: ${repLabel}` : null,
     cityLabel ? `Ciudad: ${cityLabel}` : null,
     '',
@@ -230,6 +234,21 @@ export const ViewAcuerdoEntendimiento: React.FC<ViewAcuerdoEntendimientoProps> =
                     value={formData.entityName}
                     onChange={(e) => setFormData({ ...formData, entityName: e.target.value })}
                     placeholder="Ej. Iglesia Cristiana Pacto de Vida"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white placeholder:text-slate-500"
+                  />
+                </div>
+
+                {/* Entity Physical Address */}
+                <div>
+                  <label className="flex items-center gap-1.5 text-xs font-semibold text-amber-300 mb-1.5">
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>Dirección física del Centro de Capacitación</span>
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.entityAddress}
+                    onChange={(e) => setFormData({ ...formData, entityAddress: e.target.value })}
+                    placeholder="Dirección completa, ciudad y país"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white placeholder:text-slate-500"
                   />
                 </div>
@@ -400,12 +419,17 @@ export const ViewAcuerdoEntendimiento: React.FC<ViewAcuerdoEntendimientoProps> =
                     Entre:
                   </p>
                   <p>
-                    Por una parte, <strong className="text-slate-950">Academia Bíblica El Evangelio</strong>, en adelante denominada{' '}
+                    Por una parte, <strong className="text-slate-950">Academia Bíblica El Evangelio</strong>, con domicilio de carácter virtual, en adelante denominada{' '}
                     <strong className="text-slate-950">"la Academia"</strong>;
                   </p>
                   <p>
                     Y por la otra parte,{' '}
-                    {renderBlankOrValue(entityLabel, '__________________________________________')} (Iglesia / Ministerio / Entidad), en adelante denominada{' '}
+                    {renderBlankOrValue(entityLabel, '__________________________________________')} (Iglesia / Ministerio / Entidad), con domicilio físico ubicado en{' '}
+                    {renderBlankOrValue(
+                      addressLabel,
+                      '______________________________________________________'
+                    )}
+                    , en adelante denominada{' '}
                     <strong className="text-slate-950">"la Iglesia Aliada"</strong> (o{' '}
                     <strong className="text-slate-950">"el Centro de Capacitación"</strong>), representada por{' '}
                     {renderBlankOrValue(repLabel, '__________________________________________')}.
@@ -439,7 +463,7 @@ export const ViewAcuerdoEntendimiento: React.FC<ViewAcuerdoEntendimientoProps> =
                   </p>
                   <ul className="list-disc pl-6 space-y-1.5">
                     <li>
-                      <strong>Actualización Ministerial: Capacitación continua para pastores y líderes de iglesias</strong>
+                      <strong>Actualización Ministerial:</strong> Capacitación continua para pastores y líderes de iglesias.
                     </li>
                     <li>
                       <strong>Modalidad:</strong> Programa flexible mediante el cual se invita a{' '}
@@ -521,10 +545,28 @@ export const ViewAcuerdoEntendimiento: React.FC<ViewAcuerdoEntendimientoProps> =
                   </ol>
                 </section>
 
-                {/* Cláusula Sexta (Indefinida) */}
+                {/* Cláusula Sexta (Naturaleza vocacional de los certificados y exención de responsabilidad) */}
+                <section className="space-y-2.5">
+                  <h3 className="font-sans font-bold text-sm text-slate-900 border-b border-amber-500/50 pb-1">
+                    Cláusula Sexta: Naturaleza vocacional de los certificados y exención de responsabilidad
+                  </h3>
+                  <p>
+                    Las Partes y los estudiantes participantes reconocen y aceptan expresamente que todos los diplomas, constancias o certificados emitidos por{' '}
+                    <strong>la Academia</strong> constituyen únicamente certificados de participación de carácter{' '}
+                    <strong>vocacional, eclesiástico y estrictamente religioso</strong>, otorgados exclusivamente para el uso, goce y edificación del alumno dentro de su ámbito ministerial. Dichos documentos acreditan formación bíblica no formal y carecen de validez académica oficial, reconocimiento estatal o equivalencia universitaria o técnica ante ministerios de educación u organismos gubernamentales de cualquier país.
+                  </p>
+                  <p>
+                    En consecuencia,{' '}
+                    {renderBlankOrValue(entityLabel, '__________________________________________')} se compromete a informar claramente esta condición a sus estudiantes antes de iniciar cualquier curso. Queda expresamente establecido que ni los estudiantes, ni el Mentor de Campo, ni la Iglesia Aliada, ni terceros podrán interponer reclamos, acciones administrativas o demandas legales de ninguna índole (civil, laboral, mercantil o educativa) en contra de{' '}
+                    <strong>Academia Bíblica El Evangelio</strong>, su plataforma digital (academiabiblica.net), sus representantes o del Misionero{' '}
+                    <strong>Isaías Martínez</strong>, respecto al alcance, validez secular, uso, emisión o reconocimiento de los certificados de participación otorgados.
+                  </p>
+                </section>
+
+                {/* Cláusula Séptima (Vigencia y terminación) */}
                 <section className="space-y-2">
                   <h3 className="font-sans font-bold text-sm text-slate-900 border-b border-amber-500/50 pb-1">
-                    Cláusula Sexta: Vigencia y terminación
+                    Cláusula Séptima: Vigencia y terminación
                   </h3>
                   <p>
                     El presente Acuerdo de Entendimiento entrará en vigor a partir de la fecha de su firma y tendrá una duración{' '}
@@ -549,14 +591,17 @@ export const ViewAcuerdoEntendimiento: React.FC<ViewAcuerdoEntendimientoProps> =
                       Firmas:
                     </p>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 items-end">
-                      <div className="space-y-1.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 items-start pt-2">
+                      <div className="space-y-2">
+                        <p className="font-sans font-bold text-xs uppercase tracking-wide text-slate-800">
+                          Por Academia Bíblica El Evangelio
+                        </p>
                         <div className="h-12 flex items-end pb-1">
                           <svg
                             viewBox="0 0 175 42"
                             className="h-11 w-auto text-blue-900"
                             fill="none"
-                            aria-label="Firma de Pastor Isaías Martínez"
+                            aria-label="Firma de Misionero Isaías Martínez"
                           >
                             <path
                               d="M10 14 C16 10, 25 8, 30 9.5"
@@ -608,26 +653,31 @@ export const ViewAcuerdoEntendimiento: React.FC<ViewAcuerdoEntendimientoProps> =
                             />
                           </svg>
                         </div>
-                        <div className="border-t-2 border-slate-700 pt-2">
-                          <p className="font-bold text-slate-950 text-sm">Por la Academia</p>
-                          <p className="text-sm text-slate-800">Pastor Isaías Martínez</p>
+                        <div className="border-t-2 border-slate-700 pt-2 space-y-0.5">
+                          <p className="font-bold text-slate-950 text-sm">Misionero Isaías Martínez</p>
+                          <p className="text-xs text-slate-600 font-sans">
+                            Director / Representante
+                          </p>
                           <p className="text-xs text-slate-500 font-sans">
-                            Fundador & Director — Academia Bíblica El Evangelio
+                            Dirección: Domicilio Virtual (academiabiblica.net)
                           </p>
                         </div>
                       </div>
 
-                      <div className="space-y-1.5">
+                      <div className="space-y-2">
+                        <p className="font-sans font-bold text-xs uppercase tracking-wide text-slate-800">
+                          Por la Iglesia Aliada (Centro de Capacitación)
+                        </p>
                         <div className="h-12 hidden sm:block" aria-hidden="true" />
-                        <div className="border-t-2 border-slate-700 pt-2">
+                        <div className="border-t-2 border-slate-700 pt-2 space-y-0.5">
                           <p className="font-bold text-slate-950 text-sm">
-                            Por la Iglesia Aliada / Centro de Capacitación
+                            {repLabel || '[Nombre del Pastor / Representante]'}
                           </p>
-                          <p className="text-sm text-slate-800">
-                            {repLabel || 'Nombre y firma del representante'}
+                          <p className="text-xs text-slate-600 font-sans">
+                            Pastor / Representante Legal
                           </p>
                           <p className="text-xs text-slate-500 font-sans">
-                            {entityLabel || 'Iglesia / Ministerio / Entidad'}
+                            Dirección: {addressLabel || '[Dirección del Centro de Capacitación]'}
                           </p>
                         </div>
                       </div>
