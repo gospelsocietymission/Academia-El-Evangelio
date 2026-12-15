@@ -15,8 +15,6 @@ import { DonationModal } from './components/DonationModal';
 import { AlliedChurchesModal } from './components/AlliedChurchesModal';
 import { Toast } from './components/Toast';
 import { ConferenceEvent, EnrollmentSubmission } from './types';
-import { MessageCircle } from 'lucide-react';
-import { INSTITUTION_INFO, buildWhatsAppUrl } from './data/academyData';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<NavPage>('inicio');
@@ -179,20 +177,6 @@ export default function App() {
         message={toastMessage}
         onClose={() => setToastMessage(null)}
       />
-
-      {/* Floating Pastoral WhatsApp Button */}
-      <aside aria-label="Contacto Rápido" className="fixed bottom-5 left-5 z-40 hidden sm:flex items-center">
-        <a
-          href={buildWhatsAppUrl(INSTITUTION_INFO.whatsappText)}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold shadow-xl border border-emerald-500/30 transition-all hover:scale-105 active:scale-95"
-          title={`WhatsApp Pastoral Directo: ${INSTITUTION_INFO.phone}`}
-        >
-          <MessageCircle className="w-4 h-4" />
-          <span>WhatsApp: {INSTITUTION_INFO.phone}</span>
-        </a>
-      </aside>
 
     </div>
   );

@@ -619,13 +619,24 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
 
                           {/* 1 sola acción principal por tarjeta (con enlace discreto de detalles en Costa Rica) */}
                           {conf.id === 'conf-ahuachapan-enero-2027' ? (
-                            <button
-                              onClick={() => setIsTierraBibliaOpen(true)}
-                              className="w-full py-2.5 px-4 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-                            >
-                              <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                              <span>Ver Contenido del Curso</span>
-                            </button>
+                            <div className="space-y-2.5 text-center">
+                              <a
+                                href={`https://wa.me/50371642757?text=${encodeURIComponent('Hola, deseo inscribirme en el curso "La Tierra de la Biblia" (2 al 20 de Enero, 2027 en Ahuachapán, El Salvador) con el Dr. Joe Fitzpatrick.')}`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5"
+                              >
+                                <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                                <span>Inscribirme WhatsApp (+503 7164-2757)</span>
+                              </a>
+                              <button
+                                onClick={() => setIsTierraBibliaOpen(true)}
+                                className="text-xs font-semibold text-stone-700 hover:text-amber-700 underline-offset-4 hover:underline cursor-pointer inline-flex items-center gap-1"
+                              >
+                                <span>Ver contenido del curso</span>
+                                <ArrowRight className="w-3 h-3" />
+                              </button>
+                            </div>
                           ) : conf.id === 'conf-cartago-escrituras-feb-2027' ? (
                             <div className="space-y-2.5 text-center">
                               <a

@@ -14,7 +14,6 @@ import {
   Check,
   Calendar,
 } from 'lucide-react';
-import { buildWhatsAppUrl } from '../data/academyData';
 
 interface TierraBibliaCourseModalProps {
   isOpen: boolean;
@@ -387,13 +386,13 @@ export const TierraBibliaCourseModal: React.FC<TierraBibliaCourseModalProps> = (
             </div>
 
             <a
-              href={buildWhatsAppUrl(waEnrollmentMessage)}
+              href={`https://wa.me/50371642757?text=${encodeURIComponent(waEnrollmentMessage)}`}
               target="_blank"
               rel="noreferrer"
               className="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
-              <span>Inscribirse Ahora</span>
+              <span>Inscribirse por WhatsApp (+503 7164-2757)</span>
             </a>
           </div>
 
