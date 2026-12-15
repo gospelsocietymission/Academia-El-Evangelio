@@ -97,7 +97,6 @@ export default function App() {
             onOpenEnrollment={() => setIsEnrollmentOpen(true)}
             onOpenPastConferences={() => setIsPastConferencesOpen(true)}
             onRegisterConference={handleRegisterConference}
-            onFormSubmit={handleEnrollmentSubmitted}
           />
         )}
 

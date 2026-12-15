@@ -23,12 +23,11 @@ import {
 import {
   INSTITUTION_INFO,
   PHYSICAL_BRANCHES,
-  ACADEMIC_PROGRAMS,
   CONFERENCES_DATA,
   PAST_CONFERENCES_DATA,
   buildWhatsAppUrl,
 } from '../data/academyData';
-import { EnrollmentSubmission, ConferenceEvent } from '../types';
+import { ConferenceEvent } from '../types';
 import { TierraBibliaCourseModal } from '../components/TierraBibliaCourseModal';
 import { ConferenceCourseDetailModal, SpecialConferenceModalId } from '../components/ConferenceCourseDetailModal';
 import { HistoriaBibliaRequestModal } from '../components/HistoriaBibliaRequestModal';
@@ -44,7 +43,6 @@ interface ViewHomeProps {
   onOpenEnrollment: () => void;
   onOpenPastConferences: () => void;
   onRegisterConference: (conf: ConferenceEvent) => void;
-  onFormSubmit: (data: EnrollmentSubmission) => void;
 }
 
 export const ViewHome: React.FC<ViewHomeProps> = ({
@@ -56,20 +54,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
   onOpenDonation,
   onOpenPastConferences,
   onRegisterConference,
-  onFormSubmit,
 }) => {
-  const [formData, setFormData] = useState({
-    fullName: '',
-    phone: '',
-    email: '',
-    country: 'Nicaragua',
-    city: '',
-    programId: ACADEMIC_PROGRAMS[0].id,
-    churchName: '',
-    notes: '',
-  });
-
-  const [isSuccess, setIsSuccess] = useState(false);
   const [confFilter, setConfFilter] = useState<'all' | 'Enero 2027' | 'Febrero 2027' | 'Marzo 2027'>('all');
   const [showHistoricalPast, setShowHistoricalPast] = useState(false);
   const [isTierraBibliaOpen, setIsTierraBibliaOpen] = useState(() => window.location.hash === '#tierra-de-la-biblia');
@@ -169,29 +154,6 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
     return conf.date.toLowerCase().includes(monthWord) && (!yearWord || conf.date.includes(yearWord));
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.fullName || !formData.phone) return;
-
-    const programObj = ACADEMIC_PROGRAMS.find((p) => p.id === formData.programId);
-    const programName = programObj ? programObj.title : formData.programId;
-
-    const waMessage =
-`*Consulta de Inscripción - Academia Bíblica El Evangelio*
-👤 *Nombre:* ${formData.fullName}
-📱 *Teléfono:* ${formData.phone}
-${formData.email ? `📧 *Correo:* ${formData.email}\n` : ''}📍 *Ubicación:* ${formData.city ? `${formData.city}, ` : ''}${formData.country}
-📖 *Programa de Interés:* ${programName}
-⛪ *Iglesia / Ministerio:* ${formData.churchName || 'No especificado'}
-${formData.notes ? `💬 *Consulta:* ${formData.notes}\n` : ''}
-_Enviado desde academiabiblica.net_`;
-
-    window.open(buildWhatsAppUrl(waMessage), '_blank', 'noopener,noreferrer');
-    onFormSubmit(formData);
-    setIsSuccess(true);
-    setTimeout(() => setIsSuccess(false), 4500);
-  };
-
   return (
     <div className="bg-slate-950 text-slate-100 min-h-screen w-full max-w-full overflow-x-hidden">
 
@@ -264,14 +226,15 @@ _Enviado desde academiabiblica.net_`;
               </div>
             </div>
 
-            {/* Right: Fotografía editorial de Centroamérica sin micro-tarjetas recargadas */}
+            {/* Right: Fotografía caminos.jpeg con nota «hasta lo último de la tierra» */}
             <div className="lg:col-span-5 flex justify-center w-full">
               <div className="w-full max-w-md rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/70 shadow-2xl">
                 <div className="relative aspect-[4/3] bg-slate-950">
                   <img
-                    src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80"
-                    alt="Centroamérica y sus paisajes montañosos"
+                    src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/caminos.jpeg"
+                    alt="Caminos hacia el campo misionero — hasta lo último de la tierra"
                     className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
                     loading="eager"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
@@ -284,8 +247,10 @@ _Enviado desde academiabiblica.net_`;
                     </span>
                   </div>
                 </div>
-                <div className="px-5 py-3.5 text-xs text-slate-300 border-t border-slate-800/80 leading-relaxed">
-                  Ahuachapán · Chinandega · Tipitapa · Tacaná · San Lorenzo · Cartago
+                <div className="px-5 py-3.5 border-t border-slate-800/80">
+                  <p className="font-serif italic text-sm text-amber-300">
+                    «hasta lo último de la tierra»
+                  </p>
                 </div>
               </div>
             </div>
@@ -951,22 +916,32 @@ _Enviado desde academiabiblica.net_`;
         </div>
       </section>
 
-      {/* 7. FORMULARIO DE CONTACTO DIRECTO A WHATSAPP Y FOOTER */}
+      {/* 7. CONTACTO DIRECTO Y FOOTER */}
       <footer className="pt-16 pb-12 bg-slate-950 text-slate-100 w-full">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
-            <div className="lg:col-span-5 space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-slate-800/80 items-start">
+            <div className="lg:col-span-7 space-y-3">
               <span className="text-xs font-semibold text-amber-400 uppercase tracking-widest block">
                 Atención Pastoral Directa
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
                 Comunícate con Nosotros
               </h3>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Respondemos tus consultas de forma directa a través de nuestro WhatsApp pastoral oficial.
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xl">
+                Respondemos tus consultas de forma directa a través de nuestro WhatsApp pastoral oficial y correo institucional.
               </p>
 
+              <button
+                onClick={onOpenDonation}
+                className="text-xs font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1.5 cursor-pointer pt-2 underline-offset-4 hover:underline"
+              >
+                <Heart className="w-3.5 h-3.5 text-amber-400" />
+                <span>Apoyar al Ministerio con una Donación</span>
+              </button>
+            </div>
+
+            <div className="lg:col-span-5 space-y-4">
               <a
                 href={buildWhatsAppUrl(INSTITUTION_INFO.whatsappText)}
                 target="_blank"
@@ -986,7 +961,7 @@ _Enviado desde academiabiblica.net_`;
                 </div>
               </a>
 
-              <div className="pt-2 space-y-2 text-xs text-slate-400">
+              <div className="space-y-2 text-xs text-slate-400">
                 <div className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-amber-400 shrink-0" />
                   <a href={`mailto:${INSTITUTION_INFO.email}`} className="text-slate-300 hover:text-amber-300 break-all">
@@ -1000,104 +975,6 @@ _Enviado desde academiabiblica.net_`;
                   </a>
                 </div>
               </div>
-
-              <button
-                onClick={onOpenDonation}
-                className="text-xs font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1.5 cursor-pointer pt-1 underline-offset-4 hover:underline"
-              >
-                <Heart className="w-3.5 h-3.5 text-amber-400" />
-                <span>Apoyar al Ministerio con una Donación</span>
-              </button>
-            </div>
-
-            <div className="lg:col-span-7 bg-slate-900/70 p-6 sm:p-8 rounded-2xl border border-slate-800">
-              <h4 className="font-serif text-lg font-bold text-white mb-1">
-                Formulario de Consulta e Inscripción
-              </h4>
-              <p className="text-xs text-slate-400 mb-5">
-                Envía tus datos y se abrirá automáticamente en WhatsApp al <strong>{INSTITUTION_INFO.phone}</strong>.
-              </p>
-
-              {isSuccess ? (
-                <div className="py-8 text-center space-y-2 bg-slate-950 p-6 rounded-xl border border-emerald-500/30">
-                  <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
-                  <p className="text-sm font-bold text-white">¡Abriendo WhatsApp!</p>
-                  <p className="text-xs text-slate-300">Gracias por tu consulta a la Academia Bíblica El Evangelio.</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                      <label className="block text-slate-300 font-semibold mb-1">Nombre Completo *</label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        placeholder="Tu nombre completo"
-                        className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:ring-2 focus:ring-amber-500 focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-slate-300 font-semibold mb-1">Teléfono / WhatsApp *</label>
-                      <input
-                        type="tel"
-                        required
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+505 / +503 7000-0000"
-                        className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:ring-2 focus:ring-amber-500 focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-slate-300 font-semibold mb-1">País</label>
-                      <select
-                        value={formData.country}
-                        onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                        className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none"
-                      >
-                        <option value="Nicaragua">Nicaragua</option>
-                        <option value="El Salvador">El Salvador</option>
-                        <option value="Guatemala">Guatemala</option>
-                        <option value="Honduras">Honduras</option>
-                        <option value="Costa Rica">Costa Rica</option>
-                        <option value="Otro">Otro</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-slate-300 font-semibold mb-1">Programa</label>
-                      <select
-                        value={formData.programId}
-                        onChange={(e) => setFormData({ ...formData, programId: e.target.value })}
-                        className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-amber-500 focus:outline-none"
-                      >
-                        {ACADEMIC_PROGRAMS.map((p) => (
-                          <option key={p.id} value={p.id}>{p.title}</option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Consulta o Mensaje</label>
-                    <textarea
-                      rows={2}
-                      value={formData.notes}
-                      onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                      placeholder="Escribe tu consulta..."
-                      className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:ring-2 focus:ring-amber-500 focus:outline-none"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>Enviar a WhatsApp ({INSTITUTION_INFO.phone})</span>
-                  </button>
-                </form>
-              )}
             </div>
           </div>
 
