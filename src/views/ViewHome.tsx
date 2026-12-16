@@ -955,7 +955,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
               <div className="p-4 sm:p-5 rounded-2xl bg-slate-900 border border-amber-500/30 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-4 shadow-xl">
                 <div className="w-full sm:w-40 lg:w-44 xl:w-40 shrink-0 rounded-xl bg-white p-2 border border-slate-200 overflow-hidden">
                   <img
-                    src="https://sociedadbiblicatrinitaria.org/wp-content/uploads/2015/10/Plan-de-lectura.jpg"
+                    src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/Plan-de-lectura.jpg"
                     alt="Plan de lectura de la Biblia en dos años — Sociedad Bíblica Trinitaria"
                     className="w-full h-auto object-contain rounded-lg"
                     referrerPolicy="no-referrer"

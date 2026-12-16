@@ -22,7 +22,7 @@ import { MISSIONARY_PROJECTS, buildWhatsAppUrl } from '../data/academyData';
 import { MissionaryReportsModal } from '../components/MissionaryReportsModal';
 
 const SBT_APP_LOGO =
-  'https://www.reinavalera.online/wp-content/uploads/2024/06/Santa-Biblia-Reina-Valera-SBT.jpg';
+  'https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/Santa-Biblia-Reina-Valera-SBT.jpg';
 const SBT_MANUAL_PDF =
   '/assets/aistudio/Manual_de_Uso_APP_Reina_Valera_SBT__Maquetacio_n_Limpia__29aad490.pdf';
 
