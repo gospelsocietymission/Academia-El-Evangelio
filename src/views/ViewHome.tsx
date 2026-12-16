@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Globe,
   Building2,
   MapPin,
   MessageCircle,
@@ -8,7 +7,7 @@ import {
   ArrowRight,
   BookMarked,
   Calendar,
-  Mail,
+  Download,
   Heart,
   History,
   User,
@@ -952,38 +951,37 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
               </button>
             </div>
 
-            <div className="lg:col-span-5 space-y-4">
-              <a
-                href={buildWhatsAppUrl(INSTITUTION_INFO.whatsappText)}
-                target="_blank"
-                rel="noreferrer"
-                className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 flex items-center gap-3 transition-colors"
-              >
-                <div className="w-10 h-10 rounded-lg bg-emerald-700/20 flex items-center justify-center text-emerald-400 shrink-0">
-                  <MessageCircle className="w-5 h-5" />
+            <div className="lg:col-span-5">
+              <div className="p-4 sm:p-5 rounded-2xl bg-slate-900 border border-amber-500/30 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-4 shadow-xl">
+                <div className="w-full sm:w-40 lg:w-44 xl:w-40 shrink-0 rounded-xl bg-white p-2 border border-slate-200 overflow-hidden">
+                  <img
+                    src="https://sociedadbiblicatrinitaria.org/wp-content/uploads/2015/10/Plan-de-lectura.jpg"
+                    alt="Plan de lectura de la Biblia en dos años — Sociedad Bíblica Trinitaria"
+                    className="w-full h-auto object-contain rounded-lg"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                  />
                 </div>
-                <div>
-                  <span className="text-emerald-400 text-[11px] font-semibold uppercase block">
-                    WhatsApp Pastoral Directo
+                <div className="flex-1 text-center sm:text-left lg:text-center xl:text-left space-y-2.5">
+                  <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-widest block">
+                    Sociedad Bíblica Trinitaria
                   </span>
-                  <span className="text-white font-bold text-base">
-                    {INSTITUTION_INFO.phone}
-                  </span>
-                </div>
-              </a>
-
-              <div className="space-y-2 text-xs text-slate-400">
-                <div className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                  <a href={`mailto:${INSTITUTION_INFO.email}`} className="text-slate-300 hover:text-amber-300 break-all">
-                    {INSTITUTION_INFO.email}
-                  </a>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Globe className="w-4 h-4 text-amber-400 shrink-0" />
-                  <a href={INSTITUTION_INFO.officialUrl} target="_blank" rel="noreferrer" className="text-amber-400 hover:underline">
-                    {INSTITUTION_INFO.domain}
-                  </a>
+                  <h4 className="font-serif text-base sm:text-lg font-bold text-white leading-snug">
+                    Plan de Lectura de la Biblia en Dos Años
+                  </h4>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    Un plan conciso para leer toda la Biblia en dos años (Salmos y Nuevo Testamento dos veces).
+                  </p>
+                  <div className="pt-1">
+                    <a
+                      href="/assets/aistudio/Plan_de_lectura-v2_dc558bc7.pdf"
+                      download="Plan_de_lectura_Biblia_en_dos_anos.pdf"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-md transition-colors w-full sm:w-auto"
+                    >
+                      <Download className="w-4 h-4 shrink-0" />
+                      <span>Descargar</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
