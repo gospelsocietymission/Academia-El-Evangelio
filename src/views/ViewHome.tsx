@@ -988,9 +988,23 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
-            <p>
-              © {new Date().getFullYear()} Academia Bíblica El Evangelio. Derechos reservados de la institución.
-            </p>
+            <div className="space-y-1">
+              <p>
+                © {new Date().getFullYear()} Academia Bíblica El Evangelio. Derechos reservados de la institución.
+              </p>
+              <p className="text-[11px] text-slate-400">
+                Este sitio web es desarrollado por{' '}
+                <a
+                  href="https://wa.me/50370963727?text=Hola%20worldwebconnect%2C%20me%20comunico%20desde%20el%20sitio%20web%20de%20Academia%20B%C3%ADblica%20El%20Evangelio."
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors"
+                >
+                  <span>worldwebconnect</span>
+                  <MessageCircle className="w-3 h-3 inline" />
+                </a>
+              </p>
+            </div>
             <div className="flex flex-wrap items-center justify-center gap-5 text-xs">
               <button onClick={onNavigateToProgramas} className="hover:text-slate-300 cursor-pointer">Programas</button>
               <button onClick={onNavigateToQuienesSomos} className="hover:text-slate-300 cursor-pointer">Quiénes Somos</button>
