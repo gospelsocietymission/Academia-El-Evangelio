@@ -154,8 +154,7 @@ export const ViewProgramas: React.FC<ViewProgramasProps> = ({
                       src={prog.image}
                       alt={prog.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
+                      loading="eager"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
                     <div className="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md border border-amber-500/30 px-2.5 py-1 rounded text-[11px] font-semibold text-amber-300">

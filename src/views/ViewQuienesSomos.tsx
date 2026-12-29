@@ -359,10 +359,10 @@ export const ViewQuienesSomos: React.FC<ViewQuienesSomosProps> = () => {
                   <div className="lg:col-span-5">
                     <div className="rounded-2xl overflow-hidden border border-amber-500/30 bg-slate-950 shadow-2xl">
                       <img
-                        src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/antesydespues.png"
+                        src="/images/general/antesydespues.jpg"
                         alt="Antes y después del ministerio del Pastor Isaías desde 1998"
                         className="w-full h-auto block object-contain"
-                        loading="lazy"
+                        loading="eager"
                       />
                       <div className="px-4 py-3 border-t border-slate-800 text-center">
                         <span className="text-xs font-serif text-amber-300 font-semibold block">
@@ -382,7 +382,7 @@ export const ViewQuienesSomos: React.FC<ViewQuienesSomosProps> = () => {
                           src={PASTOR_ISAIAS_PROFILE.portraitPhoto}
                           alt="Pastor Isaías Martínez - Fundador & Misionero Itinerante"
                           className="w-full h-full object-cover object-top"
-                          loading="lazy"
+                          loading="eager"
                         />
                       </div>
                       <div className="mt-3 space-y-0.5">
@@ -414,7 +414,7 @@ export const ViewQuienesSomos: React.FC<ViewQuienesSomosProps> = () => {
                         src={PASTOR_ISAIAS_PROFILE.mountainPhoto}
                         alt={PASTOR_ISAIAS_PROFILE.mountainCaption}
                         className="w-full aspect-[3/4] object-cover block"
-                        loading="lazy"
+                        loading="eager"
                       />
                       <div className="p-4 bg-slate-950 border-t border-slate-800 text-center space-y-1.5">
                         <p className="font-serif font-bold text-white text-sm">
@@ -556,7 +556,7 @@ export const ViewQuienesSomos: React.FC<ViewQuienesSomosProps> = () => {
                             src={photo.url}
                             alt={photo.alt}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 block"
-                            loading="lazy"
+                            loading="eager"
                           />
                         </div>
                       </button>

@@ -126,7 +126,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
           <div className="p-5 sm:p-6 rounded-2xl bg-slate-950 border border-amber-500/30 flex flex-col sm:flex-row items-center sm:items-start gap-5">
             <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-xl shrink-0 bg-slate-900">
               <img
-                src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/FITZPATRICK.png"
+                src="/images/facultad/fitzpatrick.jpg"
                 alt="Dr. Joe Fitzpatrick"
                 className="w-full h-full object-cover object-top"
               />
@@ -276,7 +276,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
           <div className="p-5 sm:p-6 rounded-2xl bg-slate-950 border border-amber-500/30 flex flex-col sm:flex-row items-center sm:items-start gap-5">
             <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-xl shrink-0 bg-slate-900">
               <img
-                src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/isaiasc.jpg"
+                src="/images/general/isaiasc.jpg"
                 alt="Pastor Isaías Martínez"
                 className="w-full h-full object-cover object-top"
               />
@@ -417,7 +417,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
           <div className="p-5 sm:p-6 rounded-2xl bg-slate-950 border border-amber-500/30 flex flex-col sm:flex-row items-center sm:items-start gap-5">
             <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-xl shrink-0 bg-slate-900">
               <img
-                src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/isaiasc.jpg"
+                src="/images/general/isaiasc.jpg"
                 alt="Pastor Isaías Martínez"
                 className="w-full h-full object-cover object-top"
               />
@@ -576,7 +576,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
           <div className="p-5 sm:p-6 rounded-2xl bg-slate-950 border border-amber-500/30 flex flex-col sm:flex-row items-center sm:items-start gap-5">
             <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-xl shrink-0 bg-slate-900">
               <img
-                src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/isaias.jpg"
+                src="/images/general/isaias.jpg"
                 alt="Pastor Isaías Martínez"
                 className="w-full h-full object-cover object-top"
               />
@@ -694,7 +694,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
           <div className="p-5 sm:p-6 rounded-2xl bg-slate-950 border border-amber-500/30 flex flex-col sm:flex-row items-center sm:items-start gap-5">
             <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-xl shrink-0 bg-slate-900">
               <img
-                src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/isaias.jpg"
+                src="/images/general/isaias.jpg"
                 alt="Pastor Isaías Martínez"
                 className="w-full h-full object-cover object-top"
               />
@@ -818,7 +818,7 @@ export const ConferenceCourseDetailModal: React.FC<ConferenceCourseDetailModalPr
           <div className="p-5 sm:p-6 rounded-2xl bg-slate-950 border border-amber-500/30 flex flex-col sm:flex-row items-center sm:items-start gap-5">
             <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-xl shrink-0 bg-slate-900">
               <img
-                src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/isaias.jpg"
+                src="/images/general/isaias.jpg"
                 alt="Pastor Isaías Martínez"
                 className="w-full h-full object-cover object-top"
               />
@@ -962,7 +962,7 @@ Ver detalles completos aquí: https://academiabiblica.net/#ia-sabiduria-eterna`;
           <div className="p-5 sm:p-6 rounded-2xl bg-slate-950 border border-amber-500/30 flex flex-col sm:flex-row items-center sm:items-start gap-5">
             <div className="w-32 h-28 sm:w-36 sm:h-32 rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-xl shrink-0 bg-slate-900">
               <img
-                src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/iacristiano.jpeg"
+                src="/images/general/iacristiano.jpg"
                 alt="La Inteligencia artificial y fe cristiana"
                 className="w-full h-full object-cover"
               />

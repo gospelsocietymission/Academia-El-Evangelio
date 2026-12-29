@@ -34,7 +34,7 @@ export const INSTITUTION_INFO = {
     name: "Pastor Isaías Martínez",
     role: "Fundador & Misionero Itinerante",
     startYear: 1998,
-    photo: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/isaias.jpg",
+    photo: "/images/general/isaias.jpg",
     quote: "Mientras he viajado por muchos países descubrí la urgente necesidad de llevar educación bíblica de manera profunda, pero con lenguaje local y verdaderamente entendible en sus propios contextos.",
     bio1: "Desde el año 1998, el hermano Isaías ha recorrido incansablemente aldeas, cantones, montañas y ciudades de Centroamérica, sembrando la semilla de la educación teológica, entregando biblias Reina Valera, como una oportunidad de evangelizar a otros.",
     bio2: "Por más de dos décadas, hemos visto pastores de zonas montañosas y comunidades rurales servir fielmente sin haber tenido jamás la oportunidad de asistir a un seminario formal. La Academia Bíblica El Evangelio nació para responder a ese clamor: llevar la mejor teología con sencillez, profundidad y calidez al corazón de cada comunidad."
@@ -56,7 +56,7 @@ export const PHYSICAL_BRANCHES: PhysicalBranch[] = [
     fullLocation: "Ahuachapán, El Salvador",
     type: "Sede Central y Formación Ministerial",
     description: "Punto de encuentro regional en las estribaciones cafetaleras del occidente salvadoreño para clases presenciales mensuales, laboratorios de predicación y coordinación eclesial.",
-    ruralImage: "https://cdn.getyourguide.com/img/tour/ccbc355802600e9bb2d86c6e9d843032cc3c81c0808e42627a2c56981846d37f.jpeg/68.jpg"
+    ruralImage: "/images/sedes/ahuachapan.jpg"
   },
   {
     id: "chinandega",
@@ -65,7 +65,7 @@ export const PHYSICAL_BRANCHES: PhysicalBranch[] = [
     fullLocation: "Chinandega, Nicaragua",
     type: "Puerto Corinto, Tonalá, Puerto Morazán, Somotillo",
     description: "Centro de distribución de folletos didácticos y reuniones mensuales de formación teológica cubriendo Puerto Corinto, Tonalá, Puerto Morazán y Somotillo.",
-    ruralImage: "https://www.mapanicaragua.com/wp-content/uploads/2020/05/volcan-san-cristobal-1.jpg"
+    ruralImage: "/images/sedes/chinandega.jpg"
   },
   {
     id: "tipitapa",
@@ -74,7 +74,7 @@ export const PHYSICAL_BRANCHES: PhysicalBranch[] = [
     fullLocation: "Tipitapa, Nicaragua",
     type: "Sede de Capacitación Pastoral",
     description: "Espacio formativo para pastores de comunidades rurales del valle lacustre y zonas periféricas, con talleres prácticos de homilética y hermenéutica.",
-    ruralImage: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/tipitapa.jpeg"
+    ruralImage: "/images/sedes/tipitapa.jpg"
   },
   {
     id: "cartago",
@@ -83,7 +83,7 @@ export const PHYSICAL_BRANCHES: PhysicalBranch[] = [
     fullLocation: "Cartago, Costa Rica",
     type: "Sede Académica Regional",
     description: "Coordinación de estudiantes por correspondencia y tutorías presenciales en los valles verdes y montañosos de la meseta central costarricense.",
-    ruralImage: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/Cartago.png"
+    ruralImage: "/images/sedes/cartago.jpg"
   },
   {
     id: "tacana",
@@ -92,7 +92,7 @@ export const PHYSICAL_BRANCHES: PhysicalBranch[] = [
     fullLocation: "Tacaná, San Marcos, Guatemala",
     type: "Centro de Estudios y Biblioteca",
     description: "Sede estratégica en el altiplano montañoso indígena cerca de la frontera con México; hogar de estudio y refugio formativo para más de 100 estudiantes.",
-    ruralImage: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/tacana.jpeg"
+    ruralImage: "/images/sedes/tacana.jpg"
   },
   {
     id: "san-lorenzo",
@@ -101,7 +101,7 @@ export const PHYSICAL_BRANCHES: PhysicalBranch[] = [
     fullLocation: "San Lorenzo, Valle, Honduras",
     type: "Centro Misionero \"Heme aquí, envíame a mí\"",
     description: "Base de entrenamiento misionero rural en el sur hondureño cerca del Golfo de Fonseca, combinando teología práctica con supervivencia diaria en el campo.",
-    ruralImage: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/san%20lorenzo.jpeg"
+    ruralImage: "/images/sedes/san-lorenzo.jpg"
   }
 ];
 
@@ -112,7 +112,7 @@ export const MISSIONARY_PROJECTS: MissionaryProject[] = [
     location: "El Crucero",
     country: "Nicaragua",
     category: "Salud Integral y Adicciones Conductuales",
-    image: "https://images.trvl-media.com/place/553248635974587720/625f08fd-7bb9-47d9-87fa-1c2d6deca7b9.jpg",
+    image: "/images/proyectos/el-crucero.jpg",
     description: "En Eco-Well Health somos un espacio dedicado al aprendizaje y acompañamiento especializado en adicciones conductuales. Brindamos herramientas prácticas para ayudar a las personas a retomar el control frente a las adicciones a los videojuegos, las redes sociales y las compras impulsivas en internet. Además, contamos con un programa premium enfocado en sanar y superar la codependencia maternal, paternal o conyugal.",
     missionaryCall: "Buscamos misioneros y consejeros con vocación de acompañamiento espiritual y psicológico-pastoral para apoyar talleres de recuperación, prevención y mentoría a jóvenes y familias afectadas.",
     needs: [
@@ -127,7 +127,7 @@ export const MISSIONARY_PROJECTS: MissionaryProject[] = [
     location: "Cheguate, Tacaná",
     country: "Guatemala",
     category: "Educación Teológica y Biblioteca Fronteriza",
-    image: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/tacana.jpeg",
+    image: "/images/sedes/tacana.jpg",
     description: "Nuestra biblioteca y centro de estudios sirve como un hogar de apoyo para 11 institutos bíblicos en las zonas aledañas de Guatemala y México. Aquí, los estudiantes encuentran un refugio tranquilo para desconectarse del día a día, orar y concentrarse en su formación. Además, este mismo espacio es la sede de nuestra academia, donde cada cuatro meses reunimos a más de 100 personas para sumergirse en un estudio bíblico intensivo.",
     missionaryCall: "Invitamos a misioneros maestros, catalogadores de bibliotecas teológicas y predicadores dispuestos a ministrar en las jornadas intensivas con más de 100 estudiantes reunidos.",
     needs: [
@@ -142,7 +142,7 @@ export const MISSIONARY_PROJECTS: MissionaryProject[] = [
     location: "San Lorenzo, Valle",
     country: "Honduras",
     category: "Entrenamiento Misionero Rural y Práctico",
-    image: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/centromisionero.png",
+    image: "/images/proyectos/centromisionero.jpg",
     description: "El centro de misiones 'Heme aquí, envíame a mí' es el lugar perfecto para dar tus primeros pasos en el mundo misionero rural. Aquí, los estudiantes se internan durante varios días para vivir una experiencia transformadora que va mucho más allá de los libros. Aprenderás desde teología práctica hasta habilidades esenciales de supervivencia diaria, asegurando una preparación real y completa para el campo misionero.",
     missionaryCall: "Convocamos a misioneros veteranos, instructores de campo y colaboradores que deseen discipular a nuevas generaciones de obreros que irán a las aldeas más remotas de Centroamérica.",
     needs: [
@@ -159,7 +159,7 @@ export const ACADEMIC_PROGRAMS: AcademicProgram[] = [
     title: "Actualización Ministerial",
     subtitle: "Capacitación continua para pastores y líderes en las zonas rurales de Centroamérica",
     description: "Este programa busca profundizar en la teología práctica y en doctrinas básicas. Estudiamos el ABC del evangelio.",
-    image: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/estudiandotonala.jpg",
+    image: "/images/programas/estudiandotonala.jpg",
     badge: "Programa Pastoral",
     duration: "Indefinido · 1 encuentro mensual.",
     modality: "Por correspondencia + 1 Encuentro mensual de comunión y cátedra",
@@ -229,7 +229,7 @@ export const ACADEMIC_PROGRAMS: AcademicProgram[] = [
     title: "Consejería Bíblica",
     subtitle: "Un Llamado a la Formación Espiritual y Acompañamiento en Crisis",
     description: "Vivimos en un mundo que, como describe el apóstol Santiago, es 'animal y diabólico'. Los sistemas visibles están influenciados por mentes controladas por el mal. Sin embargo, los creyentes sabemos que somos extranjeros en este mundo y que nuestro destino final es el cielo. Este programa capacita a pastores y líderes para manejar casos complejos, guiando a la congregación en cómo Dios actúa en cada situación.",
-    image: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/consejeria.png",
+    image: "/images/programas/consejeria.jpg",
     badge: "Programa Pastoral",
     duration: "12 Meses (4 Ciclos Trimestrales)",
     modality: "Por correspondencia + 1 Encuentro mensual práctico",
@@ -288,7 +288,7 @@ export const ACADEMIC_PROGRAMS: AcademicProgram[] = [
     title: "Predicación Expositiva",
     subtitle: "Desarrollo de habilidades para estudiar, estructurar y comunicar la Palabra de Dios",
     description: "Formación intensiva que prepara al predicador para desentranar el significado original del texto bíblico, construir sermones ordenados y aplicarlos con fidelidad y unción a la vida de la congregación.",
-    image: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/expository.png",
+    image: "/images/programas/expository.jpg",
     badge: "Programa Pastoral",
     duration: "12 Meses (4 Ciclos Trimestrales)",
     modality: "Por correspondencia + Talleres y Laboratorios de Púlpito",
@@ -419,7 +419,7 @@ export const PASTOR_ISAIAS_PROFILE = {
   region: "Centroamérica y Sur de México",
   mountainPhoto: montanasCentroamericaImg,
   mountainCaption: "Montañas de Centroamérica y Sur de México — Campo Misionero",
-  portraitPhoto: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/isaias.jpg",
+  portraitPhoto: "/images/general/isaias.jpg",
   missionJourney: "El caminar del Misionero Isaías Martínez es un profundo testimonio de entrega absoluta a la expansión del Evangelio en Centroamérica. Su llamado comenzó en octubre de 1998, llevando Biblias a las regiones más remotas y geográficamente inaccesibles. Ya sea a caballo o cargando pesadas cajas sobre su propia espalda a través de escarpadas montañas, ha recorrido incontables kilómetros para escuchar y orar con creyentes que viven en lugares donde pocos se atreven a ir.",
   theologicalTraining: "Movido por la convicción de que un obrero debe trazar bien la Palabra de Verdad, ha dedicado años al estudio profundo de las Escrituras. Su pasión por la enseñanza lo ha llevado a servir como profesor de Biblia, Griego y Hebreo en diversos seminarios, incluyendo una etapa formativa de servicio junto al Dr. Noé Acosta en el Seminario Reformado Latinoamericano (SRL).",
   degrees: [
@@ -451,19 +451,19 @@ export const PASTOR_ISAIAS_PROFILE = {
   quote: "Mi vida se trata de servir a Dios junto a hermanos y hermanas que, por su ubicación geográfica o formación educativa, han sido marginados de la capacitación bíblica. Mi oración es que la distancia nunca sea un obstáculo para que un pastor reciba las herramientas necesarias para predicar fielmente a Cristo.",
   galleryPhotos: [
     {
-      url: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/1.jpg",
+      url: "/images/galeria/1.jpg",
       alt: "Labor misionera y enseñanza bíblica del Pastor Isaías Martínez (1)"
     },
     {
-      url: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/3.jpg",
+      url: "/images/galeria/3.jpg",
       alt: "Labor misionera y enseñanza bíblica del Pastor Isaías Martínez (3)"
     },
     {
-      url: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/4.jpg",
+      url: "/images/galeria/4.jpg",
       alt: "Labor misionera y enseñanza bíblica del Pastor Isaías Martínez (4)"
     },
     {
-      url: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/5.jpg",
+      url: "/images/galeria/5.jpg",
       alt: "Labor misionera y enseñanza bíblica del Pastor Isaías Martínez (5)"
     }
   ]
@@ -887,7 +887,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
     title: "Dr. en Teología",
     institution: "Iglesia Gracia sobre Gracia, El Salvador",
     initials: "JD",
-    photo: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/pastorjavier.jpeg"
+    photo: "/images/facultad/pastorjavier.jpg"
   },
   {
     id: "pastor-jorge-arturo-aranivas",
@@ -895,7 +895,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
     title: "Pastor",
     institution: "Third Baptist Church de Murfreesboro",
     initials: "JA",
-    photo: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/pastorarturo.png"
+    photo: "/images/facultad/pastorarturo.jpg"
   },
   {
     id: "dr-josias-kim",
@@ -903,7 +903,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
     title: "Dr. en Teología",
     institution: "Iglesia Presbiteriana Nicaragua · Originario de Corea",
     initials: "JK",
-    photo: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/josias.png"
+    photo: "/images/facultad/josias.jpg"
   },
   {
     id: "dr-noe-acosta",
@@ -911,7 +911,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
     title: "Dr. en Teología",
     institution: "Fundador de SRL, USA",
     initials: "NA",
-    photo: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/drnoeacostasrl.png"
+    photo: "/images/facultad/drnoeacostasrl.jpg"
   },
   {
     id: "dr-julio-benitez",
@@ -919,7 +919,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
     title: "Dr. en Teología",
     institution: "Iglesia de la Gracia, Colombia",
     initials: "JB",
-    photo: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/juliobenitez.png"
+    photo: "/images/facultad/juliobenitez.jpg"
   },
   {
     id: "dr-joe-fitzpatrick",
@@ -927,7 +927,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
     title: "Dr. en Teología",
     institution: "Misionero de MTW, USA",
     initials: "JF",
-    photo: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/FITZPATRICK.png"
+    photo: "/images/facultad/fitzpatrick.jpg"
   },
   {
     id: "dr-richard-smith",
@@ -935,7 +935,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
     title: "Dr. en Teología",
     institution: "Centro Kuyper, Argentina · Originario de USA",
     initials: "RS",
-    photo: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/richardsmith.jpg"
+    photo: "/images/facultad/richardsmith.jpg"
   }
 ];
 

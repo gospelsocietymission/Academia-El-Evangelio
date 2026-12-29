@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Users,
   BookOpen,
@@ -15,6 +15,8 @@ interface ViewFacultadProps {
 }
 
 export const ViewFacultad: React.FC<ViewFacultadProps> = () => {
+  const [failedPhotos, setFailedPhotos] = useState<Record<string, boolean>>({});
+
   return (
     <div className="bg-slate-950 text-slate-100 min-h-screen py-10 lg:py-16 w-full max-w-full overflow-x-hidden">
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
@@ -99,12 +101,22 @@ export const ViewFacultad: React.FC<ViewFacultadProps> = () => {
                 className="bg-slate-900 rounded-2xl border border-slate-800 hover:border-amber-400/50 p-5 shadow-lg flex flex-col items-center text-center space-y-3 transition-all duration-300 group"
               >
                 <div className="relative w-28 h-28 rounded-full overflow-hidden border-2 border-amber-400/50 p-0.5 bg-slate-950 group-hover:border-amber-400 transition-colors shadow-inner shrink-0">
-                  <img
-                    src={member.photo}
-                    alt={member.name}
-                    className="w-full h-full object-cover object-top rounded-full transition-transform duration-300 group-hover:scale-105"
-                    loading="lazy"
-                  />
+                  {failedPhotos[member.id] ? (
+                    <div className="w-full h-full rounded-full bg-slate-800 text-amber-300 font-serif font-bold text-2xl flex items-center justify-center">
+                      {member.initials}
+                    </div>
+                  ) : (
+                    <img
+                      src={member.photo}
+                      alt={member.name}
+                      className="w-full h-full object-cover object-top rounded-full transition-transform duration-300 group-hover:scale-105 block"
+                      loading="eager"
+                      decoding="sync"
+                      onError={() =>
+                        setFailedPhotos((prev) => ({ ...prev, [member.id]: true }))
+                      }
+                    />
+                  )}
                 </div>
 
                 <div className="space-y-1 w-full">
@@ -128,24 +140,24 @@ export const ViewFacultad: React.FC<ViewFacultadProps> = () => {
         <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-500/40 shadow-2xl">
           {/* Background Image */}
           <img
-            src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/zapatosdesgastado.jpg"
+            src="/images/general/zapatosdesgastado.jpg"
             alt="Zapatos desgastados en servicio misionero rural"
             className="absolute inset-0 w-full h-full object-cover object-center"
-            loading="lazy"
+            loading="eager"
           />
           {/* Rich dark overlay for high readability */}
           <div className="absolute inset-0 bg-gradient-to-b from-slate-950/90 via-slate-950/85 to-slate-950/95" />
 
           <div className="relative z-10 p-6 sm:p-10 lg:p-12 space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-center">
-              {/* Left Margin Photo Card: caminos.jpeg */}
+              {/* Left Margin Photo Card: caminos.jpg */}
               <div className="md:col-span-4 lg:col-span-4">
                 <div className="relative rounded-2xl overflow-hidden border-2 border-amber-400/50 shadow-2xl aspect-[4/3] md:aspect-[4/4] bg-slate-900">
                   <img
-                    src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/caminos.jpeg"
+                    src="/images/general/caminos.jpg"
                     alt="Caminos rurales hacia las comunidades misioneras"
                     className="w-full h-full object-cover object-center"
-                    loading="lazy"
+                    loading="eager"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
                   <span className="absolute bottom-3 left-3 right-3 text-[11px] font-semibold text-amber-200 tracking-wide drop-shadow">

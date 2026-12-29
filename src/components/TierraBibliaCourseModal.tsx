@@ -193,7 +193,7 @@ export const TierraBibliaCourseModal: React.FC<TierraBibliaCourseModalProps> = (
           <div className="p-5 sm:p-6 rounded-2xl bg-slate-950 border border-amber-500/30 flex flex-col sm:flex-row items-center sm:items-start gap-5">
             <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-xl shrink-0 bg-slate-900">
               <img
-                src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/FITZPATRICK.png"
+                src="/images/facultad/fitzpatrick.jpg"
                 alt="Dr. Joe Fitzpatrick"
                 className="w-full h-full object-cover object-top"
               />

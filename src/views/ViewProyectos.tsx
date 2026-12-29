@@ -21,8 +21,7 @@ import {
 import { MISSIONARY_PROJECTS, buildWhatsAppUrl } from '../data/academyData';
 import { MissionaryReportsModal } from '../components/MissionaryReportsModal';
 
-const SBT_APP_LOGO =
-  'https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/Santa-Biblia-Reina-Valera-SBT.jpg';
+const SBT_APP_LOGO = '/images/general/santa-biblia-sbt.jpg';
 const SBT_MANUAL_PDF =
   '/assets/aistudio/Manual_de_Uso_APP_Reina_Valera_SBT__Maquetacio_n_Limpia__29aad490.pdf';
 
@@ -174,8 +173,7 @@ export const ViewProyectos: React.FC = () => {
                           src={project.image}
                           alt={project.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                          referrerPolicy="no-referrer"
-                          loading="lazy"
+                          loading="eager"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
                         
@@ -278,8 +276,7 @@ export const ViewProyectos: React.FC = () => {
                         src={SBT_APP_LOGO}
                         alt="Santa Biblia Reina Valera SBT — Sociedad Bíblica Trinitaria"
                         className="w-full max-w-[290px] h-auto object-contain rounded-lg"
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
+                        loading="eager"
                       />
                     </div>
 

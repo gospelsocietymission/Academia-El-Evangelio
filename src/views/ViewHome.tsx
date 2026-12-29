@@ -227,10 +227,9 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
               <div className="w-full max-w-md rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/70 shadow-2xl">
                 <div className="relative aspect-[4/3] bg-slate-950">
                   <img
-                    src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/caminos.jpeg"
+                    src="/images/general/caminos.jpg"
                     alt="Caminos hacia el campo misionero — hasta lo último de la tierra"
                     className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
                     loading="eager"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
@@ -284,8 +283,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
                     src={branch.ruralImage}
                     alt={`Zona rural de ${branch.fullLocation}`}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
+                    loading="eager"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
                   <div className="absolute bottom-3.5 inset-x-4">
@@ -347,10 +345,10 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
             <div className="lg:col-span-6">
               <div className="rounded-2xl overflow-hidden border border-stone-300/80 shadow-lg bg-stone-200">
                 <img
-                  src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/pastoresmontana.jpeg"
+                  src="/images/general/pastoresmontana.jpg"
                   alt="Pastores de zonas montañosas y comunidades rurales"
                   className="w-full h-auto max-h-[420px] object-cover block"
-                  loading="lazy"
+                  loading="eager"
                 />
               </div>
             </div>
@@ -417,7 +415,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
               src={iaFeCristianaBg}
               alt="Inteligencia artificial, sabiduría eterna y fe cristiana"
               className="absolute inset-0 w-full h-full object-cover"
-              loading="lazy"
+              loading="eager"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/90 to-slate-950/80" />
 
@@ -425,10 +423,10 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
               <div className="lg:col-span-4 flex justify-center">
                 <div className="w-full max-w-[260px] aspect-[4/3.6] rounded-xl overflow-hidden border border-amber-400/50 shadow-xl bg-slate-950">
                   <img
-                    src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/iacristiano.jpeg"
+                    src="/images/general/iacristiano.jpg"
                     alt="Inteligencia artificial, sabiduría eterna y fe cristiana"
                     className="w-full h-full object-cover"
-                    loading="lazy"
+                    loading="eager"
                   />
                 </div>
               </div>
@@ -830,10 +828,10 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
           {/* Curso Permanente Destacado: Catecismo Menor de Westminster */}
           <div id="catecismo-westminster" className="relative rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl">
             <img
-              src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/paisaje.jpeg"
+              src="/images/general/paisaje.jpg"
               alt="Paisaje de campo - Catecismo Menor de Westminster"
               className="absolute inset-0 w-full h-full object-cover"
-              loading="lazy"
+              loading="eager"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/90 to-slate-950/85" />
 
@@ -841,10 +839,10 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
               <div className="lg:col-span-4 flex flex-col items-center text-center">
                 <div className="w-full max-w-[260px] aspect-[4/4.2] rounded-xl overflow-hidden border border-amber-400/50 shadow-xl bg-slate-950">
                   <img
-                    src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/isaiasdandoclases.jpeg"
+                    src="/images/general/isaiasdandoclases.jpg"
                     alt="Pastor Isaías Martínez impartiendo el Catecismo Menor de Westminster"
                     className="w-full h-full object-cover object-top"
-                    loading="lazy"
+                    loading="eager"
                   />
                 </div>
                 <div className="mt-3">
@@ -944,11 +942,10 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
               <div className="p-4 sm:p-5 rounded-2xl bg-slate-900 border border-amber-500/30 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-4 shadow-xl">
                 <div className="w-full sm:w-40 lg:w-44 xl:w-40 shrink-0 rounded-xl bg-white p-2 border border-slate-200 overflow-hidden">
                   <img
-                    src="https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/Plan-de-lectura.jpg"
+                    src="/images/general/plan-de-lectura.jpg"
                     alt="Plan de lectura de la Biblia en dos años — Sociedad Bíblica Trinitaria"
                     className="w-full h-auto object-contain rounded-lg"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
+                    loading="eager"
                   />
                 </div>
                 <div className="flex-1 text-center sm:text-left lg:text-center xl:text-left space-y-2.5">
