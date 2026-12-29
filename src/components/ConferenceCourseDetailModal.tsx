@@ -1134,8 +1134,13 @@ Ver detalles completos aquí: https://academiabiblica.net/#ia-sabiduria-eterna`;
         <div className="flex-1 overflow-y-auto p-4 sm:p-8 space-y-6">
           {/* Speaker: Pastor José Luis Amézquita */}
           <div className="p-5 sm:p-6 rounded-2xl bg-slate-950 border border-amber-500/30 flex flex-col sm:flex-row items-center sm:items-start gap-5">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-slate-900 border-2 border-amber-400/60 shadow-xl shrink-0 flex items-center justify-center text-amber-300 font-serif font-bold text-3xl">
-              JA
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-xl shrink-0 bg-slate-900">
+              <img
+                src="/images/general/joseluis.webp"
+                alt="Pastor José Luis Amézquita"
+                className="w-full h-full object-cover object-top"
+                loading="eager"
+              />
             </div>
             <div className="space-y-1.5 text-center sm:text-left">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
