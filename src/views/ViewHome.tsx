@@ -669,6 +669,10 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
                                 <ArrowRight className="w-3 h-3" />
                               </button>
                             </div>
+                          ) : conf.id === 'conf-managua-feb-2027' ? (
+                            <div className="w-full py-2.5 px-4 bg-stone-200/80 text-stone-600 rounded-xl text-xs font-bold uppercase tracking-wider text-center">
+                              Inscripciones cerradas (cupo lleno)
+                            </div>
                           ) : (
                             conf.id !== 'conf-nicaragua-reynaldo-enero-2027' &&
                             conf.id !== 'conf-tacana-guatemala-feb-2027' && (

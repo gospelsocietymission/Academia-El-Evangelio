@@ -663,6 +663,20 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
 
   // FEBRERO 2027 (Ordenado cronológicamente)
   {
+    id: "conf-managua-feb-2027",
+    title: "Principios de Liderazgo Ministerial",
+    theme: "Integridad y liderazgo ministerial",
+    date: "6 de Febrero, 2027",
+    time: "9:00 a.m. - 12:00 mediodía (incluye almuerzo)",
+    location: "Hotel Holiday Inn, Managua, Nicaragua",
+    country: "Nicaragua",
+    modality: "Presencial",
+    speakers: "Pastor José Luis Amézquita (Cornerstone Church, Simi Valley CA, USA)",
+    description: "Conferencia especial con el Pastor Amézquita sobre integridad y liderazgo ministerial en el Hotel Holiday Inn, Managua (incluye almuerzo). Entrada totalmente gratis.",
+    availableSpots: "Inscripciones cerradas (cupo lleno)",
+    status: "Inscripciones cerradas (cupo lleno)"
+  },
+  {
     id: "conf-tacana-guatemala-feb-2027",
     title: "Amando a mi Hermano",
     theme: "Amando a mi hermano",
