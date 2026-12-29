@@ -92,6 +92,7 @@ export interface MinistryPartner {
 export interface MinistryAlliesRegion {
   region: string;
   countryBadge: string;
+  description?: string;
   allies: {
     name: string;
     location?: string;

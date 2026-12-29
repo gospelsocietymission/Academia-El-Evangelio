@@ -59,7 +59,6 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
   const [isTierraBibliaOpen, setIsTierraBibliaOpen] = useState(() => window.location.hash === '#tierra-de-la-biblia');
   const [specialModalId, setSpecialModalId] = useState<SpecialConferenceModalId>(() => {
     if (window.location.hash === '#ia-sabiduria-eterna') return 'conf-ia-sabiduria-eterna';
-    if (window.location.hash === '#principios-liderazgo-ministerial') return 'conf-managua-feb-2027';
     return null;
   });
   const [isHistoriaBibliaOpen, setIsHistoriaBibliaOpen] = useState(false);
@@ -72,8 +71,6 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
         setIsTierraBibliaOpen(true);
       } else if (window.location.hash === '#ia-sabiduria-eterna') {
         setSpecialModalId('conf-ia-sabiduria-eterna');
-      } else if (window.location.hash === '#principios-liderazgo-ministerial') {
-        setSpecialModalId('conf-managua-feb-2027');
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -674,14 +671,6 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
                                 <ArrowRight className="w-3 h-3" />
                               </button>
                             </div>
-                          ) : conf.id === 'conf-managua-feb-2027' ? (
-                            <button
-                              onClick={() => setSpecialModalId('conf-managua-feb-2027')}
-                              className="w-full py-2.5 px-4 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-                            >
-                              <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                              <span>Ver Contenido de la Conferencia</span>
-                            </button>
                           ) : (
                             conf.id !== 'conf-nicaragua-reynaldo-enero-2027' &&
                             conf.id !== 'conf-tacana-guatemala-feb-2027' && (
@@ -1027,10 +1016,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
         modalId={specialModalId}
         onClose={() => {
           setSpecialModalId(null);
-          if (
-            window.location.hash === '#principios-liderazgo-ministerial' ||
-            window.location.hash === '#ia-sabiduria-eterna'
-          ) {
+          if (window.location.hash === '#ia-sabiduria-eterna') {
             window.history.replaceState(null, '', '#inicio');
           }
         }}

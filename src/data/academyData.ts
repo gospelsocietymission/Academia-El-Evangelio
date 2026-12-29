@@ -663,20 +663,6 @@ export const CONFERENCES_DATA: ConferenceEvent[] = [
 
   // FEBRERO 2027 (Ordenado cronológicamente)
   {
-    id: "conf-managua-feb-2027",
-    title: "Principios de Liderazgo Ministerial",
-    theme: "Principios de Liderazgo Ministerial",
-    date: "6 de Febrero, 2027",
-    time: "9:00 a.m. - 12:00 mediodía (incluye almuerzo)",
-    location: "Hotel Holiday Inn, Managua, Nicaragua",
-    country: "Nicaragua",
-    modality: "Presencial",
-    speakers: "Pastor José Luis Amézquita (Cornerstone Church, Simi Valley CA, USA)",
-    description: "Conferencia especial con el Pastor Amézquita sobre integridad y liderazgo ministerial en el Hotel Holiday Inn, Managua (incluye almuerzo). Entrada totalmente gratis.",
-    availableSpots: "Inscripciones cerradas (cupo lleno)",
-    status: "Inscripciones cerradas (cupo lleno)"
-  },
-  {
     id: "conf-tacana-guatemala-feb-2027",
     title: "Amando a mi Hermano",
     theme: "Amando a mi hermano",
@@ -877,6 +863,7 @@ export const MINISTRY_ALLIES_REGIONS: MinistryAlliesRegion[] = [
   {
     region: "Nuestros amigos Internacionales",
     countryBadge: "🌐 Nuestros amigos Internacionales",
+    description: "Nuestra amistad y cordialidad nos ayudan a servir mejor a nuestros estudiantes. Aclaramos que solo somos amigos: cada iglesia, ministerio u organización es completamente independiente a nivel operativo, administrativo y legal.",
     allies: [
       { name: "Gospel Society Mission", location: "El Salvador" },
       { name: "Iglesia \"Por la Gracia de Dios, San Miguel\"", location: "El Salvador" },
@@ -949,14 +936,6 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
     institution: "Centro Kuyper, Argentina · Originario de USA",
     initials: "RS",
     photo: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/richardsmith.jpg"
-  },
-  {
-    id: "pastor-jose-luis-amezquita",
-    name: "Pastor José Luis Amézquita",
-    title: "Pastor en Cornerstone Church Simi Valley",
-    institution: "Equipping the Church International (ECI)",
-    initials: "JA",
-    photo: "https://raw.githubusercontent.com/gospelsocietymission/Academia-El-Evangelio/main/fotoscomun/joseluis.png"
   }
 ];
 

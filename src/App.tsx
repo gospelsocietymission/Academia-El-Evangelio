@@ -45,7 +45,6 @@ export default function App() {
       } else if (hash === 'maestria-srl') {
         setCurrentPage('maestrias-srl');
       } else if (
-        hash === 'principios-liderazgo-ministerial' ||
         hash === 'ia-sabiduria-eterna' ||
         hash === 'tierra-de-la-biblia'
       ) {

@@ -214,6 +214,12 @@ _Deseamos vincularnos a la red de iglesias y ministerios aliados._`;
                 </select>
               </div>
 
+              {selectedCountry === 'Internacional' && (
+                <p className="text-xs text-amber-100/90 bg-amber-500/10 border border-amber-500/25 border-l-4 border-l-amber-400 rounded-xl px-4 py-3 leading-relaxed">
+                  Nuestra amistad y cordialidad nos ayudan a servir mejor a nuestros estudiantes. Aclaramos que solo somos amigos: cada iglesia, ministerio u organización es completamente independiente a nivel operativo, administrativo y legal.
+                </p>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {filteredChurches.map((church) => (
                   <div

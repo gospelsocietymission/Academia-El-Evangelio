@@ -93,6 +93,12 @@ export const ViewAliados: React.FC<ViewAliadosProps> = ({
                 </span>
               </div>
 
+              {regionGroup.description && (
+                <p className="text-xs sm:text-sm text-amber-100/90 bg-amber-500/10 border border-amber-500/25 border-l-4 border-l-amber-400 rounded-xl px-4 py-3 leading-relaxed">
+                  {regionGroup.description}
+                </p>
+              )}
+
               {/* Pequeños Iconitos */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {regionGroup.allies.map((ally, aIdx) => (
