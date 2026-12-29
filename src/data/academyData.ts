@@ -863,7 +863,7 @@ export const MINISTRY_ALLIES_REGIONS: MinistryAlliesRegion[] = [
   {
     region: "Nuestros amigos Internacionales",
     countryBadge: "🌐 Nuestros amigos Internacionales",
-    description: "Nuestra amistad y cordialidad nos ayudan a servir mejor a nuestros estudiantes. Aclaramos que solo somos amigos: cada iglesia, ministerio u organización es completamente independiente a nivel operativo, administrativo y legal.",
+    description: "Nuestra amistad y cordialidad nos ayudan a servir mejor a nuestros estudiantes. Dios bendiga a nuestros amigos internacionales.",
     allies: [
       { name: "Gospel Society Mission", location: "El Salvador" },
       { name: "Iglesia \"Por la Gracia de Dios, San Miguel\"", location: "El Salvador" },
