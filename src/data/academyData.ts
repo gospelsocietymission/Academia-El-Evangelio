@@ -108,8 +108,8 @@ export const PHYSICAL_BRANCHES: PhysicalBranch[] = [
 export const MISSIONARY_PROJECTS: MissionaryProject[] = [
   {
     id: "el-crucero-nicaragua",
-    title: "Eco-Well Health El Crucero",
-    location: "El Crucero",
+    title: "Eco-Well Health",
+    location: "",
     country: "Nicaragua",
     category: "Salud Integral y Adicciones Conductuales",
     image: "/images/proyectos/el-crucero.jpg",
@@ -1108,9 +1108,9 @@ export const MISSIONARY_REPORTS: import('../types').MissionaryReport[] = [
   },
   {
     id: "reporte-el-crucero-nicaragua-2026",
-    title: "Reporte de Consejeria: Eco-Well Health El Crucero",
+    title: "Reporte de Consejeria: Eco-Well Health",
     date: "Agosto 2026",
-    location: "El Crucero, Nicaragua",
+    location: "Nicaragua",
     author: "Equipo de Consejeria Biblica Pastoral",
     summary: "Balance de los talleres de orientacion familiar, prevencion de adicciones conductuales y restauracion espiritual para jovenes y matrimonios.",
     highlights: [

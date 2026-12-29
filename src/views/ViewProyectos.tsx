@@ -100,7 +100,7 @@ export const ViewProyectos: React.FC = () => {
                   : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
               }`}
             >
-              Nicaragua (El Crucero)
+              Nicaragua
             </button>
             <button
               onClick={() => setSelectedFilter('Guatemala')}
@@ -179,7 +179,7 @@ export const ViewProyectos: React.FC = () => {
                         
                         <div className="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md border border-amber-500/30 px-3 py-1 rounded-md text-xs font-semibold text-amber-300 flex items-center gap-1.5">
                           <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                          <span>{project.location}, {project.country}</span>
+                          <span>{project.location ? `${project.location}, ${project.country}` : project.country}</span>
                         </div>
 
                         <div className="absolute bottom-3 left-4 right-4">
@@ -227,7 +227,7 @@ export const ViewProyectos: React.FC = () => {
 
                   <div className="p-5 sm:p-6 pt-0">
                     <a
-                      href={buildWhatsAppUrl(`Hola, soy misionero/voluntario y deseo sumarme al proyecto "${project.title}" en ${project.location}, ${project.country}. ¿Cómo puedo coordinar mi participación?`)}
+                      href={buildWhatsAppUrl(`Hola, soy misionero/voluntario y deseo sumarme al proyecto "${project.title}" en ${project.location ? `${project.location}, ${project.country}` : project.country}. ¿Cómo puedo coordinar mi participación?`)}
                       target="_blank"
                       rel="noreferrer"
                       className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-colors"
