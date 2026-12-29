@@ -982,7 +982,7 @@ export const FIELD_MENTORS: FieldMentor[] = [
     id: "m-3",
     name: "Pastor Alexis Núñez",
     role: "Pastor en Iglesia Cristo Vive",
-    location: "Mentor en Academia de Ahuachapán, El Salvador"
+    location: "Colaborador de Academia de Ahuachapán, El Salvador"
   },
   {
     id: "m-18",
