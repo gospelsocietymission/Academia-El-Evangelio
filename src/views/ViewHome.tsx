@@ -30,7 +30,7 @@ import { ConferenceEvent } from '../types';
 import { TierraBibliaCourseModal } from '../components/TierraBibliaCourseModal';
 import { ConferenceCourseDetailModal, SpecialConferenceModalId } from '../components/ConferenceCourseDetailModal';
 import { HistoriaBibliaRequestModal } from '../components/HistoriaBibliaRequestModal';
-import iaFeCristianaBg from '../assets/images/ia_fe_cristiana_1794698078051.jpg';
+import iaFeCristianaBg from '../assets/images/ia_fe_cristiana.webp';
 
 interface ViewHomeProps {
   onNavigateToProgramas: () => void;
@@ -184,7 +184,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>6 Sedes Físicas Oficiales en Centroamérica</span>
+                  <span>7 Sedes Físicas Oficiales en Centroamérica</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
@@ -227,7 +227,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
               <div className="w-full max-w-md rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/70 shadow-2xl">
                 <div className="relative aspect-[4/3] bg-slate-950">
                   <img
-                    src="/images/general/caminos.jpg"
+                    src="/images/general/caminos.webp"
                     alt="Caminos hacia el campo misionero — hasta lo último de la tierra"
                     className="w-full h-full object-cover"
                     loading="eager"
@@ -238,7 +238,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
                       Presencia Regional
                     </span>
                     <span className="font-serif font-bold text-white block text-lg">
-                      5 Países · 6 Sedes Oficiales
+                      5 Países · 7 Sedes Oficiales
                     </span>
                   </div>
                 </div>
@@ -277,15 +277,21 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
                 key={branch.id}
                 className="rounded-2xl overflow-hidden border border-stone-200 bg-white hover:border-amber-600/50 transition-colors flex flex-col justify-between group"
               >
-                {/* Fotografía limpia con únicamente País y Ciudad */}
+                {/* Fotografía con insignia de zona del país, País y Ciudad */}
                 <div className="relative aspect-[16/10] bg-stone-900 overflow-hidden">
                   <img
                     src={branch.ruralImage}
-                    alt={`Zona rural de ${branch.fullLocation}`}
+                    alt={`Sede de ${branch.fullLocation} (${branch.zone})`}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="eager"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                  <div className="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-sm border border-amber-400/40 px-2.5 py-1 rounded-md inline-flex items-center gap-1.5 shadow">
+                    <MapPin className="w-3 h-3 text-amber-400 shrink-0" />
+                    <span className="text-[11px] font-semibold text-amber-200 leading-none">
+                      {branch.zone}
+                    </span>
+                  </div>
                   <div className="absolute bottom-3.5 inset-x-4">
                     <span className="text-[11px] font-semibold uppercase tracking-widest text-amber-300 block">
                       {branch.country}
@@ -345,7 +351,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
             <div className="lg:col-span-6">
               <div className="rounded-2xl overflow-hidden border border-stone-300/80 shadow-lg bg-stone-200">
                 <img
-                  src="/images/general/pastoresmontana.jpg"
+                  src="/images/general/pastoresmontana.webp"
                   alt="Pastores de zonas montañosas y comunidades rurales"
                   className="w-full h-auto max-h-[420px] object-cover block"
                   loading="eager"
@@ -423,7 +429,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
               <div className="lg:col-span-4 flex justify-center">
                 <div className="w-full max-w-[260px] aspect-[4/3.6] rounded-xl overflow-hidden border border-amber-400/50 shadow-xl bg-slate-950">
                   <img
-                    src="/images/general/iacristiano.jpg"
+                    src="/images/general/iacristiano.webp"
                     alt="Inteligencia artificial, sabiduría eterna y fe cristiana"
                     className="w-full h-full object-cover"
                     loading="eager"
@@ -670,8 +676,17 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
                               </button>
                             </div>
                           ) : conf.id === 'conf-managua-feb-2027' ? (
-                            <div className="w-full py-2.5 px-4 bg-stone-200/80 text-stone-600 rounded-xl text-xs font-bold uppercase tracking-wider text-center">
-                              Inscripciones cerradas (cupo lleno)
+                            <div className="space-y-2.5 text-center">
+                              <div className="w-full py-2.5 px-4 bg-stone-200/80 text-stone-600 rounded-xl text-xs font-bold uppercase tracking-wider text-center">
+                                Inscripciones cerradas (cupo lleno)
+                              </div>
+                              <button
+                                onClick={() => setSpecialModalId(conf.id as SpecialConferenceModalId)}
+                                className="text-xs font-semibold text-stone-700 hover:text-amber-700 underline-offset-4 hover:underline cursor-pointer inline-flex items-center gap-1"
+                              >
+                                <span>Ver detalles de la conferencia</span>
+                                <ArrowRight className="w-3 h-3" />
+                              </button>
                             </div>
                           ) : (
                             conf.id !== 'conf-nicaragua-reynaldo-enero-2027' &&
@@ -832,7 +847,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
           {/* Curso Permanente Destacado: Catecismo Menor de Westminster */}
           <div id="catecismo-westminster" className="relative rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl">
             <img
-              src="/images/general/paisaje.jpg"
+              src="/images/general/paisaje.webp"
               alt="Paisaje de campo - Catecismo Menor de Westminster"
               className="absolute inset-0 w-full h-full object-cover"
               loading="eager"
@@ -843,7 +858,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
               <div className="lg:col-span-4 flex flex-col items-center text-center">
                 <div className="w-full max-w-[260px] aspect-[4/4.2] rounded-xl overflow-hidden border border-amber-400/50 shadow-xl bg-slate-950">
                   <img
-                    src="/images/general/isaiasdandoclases.jpg"
+                    src="/images/general/isaiasdandoclases.webp"
                     alt="Pastor Isaías Martínez impartiendo el Catecismo Menor de Westminster"
                     className="w-full h-full object-cover object-top"
                     loading="eager"
@@ -946,7 +961,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
               <div className="p-4 sm:p-5 rounded-2xl bg-slate-900 border border-amber-500/30 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-4 shadow-xl">
                 <div className="w-full sm:w-40 lg:w-44 xl:w-40 shrink-0 rounded-xl bg-white p-2 border border-slate-200 overflow-hidden">
                   <img
-                    src="/images/general/plan-de-lectura.jpg"
+                    src="/images/general/plan-de-lectura.webp"
                     alt="Plan de lectura de la Biblia en dos años — Sociedad Bíblica Trinitaria"
                     className="w-full h-auto object-contain rounded-lg"
                     loading="eager"

@@ -42,7 +42,7 @@ export const SectionBranchesAndProjects: React.FC = () => {
               }`}
             >
               <Building2 className="w-4 h-4" />
-              <span>Nuestras 6 Sedes Físicas</span>
+              <span>Nuestras 7 Sedes Físicas</span>
             </button>
             <button
               onClick={() => setActiveTab('proyectos')}

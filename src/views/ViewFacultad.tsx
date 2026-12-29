@@ -140,7 +140,7 @@ export const ViewFacultad: React.FC<ViewFacultadProps> = () => {
         <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-500/40 shadow-2xl">
           {/* Background Image */}
           <img
-            src="/images/general/zapatosdesgastado.jpg"
+            src="/images/general/zapatosdesgastado.webp"
             alt="Zapatos desgastados en servicio misionero rural"
             className="absolute inset-0 w-full h-full object-cover object-center"
             loading="eager"
@@ -154,7 +154,7 @@ export const ViewFacultad: React.FC<ViewFacultadProps> = () => {
               <div className="md:col-span-4 lg:col-span-4">
                 <div className="relative rounded-2xl overflow-hidden border-2 border-amber-400/50 shadow-2xl aspect-[4/3] md:aspect-[4/4] bg-slate-900">
                   <img
-                    src="/images/general/caminos.jpg"
+                    src="/images/general/caminos.webp"
                     alt="Caminos rurales hacia las comunidades misioneras"
                     className="w-full h-full object-cover object-center"
                     loading="eager"

@@ -21,7 +21,7 @@ import {
 import { MISSIONARY_PROJECTS, buildWhatsAppUrl } from '../data/academyData';
 import { MissionaryReportsModal } from '../components/MissionaryReportsModal';
 
-const SBT_APP_LOGO = '/images/general/santa-biblia-sbt.jpg';
+const SBT_APP_LOGO = '/images/general/santa-biblia-sbt.webp';
 const SBT_MANUAL_PDF =
   '/assets/aistudio/Manual_de_Uso_APP_Reina_Valera_SBT__Maquetacio_n_Limpia__29aad490.pdf';
 

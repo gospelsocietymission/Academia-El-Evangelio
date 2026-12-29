@@ -1,14 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { Navbar, NavPage } from './components/Navbar';
 import { ViewHome } from './views/ViewHome';
-import { ViewProgramas } from './views/ViewProgramas';
-import { ViewQuienesSomos } from './views/ViewQuienesSomos';
-import { ViewFacultad } from './views/ViewFacultad';
-import { ViewAliados } from './views/ViewAliados';
-import { ViewAcuerdoEntendimiento } from './views/ViewAcuerdoEntendimiento';
-import { ViewProyectos } from './views/ViewProyectos';
-import { ViewMaestriasSrl } from './views/ViewMaestriasSrl';
 import { EnrollmentModal } from './components/EnrollmentModal';
 import { ConferenceRegisterModal } from './components/ConferenceRegisterModal';
 import { PastConferencesModal } from './components/PastConferencesModal';
@@ -16,6 +9,14 @@ import { DonationModal } from './components/DonationModal';
 import { AlliedChurchesModal } from './components/AlliedChurchesModal';
 import { Toast } from './components/Toast';
 import { ConferenceEvent, EnrollmentSubmission } from './types';
+
+const ViewProgramas = lazy(() => import('./views/ViewProgramas').then((m) => ({ default: m.ViewProgramas })));
+const ViewQuienesSomos = lazy(() => import('./views/ViewQuienesSomos').then((m) => ({ default: m.ViewQuienesSomos })));
+const ViewFacultad = lazy(() => import('./views/ViewFacultad').then((m) => ({ default: m.ViewFacultad })));
+const ViewAliados = lazy(() => import('./views/ViewAliados').then((m) => ({ default: m.ViewAliados })));
+const ViewAcuerdoEntendimiento = lazy(() => import('./views/ViewAcuerdoEntendimiento').then((m) => ({ default: m.ViewAcuerdoEntendimiento })));
+const ViewProyectos = lazy(() => import('./views/ViewProyectos').then((m) => ({ default: m.ViewProyectos })));
+const ViewMaestriasSrl = lazy(() => import('./views/ViewMaestriasSrl').then((m) => ({ default: m.ViewMaestriasSrl })));
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<NavPage>('inicio');
@@ -84,64 +85,72 @@ export default function App() {
 
       {/* Main View Router */}
       <main className="flex-1 w-full max-w-full overflow-x-hidden">
-        {currentPage === 'inicio' && (
-          <ViewHome
-            onNavigateToProgramas={() => handleSelectPage('programas')}
-            onNavigateToQuienesSomos={() => handleSelectPage('quienes-somos')}
-            onNavigateToFacultad={() => handleSelectPage('facultad')}
-            onNavigateToAliados={() => handleSelectPage('aliados')}
-            onNavigateToProyectos={() => handleSelectPage('proyectos')}
-            onOpenDonation={() => setIsDonationModalOpen(true)}
-            onOpenEnrollment={() => setIsEnrollmentOpen(true)}
-            onOpenPastConferences={() => setIsPastConferencesOpen(true)}
-            onRegisterConference={handleRegisterConference}
-          />
-        )}
+        <Suspense
+          fallback={
+            <div className="min-h-[50vh] flex items-center justify-center bg-slate-950 text-amber-300 text-sm font-medium">
+              Cargando...
+            </div>
+          }
+        >
+          {currentPage === 'inicio' && (
+            <ViewHome
+              onNavigateToProgramas={() => handleSelectPage('programas')}
+              onNavigateToQuienesSomos={() => handleSelectPage('quienes-somos')}
+              onNavigateToFacultad={() => handleSelectPage('facultad')}
+              onNavigateToAliados={() => handleSelectPage('aliados')}
+              onNavigateToProyectos={() => handleSelectPage('proyectos')}
+              onOpenDonation={() => setIsDonationModalOpen(true)}
+              onOpenEnrollment={() => setIsEnrollmentOpen(true)}
+              onOpenPastConferences={() => setIsPastConferencesOpen(true)}
+              onRegisterConference={handleRegisterConference}
+            />
+          )}
 
-        {currentPage === 'programas' && (
-          <ViewProgramas
-            onOpenEnrollment={() => setIsEnrollmentOpen(true)}
-            onEnrollmentSubmitted={handleEnrollmentSubmitted}
-            onNavigateToMaestriasSrl={() => handleSelectPage('maestrias-srl')}
-          />
-        )}
+          {currentPage === 'programas' && (
+            <ViewProgramas
+              onOpenEnrollment={() => setIsEnrollmentOpen(true)}
+              onEnrollmentSubmitted={handleEnrollmentSubmitted}
+              onNavigateToMaestriasSrl={() => handleSelectPage('maestrias-srl')}
+            />
+          )}
 
-        {currentPage === 'quienes-somos' && (
-          <ViewQuienesSomos
-            onNavigateToProgramas={() => handleSelectPage('programas')}
-            onNavigateToProyectos={() => handleSelectPage('proyectos')}
-            onOpenEnrollment={() => setIsEnrollmentOpen(true)}
-          />
-        )}
+          {currentPage === 'quienes-somos' && (
+            <ViewQuienesSomos
+              onNavigateToProgramas={() => handleSelectPage('programas')}
+              onNavigateToProyectos={() => handleSelectPage('proyectos')}
+              onOpenEnrollment={() => setIsEnrollmentOpen(true)}
+            />
+          )}
 
-        {currentPage === 'facultad' && (
-          <ViewFacultad
-            onNavigateToProgramas={() => handleSelectPage('programas')}
-            onOpenEnrollment={() => setIsEnrollmentOpen(true)}
-          />
-        )}
+          {currentPage === 'facultad' && (
+            <ViewFacultad
+              onNavigateToProgramas={() => handleSelectPage('programas')}
+              onOpenEnrollment={() => setIsEnrollmentOpen(true)}
+            />
+          )}
 
-        {currentPage === 'aliados' && (
-          <ViewAliados
-            onOpenAlliedChurchesModal={() => setIsAlliedChurchesOpen(true)}
-          />
-        )}
+          {currentPage === 'aliados' && (
+            <ViewAliados
+              onOpenAlliedChurchesModal={() => setIsAlliedChurchesOpen(true)}
+            />
+          )}
 
-        {currentPage === 'acuerdo' && (
-          <ViewAcuerdoEntendimiento
-            onShowToast={(msg) => setToastMessage(msg)}
-          />
-        )}
+          {currentPage === 'acuerdo' && (
+            <ViewAcuerdoEntendimiento
+              onShowToast={(msg) => setToastMessage(msg)}
+            />
+          )}
 
-        {currentPage === 'proyectos' && (
-          <ViewProyectos />
-        )}
+          {currentPage === 'proyectos' && (
+            <ViewProyectos />
+          )}
 
-        {currentPage === 'maestrias-srl' && (
-          <ViewMaestriasSrl
-            onBackToProgramas={() => handleSelectPage('programas')}
-          />
-        )}
+          {currentPage === 'maestrias-srl' && (
+            <ViewMaestriasSrl
+              onBackToProgramas={() => handleSelectPage('programas')}
+            />
+          )}
+        </Suspense>
       </main>
 
       {currentPage !== 'inicio' && (

@@ -359,7 +359,7 @@ export const ViewQuienesSomos: React.FC<ViewQuienesSomosProps> = () => {
                   <div className="lg:col-span-5">
                     <div className="rounded-2xl overflow-hidden border border-amber-500/30 bg-slate-950 shadow-2xl">
                       <img
-                        src="/images/general/antesydespues.jpg"
+                        src="/images/general/antesydespues.webp"
                         alt="Antes y después del ministerio del Pastor Isaías desde 1998"
                         className="w-full h-auto block object-contain"
                         loading="eager"

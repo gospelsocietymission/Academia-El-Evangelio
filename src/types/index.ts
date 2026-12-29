@@ -63,6 +63,7 @@ export interface PhysicalBranch {
   id: string;
   country: string;
   city: string;
+  zone: string;
   fullLocation: string;
   type: string;
   description: string;
