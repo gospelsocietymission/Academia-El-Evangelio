@@ -280,7 +280,7 @@ export const ViewAcuerdoEntendimiento: React.FC<ViewAcuerdoEntendimientoProps> =
                     type="text"
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    placeholder="Ej. Cartago, Costa Rica / Tipitapa, Nicaragua"
+                    placeholder="Ej. Cartago, Costa Rica / Somoto, Madriz, Nicaragua"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white placeholder:text-slate-500"
                   />
                 </div>

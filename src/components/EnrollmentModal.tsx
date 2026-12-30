@@ -181,7 +181,7 @@ _Enviado desde academiabiblica.net_`;
                     type="text"
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    placeholder="Ej. Chinandega, Tipitapa, Ahuachapán..."
+                    placeholder="Ej. Chinandega, Somoto, Ahuachapán..."
                     className="w-full p-2.5 rounded-lg border border-stone-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500"
                   />
                 </div>

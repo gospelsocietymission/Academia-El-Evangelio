@@ -123,7 +123,7 @@ export const SectionInstitution: React.FC<SectionInstitutionProps> = ({
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   <Globe className="w-4 h-4 text-amber-400" />
-                  <span>Nuestras 7 Sedes Físicas</span>
+                  <span>Nuestras 6 Sedes Físicas</span>
                 </button>
 
                 <button

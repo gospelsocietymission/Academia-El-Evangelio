@@ -146,7 +146,7 @@ _Enviado desde academiabiblica.net_`;
                 <div>
                   <span className="text-slate-400 text-[11px] block">Sedes Oficiales Físicas:</span>
                   <span className="text-white font-medium text-[11px] leading-relaxed">
-                    Ahuachapán (El Salvador) · Chinandega: Puerto Corinto, Tonalá, Puerto Morazán, Somotillo y Tipitapa (Nicaragua) · Cartago (Costa Rica) · Tacaná (Guatemala) · San Lorenzo — Centro Misionero "Heme aquí, envíame a mí" (Honduras)
+                    Ahuachapán (El Salvador) · Chinandega: Puerto Corinto, Tonalá, Puerto Morazán, Somotillo y Somoto, Madriz (Nicaragua) · Cartago (Costa Rica) · Tacaná (Guatemala) · San Lorenzo — Centro Misionero "Heme aquí, envíame a mí" (Honduras)
                   </span>
                 </div>
               </div>
@@ -266,7 +266,7 @@ _Enviado desde academiabiblica.net_`;
                       type="text"
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      placeholder="Ej. Chinandega, Ahuachapán, Tipitapa..."
+                      placeholder="Ej. Chinandega, Ahuachapán, Somoto..."
                       className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                     />
                   </div>

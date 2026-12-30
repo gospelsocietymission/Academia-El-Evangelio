@@ -184,7 +184,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>7 Sedes Físicas Oficiales en Centroamérica</span>
+                  <span>6 Sedes Físicas Oficiales en Centroamérica</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
@@ -238,7 +238,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
                       Presencia Regional
                     </span>
                     <span className="font-serif font-bold text-white block text-lg">
-                      5 Países · 7 Sedes Oficiales
+                      5 Países · 6 Sedes Oficiales
                     </span>
                   </div>
                 </div>
@@ -459,7 +459,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
                   <span><strong className="text-white">Maestro:</strong> Pastor Isaías Martínez</span>
                   <span><strong className="text-white">Lugar:</strong> Nicaragua y El Salvador</span>
                   <span><strong className="text-white">Duración:</strong> 2 horas (8:00 a 10:00)</span>
-                  <span><strong className="text-white">Beneficio:</strong> Certificado + App IA ($1,250)</span>
+                  <span className="sm:col-span-2"><strong className="text-white">Se le otorgará al participante:</strong> Certificado de participación + una IA para su negocio valorado en $1,250</span>
                 </div>
 
                 <div className="pt-2 flex flex-wrap items-center gap-4">

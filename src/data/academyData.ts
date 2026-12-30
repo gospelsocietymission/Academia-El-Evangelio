@@ -71,16 +71,6 @@ export const PHYSICAL_BRANCHES: PhysicalBranch[] = [
     ruralImage: "/images/sedes/chinandega.webp"
   },
   {
-    id: "tipitapa",
-    country: "Nicaragua",
-    city: "Tipitapa",
-    zone: "Centro de Nicaragua",
-    fullLocation: "Tipitapa, Nicaragua",
-    type: "Sede de Capacitación Pastoral",
-    description: "Espacio formativo para pastores de comunidades rurales del valle lacustre y zonas periféricas, con talleres prácticos de homilética y hermenéutica.",
-    ruralImage: "/images/sedes/tipitapa.webp"
-  },
-  {
     id: "cartago",
     country: "Costa Rica",
     city: "Cartago",
@@ -827,7 +817,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "faq-2",
     question: "¿En qué países y ciudades tienen sedes físicas oficiales?",
-    answer: "Contamos con sedes físicas operativas en: Ahuachapán (El Salvador), Chinandega y Tipitapa (Nicaragua), Cartago (Costa Rica), Tacaná (Guatemala) y San Lorenzo, Valle (Honduras).",
+    answer: "Contamos con sedes físicas operativas en: Ahuachapán (El Salvador), Chinandega y Somoto, Madriz (Nicaragua), Cartago (Costa Rica), Tacaná (Guatemala) y San Lorenzo, Valle (Honduras).",
     category: "Metodología"
   },
   {
