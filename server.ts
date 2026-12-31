@@ -1,0 +1,316 @@
+import 'dotenv/config';
+import express, { Request, Response } from 'express';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { GoogleGenAI } from '@google/genai';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT) || 3000;
+const app = express();
+
+app.use(express.json({ limit: '2mb' }));
+
+interface TranslatableActivity {
+  id: string;
+  dateLabel: string;
+  location: string;
+  heading: string;
+  body: string;
+  asBullet: boolean;
+  photoCaptions: string[];
+}
+
+interface TranslatableSection {
+  id: string;
+  title: string;
+  activities: TranslatableActivity[];
+}
+
+interface TranslatablePriority {
+  id: string;
+  title: string;
+  description: string;
+}
+
+interface TranslatableUpcoming {
+  id: string;
+  monthLabel: string;
+  description: string;
+}
+
+interface TranslatableAppendixCaption {
+  id: string;
+  caption: string;
+}
+
+interface TranslatablePayload {
+  periodLabel: string;
+  salutation: string;
+  senderName: string;
+  recipientOrg: string;
+  introText: string;
+  signOff: string;
+  sections: TranslatableSection[];
+  priorities: TranslatablePriority[];
+  upcomingActivities: TranslatableUpcoming[];
+  appendixCaptions: TranslatableAppendixCaption[];
+}
+
+const MAX_STR = 12000;
+const clampStr = (val: unknown, max = MAX_STR): string => {
+  if (typeof val !== 'string') return '';
+  return val.slice(0, max);
+};
+
+function sanitizePayload(raw: unknown): TranslatablePayload | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+
+  const sectionsRaw = Array.isArray(r.sections) ? r.sections.slice(0, 40) : [];
+  const prioritiesRaw = Array.isArray(r.priorities) ? r.priorities.slice(0, 40) : [];
+  const upcomingRaw = Array.isArray(r.upcomingActivities) ? r.upcomingActivities.slice(0, 40) : [];
+  const appendixRaw = Array.isArray(r.appendixCaptions) ? r.appendixCaptions.slice(0, 80) : [];
+
+  return {
+    periodLabel: clampStr(r.periodLabel, 120),
+    salutation: clampStr(r.salutation, 200),
+    senderName: clampStr(r.senderName, 160),
+    recipientOrg: clampStr(r.recipientOrg, 200),
+    introText: clampStr(r.introText, 5000),
+    signOff: clampStr(r.signOff, 300),
+    sections: sectionsRaw.map((sec, sIdx) => {
+      const s = (sec && typeof sec === 'object' ? sec : {}) as Record<string, unknown>;
+      const actsRaw = Array.isArray(s.activities) ? s.activities.slice(0, 60) : [];
+      return {
+        id: clampStr(s.id, 80) || `sec-${sIdx}`,
+        title: clampStr(s.title, 300),
+        activities: actsRaw.map((act, aIdx) => {
+          const a = (act && typeof act === 'object' ? act : {}) as Record<string, unknown>;
+          const caps = Array.isArray(a.photoCaptions) ? a.photoCaptions.slice(0, 20) : [];
+          return {
+            id: clampStr(a.id, 80) || `act-${sIdx}-${aIdx}`,
+            dateLabel: clampStr(a.dateLabel, 160),
+            location: clampStr(a.location, 200),
+            heading: clampStr(a.heading, 240),
+            body: clampStr(a.body, 8000),
+            asBullet: Boolean(a.asBullet),
+            photoCaptions: caps.map((c) => clampStr(c, 500)),
+          };
+        }),
+      };
+    }),
+    priorities: prioritiesRaw.map((p, idx) => {
+      const item = (p && typeof p === 'object' ? p : {}) as Record<string, unknown>;
+      return {
+        id: clampStr(item.id, 80) || `prio-${idx}`,
+        title: clampStr(item.title, 240),
+        description: clampStr(item.description, 2000),
+      };
+    }),
+    upcomingActivities: upcomingRaw.map((u, idx) => {
+      const item = (u && typeof u === 'object' ? u : {}) as Record<string, unknown>;
+      return {
+        id: clampStr(item.id, 80) || `upc-${idx}`,
+        monthLabel: clampStr(item.monthLabel, 160),
+        description: clampStr(item.description, 2000),
+      };
+    }),
+    appendixCaptions: appendixRaw.map((c, idx) => {
+      const item = (c && typeof c === 'object' ? c : {}) as Record<string, unknown>;
+      return {
+        id: clampStr(item.id, 80) || `app-${idx}`,
+        caption: clampStr(item.caption, 500),
+      };
+    }),
+  };
+}
+
+const RESPONSE_SCHEMA = {
+  type: 'object',
+  properties: {
+    periodLabel: { type: 'string' },
+    salutation: { type: 'string' },
+    senderName: { type: 'string' },
+    recipientOrg: { type: 'string' },
+    introText: { type: 'string' },
+    signOff: { type: 'string' },
+    sections: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          title: { type: 'string' },
+          activities: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                id: { type: 'string' },
+                dateLabel: { type: 'string' },
+                location: { type: 'string' },
+                heading: { type: 'string' },
+                body: { type: 'string' },
+                asBullet: { type: 'boolean' },
+                photoCaptions: {
+                  type: 'array',
+                  items: { type: 'string' },
+                },
+              },
+              required: ['id', 'dateLabel', 'location', 'heading', 'body', 'asBullet', 'photoCaptions'],
+            },
+          },
+        },
+        required: ['id', 'title', 'activities'],
+      },
+    },
+    priorities: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          title: { type: 'string' },
+          description: { type: 'string' },
+        },
+        required: ['id', 'title', 'description'],
+      },
+    },
+    upcomingActivities: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          monthLabel: { type: 'string' },
+          description: { type: 'string' },
+        },
+        required: ['id', 'monthLabel', 'description'],
+      },
+    },
+    appendixCaptions: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          caption: { type: 'string' },
+        },
+        required: ['id', 'caption'],
+      },
+    },
+  },
+  required: [
+    'periodLabel',
+    'salutation',
+    'senderName',
+    'recipientOrg',
+    'introText',
+    'signOff',
+    'sections',
+    'priorities',
+    'upcomingActivities',
+    'appendixCaptions',
+  ],
+};
+
+const SYSTEM_INSTRUCTION = `You are a native American English editor and missionary communications translator.
+Your task is to translate a Spanish missionary report written by Missionary Isaías Martínez for the Board of Directors of Teaching Mission International (TMI) — specifically Chuck Lokey and the TMI Board — into natural, idiomatic, polished **native American English**.
+
+Style and accuracy rules:
+1. Sound like a fluent, educated American English writer addressing a U.S. Christian ministry board: clear, warm, reverent, dignified, and professional. Avoid literal "Spanglish" calques.
+2. Preserve EVERY exact ID field ("id"), boolean ("asBullet"), array length, and structure verbatim. Do not add, remove, or reorder items.
+3. Preserve all personal names, city/country names, Scripture book/chapter/verse references (using standard American English Bible abbreviations/names like "Matthew 16:18", "Romans 8:31-39", "John 1:1", "Psalm 19:7-11").
+4. Format dates in natural American English (e.g., "August 2", "July 31 and August 1", "October 2, 2026", "August 2026").
+5. Use natural U.S. ministry terminology (e.g., "pastoral training", "church planting", "Reformed theology", "Westminster Shorter Catechism", "Bible exposition", "Scripture distribution", "prayer requests", "Board of Directors", "Missionary Isaías Martínez").
+6. When translating Spanish church names, keep the Spanish name with an optional crisp English meaning in parentheses if helpful, e.g., Gracia sin Fin (Endless Grace) Reformed Church.
+7. Keep empty strings empty. Do NOT invent new facts, greetings, or organizations.
+8. CRITICAL: Do NOT insert "Academia Bíblica El Evangelio", "academiabiblica.net", or any academy/website name anywhere unless that exact phrase already appears in the user's input text.
+9. Preserve paragraph breaks (newlines) inside "body" and "introText". Remove emojis if present so the report stays executive and print-ready.`;
+
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({ ok: true });
+});
+
+app.post('/api/translate-tmi', async (req: Request, res: Response) => {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    res.status(500).json({
+      error: 'No se encontró GEMINI_API_KEY en el servidor. Configura la clave en Settings > Secrets para activar la traducción al inglés nativo.',
+    });
+    return;
+  }
+
+  const payload = sanitizePayload(req.body?.payload);
+  if (!payload) {
+    res.status(400).json({ error: 'Formato de datos inválido para traducir.' });
+    return;
+  }
+
+  const ai = new GoogleGenAI({
+    apiKey,
+    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+  });
+
+  try {
+    const interaction = await ai.interactions.create({
+      model: 'gemini-helium',
+      system_instruction: SYSTEM_INSTRUCTION,
+      input: `Translate every human-readable field of the following JSON missionary report from Spanish into fluent, natural native American English. Return strictly valid JSON matching the exact schema and preserving all "id" values, "asBullet" booleans, and array lengths.\n\n${JSON.stringify(payload)}`,
+      store: false,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: RESPONSE_SCHEMA,
+      },
+    });
+
+    const jsonStr = interaction.output_text?.trim();
+    if (!jsonStr) {
+      res.status(502).json({ error: 'El servicio de traducción no devolvió contenido. Intenta nuevamente.' });
+      return;
+    }
+
+    const parsed = JSON.parse(jsonStr) as TranslatablePayload;
+    res.json({ translated: parsed });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Error desconocido al traducir.';
+    const statusMatch = message.match(/\b(400|403|404|429|500|502|503)\b/);
+    const statusCode = statusMatch ? Number(statusMatch[1]) : 502;
+
+    let userMessage = 'No se pudo completar la traducción al inglés. Intenta nuevamente en unos segundos.';
+    if (statusCode === 400 || statusCode === 403 || /API_KEY_INVALID|PERMISSION_DENIED/i.test(message)) {
+      userMessage = 'La clave GEMINI_API_KEY no es válida o no tiene permisos. Verifica la configuración en Settings > Secrets.';
+    } else if (statusCode === 429 || /RESOURCE_EXHAUSTED/i.test(message)) {
+      userMessage = 'Se alcanzó el límite temporal de traducciones. Espera unos momentos e intenta de nuevo.';
+    }
+
+    console.error('[translate-tmi] Error:', message);
+    res.status(statusCode >= 400 && statusCode < 600 ? statusCode : 502).json({ error: userMessage });
+  }
+});
+
+async function startServer() {
+  if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distPath = path.resolve(__dirname, 'dist');
+    app.use(express.static(distPath));
+    app.get('*', (_req: Request, res: Response) => {
+      res.sendFile(path.join(distPath, 'index.html'));
+    });
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server listening on http://localhost:${PORT}`);
+  });
+}
+
+startServer();

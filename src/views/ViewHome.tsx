@@ -18,6 +18,7 @@ import {
   PlayCircle,
   ChevronDown,
   ChevronUp,
+  FileText,
 } from 'lucide-react';
 import {
   INSTITUTION_INFO,
@@ -42,6 +43,7 @@ interface ViewHomeProps {
   onOpenEnrollment: () => void;
   onOpenPastConferences: () => void;
   onRegisterConference: (conf: ConferenceEvent) => void;
+  onOpenInternalReports: () => void;
 }
 
 export const ViewHome: React.FC<ViewHomeProps> = ({
@@ -53,6 +55,7 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
   onOpenDonation,
   onOpenPastConferences,
   onRegisterConference,
+  onOpenInternalReports,
 }) => {
   const [confFilter, setConfFilter] = useState<'all' | 'Enero 2027' | 'Febrero 2027' | 'Marzo 2027'>('all');
   const [showHistoricalPast, setShowHistoricalPast] = useState(false);
@@ -1017,6 +1020,15 @@ export const ViewHome: React.FC<ViewHomeProps> = ({
               <button onClick={onNavigateToAliados} className="hover:text-slate-300 cursor-pointer">Aliados</button>
               <button onClick={onNavigateToProyectos} className="hover:text-slate-300 cursor-pointer">Proyectos</button>
               <button onClick={onOpenDonation} className="text-amber-400 hover:text-amber-300 cursor-pointer">Donar</button>
+              <button
+                type="button"
+                onClick={onOpenInternalReports}
+                className="inline-flex items-center gap-1 text-slate-500 hover:text-amber-300 cursor-pointer transition-colors"
+                title="Sistema interno de reportes para patrocinadores"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Administración</span>
+              </button>
             </div>
           </div>
 
