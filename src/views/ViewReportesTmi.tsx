@@ -21,6 +21,7 @@ import {
   Eye,
   X,
   User,
+  LogOut,
 } from 'lucide-react';
 import {
   TmiActivityItem,
@@ -31,10 +32,13 @@ import {
 } from '../types/tmiReport';
 import { compressImageFile, createUid } from '../utils/imageCompress';
 import { generateTmiReportPdf } from '../utils/tmiPdfGenerator';
+import { auth } from '../lib/firebase';
 
 interface ViewReportesTmiProps {
   onBack: () => void;
   onShowToast?: (msg: string) => void;
+  adminEmail?: string;
+  onSignOut?: () => void;
 }
 
 type EditorTab = 'portada' | 'actividades' | 'prioridades' | 'proximas' | 'anexo';
@@ -232,6 +236,8 @@ function extractTranslatablePayload(draft: TmiReportDraft): TmiTranslatablePaylo
 export const ViewReportesTmi: React.FC<ViewReportesTmiProps> = ({
   onBack,
   onShowToast,
+  adminEmail,
+  onSignOut,
 }) => {
   const [draft, setDraft] = useState<TmiReportDraft>(() => {
     try {
@@ -473,9 +479,18 @@ export const ViewReportesTmi: React.FC<ViewReportesTmiProps> = ({
       const payload = extractTranslatablePayload(draft);
       const fingerprint = JSON.stringify(payload);
 
+      const currentUser = auth.currentUser;
+      if (!currentUser) {
+        throw new Error('Tu sesión no está activa. Inicia sesión nuevamente en Administración.');
+      }
+      const idToken = await currentUser.getIdToken();
+
       const response = await fetch('/api/translate-tmi', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
         body: JSON.stringify({ payload }),
       });
 
@@ -823,6 +838,17 @@ export const ViewReportesTmi: React.FC<ViewReportesTmiProps> = ({
               <RotateCcw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Nuevo</span>
             </button>
+            {onSignOut && (
+              <button
+                type="button"
+                onClick={onSignOut}
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
+                title={adminEmail ? `Cerrar sesión (${adminEmail})` : 'Cerrar sesión'}
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Salir</span>
+              </button>
+            )}
           </div>
         </div>
       </header>

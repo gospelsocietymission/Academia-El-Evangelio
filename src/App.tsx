@@ -18,6 +18,7 @@ const ViewAcuerdoEntendimiento = lazy(() => import('./views/ViewAcuerdoEntendimi
 const ViewProyectos = lazy(() => import('./views/ViewProyectos').then((m) => ({ default: m.ViewProyectos })));
 const ViewMaestriasSrl = lazy(() => import('./views/ViewMaestriasSrl').then((m) => ({ default: m.ViewMaestriasSrl })));
 const ViewReportesTmi = lazy(() => import('./views/ViewReportesTmi').then((m) => ({ default: m.ViewReportesTmi })));
+const AdminAuthGate = lazy(() => import('./components/AdminAuthGate').then((m) => ({ default: m.AdminAuthGate })));
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<NavPage>('inicio');
@@ -34,7 +35,7 @@ export default function App() {
   useEffect(() => {
     const syncFromHash = () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash === 'reportes-tmi') {
+      if (hash === 'administracion' || hash === 'reportes-tmi') {
         setIsInternalReportOpen(true);
         return;
       }
@@ -73,7 +74,7 @@ export default function App() {
 
   const handleOpenInternalReports = () => {
     setIsInternalReportOpen(true);
-    window.location.hash = 'reportes-tmi';
+    window.location.hash = 'administracion';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -92,14 +93,20 @@ export default function App() {
         <Suspense
           fallback={
             <div className="min-h-screen flex items-center justify-center bg-slate-950 text-amber-300 text-sm font-medium">
-              Cargando sistema de reportes...
+              Cargando acceso privado...
             </div>
           }
         >
-          <ViewReportesTmi
-            onBack={() => handleSelectPage('inicio')}
-            onShowToast={(msg) => setToastMessage(msg)}
-          />
+          <AdminAuthGate onBack={() => handleSelectPage('inicio')}>
+            {({ user, onSignOut }) => (
+              <ViewReportesTmi
+                onBack={() => handleSelectPage('inicio')}
+                onShowToast={(msg) => setToastMessage(msg)}
+                adminEmail={user.email || undefined}
+                onSignOut={onSignOut}
+              />
+            )}
+          </AdminAuthGate>
         </Suspense>
         <Toast
           message={toastMessage}

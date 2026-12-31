@@ -1,14 +1,45 @@
 import 'dotenv/config';
 import express, { Request, Response } from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
+import { initializeApp, getApp, getApps } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const app = express();
+
+const PRIMARY_ADMIN_EMAIL = 'gospelsocietymission@gmail.com';
+const EXTRA_ADMIN_EMAILS = (process.env.ADMIN_ALLOWED_EMAILS || '')
+  .split(',')
+  .map((e) => e.trim().toLowerCase())
+  .filter(Boolean);
+const ALLOWED_ADMIN_EMAILS = new Set([
+  PRIMARY_ADMIN_EMAIL.toLowerCase(),
+  ...EXTRA_ADMIN_EMAILS,
+]);
+
+let firebaseProjectId = '';
+try {
+  const cfgPath = path.resolve(__dirname, 'firebase-applet-config.json');
+  const rawCfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8')) as {
+    projectId?: string;
+  };
+  firebaseProjectId = rawCfg.projectId || '';
+} catch (err) {
+  console.error('[auth] Unable to read firebase-applet-config.json:', err);
+}
+
+const adminApp =
+  firebaseProjectId && firebaseProjectId !== 'remixed-project-id'
+    ? getApps().length
+      ? getApp()
+      : initializeApp({ projectId: firebaseProjectId })
+    : null;
 
 app.use(express.json({ limit: '2mb' }));
 
@@ -235,6 +266,39 @@ app.get('/api/health', (_req: Request, res: Response) => {
 });
 
 app.post('/api/translate-tmi', async (req: Request, res: Response) => {
+  // Enforce authenticated, verified administrator token before calling Gemini
+  if (!adminApp) {
+    res.status(503).json({
+      error: 'La verificación de autenticación no está disponible en este servidor.',
+    });
+    return;
+  }
+
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    res.status(401).json({
+      error: 'Acceso no autorizado. Inicia sesión en Administración para continuar.',
+    });
+    return;
+  }
+
+  const idToken = authHeader.slice('Bearer '.length).trim();
+  try {
+    const decoded = await getAuth(adminApp).verifyIdToken(idToken);
+    const email = (decoded.email || '').toLowerCase();
+    if (!decoded.email_verified || !ALLOWED_ADMIN_EMAILS.has(email)) {
+      res.status(403).json({
+        error: 'Tu cuenta no tiene permisos para usar el servicio interno de traducción.',
+      });
+      return;
+    }
+  } catch {
+    res.status(401).json({
+      error: 'Tu sesión expiró o no es válida. Vuelve a iniciar sesión en Administración.',
+    });
+    return;
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     res.status(500).json({
