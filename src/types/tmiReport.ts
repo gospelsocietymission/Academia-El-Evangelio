@@ -1,4 +1,4 @@
-export type SponsorId = 'tmi';
+export type SponsorId = 'tmi' | 'sbt';
 
 export interface TmiPhotoItem {
   id: string;
@@ -101,4 +101,101 @@ export interface TmiTranslatablePayload {
   priorities: TmiTranslatablePriority[];
   upcomingActivities: TmiTranslatableUpcoming[];
   appendixCaptions: TmiTranslatableAppendixCaption[];
+}
+
+// ============================================================
+// SOCIEDAD BÍBLICA TRINITARIA (SBT / TBS) REPORT INTERFACES
+// ============================================================
+
+export interface SbtBulletItem {
+  id: string;
+  label: string; // e.g., "Inducción Digital"
+  text: string;
+}
+
+export interface SbtActivityItem {
+  id: string;
+  dateLabel: string; // e.g., "14 de Septiembre"
+  title: string; // e.g., "Capacitación y Navegación Web (Modalidad Online)"
+  body: string; // Optional intro paragraph
+  bullets: SbtBulletItem[];
+  photos: TmiPhotoItem[];
+}
+
+export interface SbtUpcomingEvent {
+  id: string;
+  dateLabel: string; // e.g., "02 de Octubre"
+  location: string; // e.g., "Estelí, Nicaragua"
+  activity: string;
+  speaker: string;
+  donation: string;
+  reach: string;
+  materials: string;
+}
+
+export interface SbtPrayerItem {
+  id: string;
+  title: string; // e.g., "Vehículo de Transporte Misionero (4x4)"
+  description: string;
+}
+
+export interface SbtReportDraft {
+  reportTitle: string; // e.g., "REPORTE DE ACTIVIDADES SBT +"
+  periodSubtitle: string; // e.g., "septiembre de 2026"
+  periodLabel: string; // e.g., "Septiembre 2026"
+  preparedBy: string; // e.g., "Isaías Martínez"
+  preparedRole: string; // e.g., "Pastor Misionero"
+  coverPhoto: TmiPhotoItem | null;
+  coverCaption: string; // e.g., "Laguna de Apoyo, Masaya, Nicaragua"
+  introText: string; // Multiple paragraphs separated by blank lines
+  activities: SbtActivityItem[];
+  specialContextTitle: string; // e.g., "Contexto especial de Nicaragua"
+  specialContextBody: string;
+  upcomingSectionTitle: string; // e.g., "Próximos Eventos y Proyecciones (Octubre 2026)"
+  upcomingEvents: SbtUpcomingEvent[];
+  prayerSectionTitle: string; // e.g., "Peticiones de Oración y Necesidades del Ministerio"
+  prayerItems: SbtPrayerItem[];
+  closingStatement: string;
+  signOff: string; // e.g., "Atentamente,"
+  letterPhotos: TmiPhotoItem[]; // Full-page supporting letters/receipts
+  galleryPhotos: TmiPhotoItem[]; // Photo gallery pages
+  galleryLayout: '1-per-page' | '2-per-page';
+  updatedAt: string;
+}
+
+export interface SbtTranslatablePayload {
+  reportTitle: string;
+  periodSubtitle: string;
+  periodLabel: string;
+  preparedBy: string;
+  preparedRole: string;
+  coverCaption: string;
+  introText: string;
+  activities: Array<{
+    id: string;
+    dateLabel: string;
+    title: string;
+    body: string;
+    bullets: Array<{ id: string; label: string; text: string }>;
+    photoCaptions: string[];
+  }>;
+  specialContextTitle: string;
+  specialContextBody: string;
+  upcomingSectionTitle: string;
+  upcomingEvents: Array<{
+    id: string;
+    dateLabel: string;
+    location: string;
+    activity: string;
+    speaker: string;
+    donation: string;
+    reach: string;
+    materials: string;
+  }>;
+  prayerSectionTitle: string;
+  prayerItems: Array<{ id: string; title: string; description: string }>;
+  closingStatement: string;
+  signOff: string;
+  letterCaptions: Array<{ id: string; caption: string }>;
+  galleryCaptions: Array<{ id: string; caption: string }>;
 }

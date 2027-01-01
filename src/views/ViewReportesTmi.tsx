@@ -24,6 +24,7 @@ import {
   LogOut,
 } from 'lucide-react';
 import {
+  SponsorId,
   TmiActivityItem,
   TmiPhotoItem,
   TmiReportDraft,
@@ -33,6 +34,7 @@ import {
 import { compressImageFile, createUid } from '../utils/imageCompress';
 import { generateTmiReportPdf } from '../utils/tmiPdfGenerator';
 import { auth } from '../lib/firebase';
+import { SbtReportEditor } from '../components/SbtReportEditor';
 
 interface ViewReportesTmiProps {
   onBack: () => void;
@@ -239,6 +241,25 @@ export const ViewReportesTmi: React.FC<ViewReportesTmiProps> = ({
   adminEmail,
   onSignOut,
 }) => {
+  const [activeSponsor, setActiveSponsor] = useState<SponsorId>(() => {
+    try {
+      const saved = localStorage.getItem('sponsor_report_active_tab_v1');
+      if (saved === 'sbt' || saved === 'tmi') return saved;
+    } catch {
+      // ignore
+    }
+    return 'tmi';
+  });
+
+  const handleChangeSponsor = (next: SponsorId) => {
+    setActiveSponsor(next);
+    try {
+      localStorage.setItem('sponsor_report_active_tab_v1', next);
+    } catch {
+      // ignore
+    }
+  };
+
   const [draft, setDraft] = useState<TmiReportDraft>(() => {
     try {
       const saved = localStorage.getItem(DRAFT_STORAGE_KEY);
@@ -804,40 +825,46 @@ export const ViewReportesTmi: React.FC<ViewReportesTmiProps> = ({
                   Sistema Interno de Reportes
                 </h1>
                 <span className="hidden md:inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[10px] font-semibold uppercase tracking-wider shrink-0">
-                  TMI
+                  {activeSponsor === 'sbt' ? 'SBT' : 'TMI'}
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 truncate">
-                Misionero Isaías Martínez · Destinatario: Teaching Mission International
+                {activeSponsor === 'sbt'
+                  ? 'Pastor Misionero Isaías Martínez · Destinatario: Sociedad Bíblica Trinitaria'
+                  : 'Misionero Isaías Martínez · Destinatario: Teaching Mission International'}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {lastSavedAt && (
+            {activeSponsor === 'tmi' && lastSavedAt && (
               <span className="hidden lg:inline-flex items-center gap-1 text-[11px] text-emerald-400 mr-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Guardado {lastSavedAt}</span>
               </span>
             )}
-            <button
-              type="button"
-              onClick={handleLoadSample}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-amber-200 border border-slate-700 transition-colors cursor-pointer"
-              title="Cargar plantilla guía basada en el formato mensual"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Plantilla guía</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setConfirmClear(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-red-950/60 text-xs font-medium text-slate-300 hover:text-red-200 border border-slate-700 hover:border-red-800 transition-colors cursor-pointer"
-              title="Iniciar reporte en blanco"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Nuevo</span>
-            </button>
+            {activeSponsor === 'tmi' && (
+              <>
+                <button
+                  type="button"
+                  onClick={handleLoadSample}
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-amber-200 border border-slate-700 transition-colors cursor-pointer"
+                  title="Cargar plantilla guía basada en el formato mensual"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Plantilla guía</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmClear(true)}
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-red-950/60 text-xs font-medium text-slate-300 hover:text-red-200 border border-slate-700 hover:border-red-800 transition-colors cursor-pointer"
+                  title="Iniciar reporte en blanco"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Nuevo</span>
+                </button>
+              </>
+            )}
             {onSignOut && (
               <button
                 type="button"
@@ -862,23 +889,31 @@ export const ViewReportesTmi: React.FC<ViewReportesTmiProps> = ({
               Patrocinador:
             </span>
             <select
-              value={draft.sponsor}
-              onChange={(e) => setDraft((prev) => ({ ...prev, sponsor: e.target.value as 'tmi' }))}
+              value={activeSponsor}
+              onChange={(e) => handleChangeSponsor(e.target.value as SponsorId)}
               className="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 font-semibold text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500"
             >
               <option value="tmi">Teaching Mission International (TMI)</option>
+              <option value="sbt">Sociedad Bíblica Trinitaria (SBT)</option>
             </select>
             <span className="text-[11px] text-slate-500">
-              (PDF sin ninguna mención institucional externa; solo de parte de Misionero Isaías Martínez)
+              {activeSponsor === 'sbt'
+                ? '(Cada borrador se guarda por separado · PDF emitido a nombre de Isaías Martínez)'
+                : '(PDF sin ninguna mención institucional externa; solo de parte de Misionero Isaías Martínez)'}
             </span>
           </div>
-          {isCompressing && (
+          {activeSponsor === 'tmi' && isCompressing && (
             <div className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
               <span>Optimizando fotos...</span>
             </div>
           )}
         </div>
+
+        {activeSponsor === 'sbt' ? (
+          <SbtReportEditor onShowToast={onShowToast} />
+        ) : (
+        <>
 
         {/* Alerts */}
         {errorMsg && (
@@ -1886,6 +1921,8 @@ export const ViewReportesTmi: React.FC<ViewReportesTmiProps> = ({
             </div>
           </aside>
         </div>
+        </>
+        )}
       </div>
 
       {/* Confirm Clear Modal */}

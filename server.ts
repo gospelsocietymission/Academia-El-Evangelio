@@ -265,13 +265,12 @@ app.get('/api/health', (_req: Request, res: Response) => {
   res.json({ ok: true });
 });
 
-app.post('/api/translate-tmi', async (req: Request, res: Response) => {
-  // Enforce authenticated, verified administrator token before calling Gemini
+async function verifyAdminRequest(req: Request, res: Response): Promise<boolean> {
   if (!adminApp) {
     res.status(503).json({
       error: 'La verificación de autenticación no está disponible en este servidor.',
     });
-    return;
+    return false;
   }
 
   const authHeader = req.headers.authorization;
@@ -279,7 +278,7 @@ app.post('/api/translate-tmi', async (req: Request, res: Response) => {
     res.status(401).json({
       error: 'Acceso no autorizado. Inicia sesión en Administración para continuar.',
     });
-    return;
+    return false;
   }
 
   const idToken = authHeader.slice('Bearer '.length).trim();
@@ -290,14 +289,20 @@ app.post('/api/translate-tmi', async (req: Request, res: Response) => {
       res.status(403).json({
         error: 'Tu cuenta no tiene permisos para usar el servicio interno de traducción.',
       });
-      return;
+      return false;
     }
+    return true;
   } catch {
     res.status(401).json({
       error: 'Tu sesión expiró o no es válida. Vuelve a iniciar sesión en Administración.',
     });
-    return;
+    return false;
   }
+}
+
+app.post('/api/translate-tmi', async (req: Request, res: Response) => {
+  const authorized = await verifyAdminRequest(req, res);
+  if (!authorized) return;
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -352,6 +357,264 @@ app.post('/api/translate-tmi', async (req: Request, res: Response) => {
     }
 
     console.error('[translate-tmi] Error:', message);
+    res.status(statusCode >= 400 && statusCode < 600 ? statusCode : 502).json({ error: userMessage });
+  }
+});
+
+// ============================================================
+// SBT (Sociedad Bíblica Trinitaria / Trinitarian Bible Society)
+// ============================================================
+
+function sanitizeSbtPayload(raw: unknown) {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  const actsRaw = Array.isArray(r.activities) ? r.activities.slice(0, 40) : [];
+  const upcomingRaw = Array.isArray(r.upcomingEvents) ? r.upcomingEvents.slice(0, 40) : [];
+  const prayersRaw = Array.isArray(r.prayerItems) ? r.prayerItems.slice(0, 40) : [];
+  const lettersRaw = Array.isArray(r.letterCaptions) ? r.letterCaptions.slice(0, 20) : [];
+  const galleryRaw = Array.isArray(r.galleryCaptions) ? r.galleryCaptions.slice(0, 80) : [];
+
+  return {
+    reportTitle: clampStr(r.reportTitle, 200),
+    periodSubtitle: clampStr(r.periodSubtitle, 120),
+    periodLabel: clampStr(r.periodLabel, 120),
+    preparedBy: clampStr(r.preparedBy, 160),
+    preparedRole: clampStr(r.preparedRole, 120),
+    coverCaption: clampStr(r.coverCaption, 300),
+    introText: clampStr(r.introText, 5000),
+    activities: actsRaw.map((act, idx) => {
+      const a = (act && typeof act === 'object' ? act : {}) as Record<string, unknown>;
+      const bulletsRaw = Array.isArray(a.bullets) ? a.bullets.slice(0, 30) : [];
+      const capsRaw = Array.isArray(a.photoCaptions) ? a.photoCaptions.slice(0, 20) : [];
+      return {
+        id: clampStr(a.id, 80) || `sact-${idx}`,
+        dateLabel: clampStr(a.dateLabel, 120),
+        title: clampStr(a.title, 260),
+        body: clampStr(a.body, 5000),
+        bullets: bulletsRaw.map((b, bIdx) => {
+          const item = (b && typeof b === 'object' ? b : {}) as Record<string, unknown>;
+          return {
+            id: clampStr(item.id, 80) || `bul-${idx}-${bIdx}`,
+            label: clampStr(item.label, 160),
+            text: clampStr(item.text, 2500),
+          };
+        }),
+        photoCaptions: capsRaw.map((c) => clampStr(c, 500)),
+      };
+    }),
+    specialContextTitle: clampStr(r.specialContextTitle, 240),
+    specialContextBody: clampStr(r.specialContextBody, 5000),
+    upcomingSectionTitle: clampStr(r.upcomingSectionTitle, 240),
+    upcomingEvents: upcomingRaw.map((u, idx) => {
+      const item = (u && typeof u === 'object' ? u : {}) as Record<string, unknown>;
+      return {
+        id: clampStr(item.id, 80) || `supc-${idx}`,
+        dateLabel: clampStr(item.dateLabel, 120),
+        location: clampStr(item.location, 200),
+        activity: clampStr(item.activity, 1500),
+        speaker: clampStr(item.speaker, 300),
+        donation: clampStr(item.donation, 1000),
+        reach: clampStr(item.reach, 600),
+        materials: clampStr(item.materials, 800),
+      };
+    }),
+    prayerSectionTitle: clampStr(r.prayerSectionTitle, 240),
+    prayerItems: prayersRaw.map((p, idx) => {
+      const item = (p && typeof p === 'object' ? p : {}) as Record<string, unknown>;
+      return {
+        id: clampStr(item.id, 80) || `spr-${idx}`,
+        title: clampStr(item.title, 240),
+        description: clampStr(item.description, 2000),
+      };
+    }),
+    closingStatement: clampStr(r.closingStatement, 2000),
+    signOff: clampStr(r.signOff, 160),
+    letterCaptions: lettersRaw.map((l, idx) => {
+      const item = (l && typeof l === 'object' ? l : {}) as Record<string, unknown>;
+      return { id: clampStr(item.id, 80) || `let-${idx}`, caption: clampStr(item.caption, 500) };
+    }),
+    galleryCaptions: galleryRaw.map((g, idx) => {
+      const item = (g && typeof g === 'object' ? g : {}) as Record<string, unknown>;
+      return { id: clampStr(item.id, 80) || `gal-${idx}`, caption: clampStr(item.caption, 500) };
+    }),
+  };
+}
+
+const SBT_RESPONSE_SCHEMA = {
+  type: 'object',
+  properties: {
+    reportTitle: { type: 'string' },
+    periodSubtitle: { type: 'string' },
+    periodLabel: { type: 'string' },
+    preparedBy: { type: 'string' },
+    preparedRole: { type: 'string' },
+    coverCaption: { type: 'string' },
+    introText: { type: 'string' },
+    activities: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          dateLabel: { type: 'string' },
+          title: { type: 'string' },
+          body: { type: 'string' },
+          bullets: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                id: { type: 'string' },
+                label: { type: 'string' },
+                text: { type: 'string' },
+              },
+              required: ['id', 'label', 'text'],
+            },
+          },
+          photoCaptions: { type: 'array', items: { type: 'string' } },
+        },
+        required: ['id', 'dateLabel', 'title', 'body', 'bullets', 'photoCaptions'],
+      },
+    },
+    specialContextTitle: { type: 'string' },
+    specialContextBody: { type: 'string' },
+    upcomingSectionTitle: { type: 'string' },
+    upcomingEvents: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          dateLabel: { type: 'string' },
+          location: { type: 'string' },
+          activity: { type: 'string' },
+          speaker: { type: 'string' },
+          donation: { type: 'string' },
+          reach: { type: 'string' },
+          materials: { type: 'string' },
+        },
+        required: ['id', 'dateLabel', 'location', 'activity', 'speaker', 'donation', 'reach', 'materials'],
+      },
+    },
+    prayerSectionTitle: { type: 'string' },
+    prayerItems: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          title: { type: 'string' },
+          description: { type: 'string' },
+        },
+        required: ['id', 'title', 'description'],
+      },
+    },
+    closingStatement: { type: 'string' },
+    signOff: { type: 'string' },
+    letterCaptions: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: { id: { type: 'string' }, caption: { type: 'string' } },
+        required: ['id', 'caption'],
+      },
+    },
+    galleryCaptions: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: { id: { type: 'string' }, caption: { type: 'string' } },
+        required: ['id', 'caption'],
+      },
+    },
+  },
+  required: [
+    'reportTitle',
+    'periodSubtitle',
+    'periodLabel',
+    'preparedBy',
+    'preparedRole',
+    'coverCaption',
+    'introText',
+    'activities',
+    'specialContextTitle',
+    'specialContextBody',
+    'upcomingSectionTitle',
+    'upcomingEvents',
+    'prayerSectionTitle',
+    'prayerItems',
+    'closingStatement',
+    'signOff',
+    'letterCaptions',
+    'galleryCaptions',
+  ],
+};
+
+const SBT_SYSTEM_INSTRUCTION = `You are a fluent native English editor translating a Spanish ministry activity report addressed to Sociedad Bíblica Trinitaria (SBT) — Trinitarian Bible Society (TBS) — prepared by Pastor Missionary Isaías Martínez.
+
+Style and accuracy rules:
+1. Write crisp, respectful, dignified, idiomatic native English appropriate for Trinitarian Bible Society leadership.
+2. Preserve EVERY exact "id" field and array length verbatim. Do not add, remove, or reorder items.
+3. Use standard TBS terminology: "Trinitarian Bible Society (TBS)", "Received Text (Textus Receptus)", "Reina-Valera TBS", "Sola Scriptura", "Bible distribution", "Bible Day celebration", "letter of appreciation", "Pastor Missionary".
+4. Preserve all personal names, city/country names, and exact dates formatted naturally in English (e.g., "September 14", "October 2").
+5. Keep empty strings empty. Do NOT invent new facts, organizations, or websites.
+6. CRITICAL: Do NOT insert "Academia Bíblica El Evangelio", "academiabiblica.net", or any unrelated website/academy name unless already present in the input.
+7. Preserve paragraph breaks (newlines) inside "introText", "body", and "specialContextBody". Remove emojis if present.`;
+
+app.post('/api/translate-sbt', async (req: Request, res: Response) => {
+  const authorized = await verifyAdminRequest(req, res);
+  if (!authorized) return;
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    res.status(500).json({
+      error: 'No se encontró GEMINI_API_KEY en el servidor. Configura la clave en Settings > Secrets para activar la traducción al inglés.',
+    });
+    return;
+  }
+
+  const payload = sanitizeSbtPayload(req.body?.payload);
+  if (!payload) {
+    res.status(400).json({ error: 'Formato de datos inválido para traducir el reporte SBT.' });
+    return;
+  }
+
+  const ai = new GoogleGenAI({
+    apiKey,
+    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+  });
+
+  try {
+    const interaction = await ai.interactions.create({
+      model: 'gemini-helium',
+      system_instruction: SBT_SYSTEM_INSTRUCTION,
+      input: `Translate every human-readable field of the following JSON SBT activity report from Spanish into fluent, natural native English for Trinitarian Bible Society (TBS). Return strictly valid JSON matching the exact schema and preserving all "id" values and array lengths.\n\n${JSON.stringify(payload)}`,
+      store: false,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: SBT_RESPONSE_SCHEMA,
+      },
+    });
+
+    const jsonStr = interaction.output_text?.trim();
+    if (!jsonStr) {
+      res.status(502).json({ error: 'El servicio de traducción no devolvió contenido. Intenta nuevamente.' });
+      return;
+    }
+
+    res.json({ translated: JSON.parse(jsonStr) });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Error desconocido al traducir.';
+    const statusMatch = message.match(/\b(400|403|404|429|500|502|503)\b/);
+    const statusCode = statusMatch ? Number(statusMatch[1]) : 502;
+    let userMessage = 'No se pudo completar la traducción al inglés. Intenta nuevamente en unos segundos.';
+    if (statusCode === 400 || statusCode === 403 || /API_KEY_INVALID|PERMISSION_DENIED/i.test(message)) {
+      userMessage = 'La clave GEMINI_API_KEY no es válida o no tiene permisos. Verifica la configuración en Settings > Secrets.';
+    } else if (statusCode === 429 || /RESOURCE_EXHAUSTED/i.test(message)) {
+      userMessage = 'Se alcanzó el límite temporal de traducciones. Espera unos momentos e intenta de nuevo.';
+    }
+    console.error('[translate-sbt] Error:', message);
     res.status(statusCode >= 400 && statusCode < 600 ? statusCode : 502).json({ error: userMessage });
   }
 });
