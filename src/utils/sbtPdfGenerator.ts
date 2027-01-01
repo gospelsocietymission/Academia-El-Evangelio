@@ -4,6 +4,7 @@ import {
   SbtTranslatablePayload,
   TmiPhotoItem,
 } from '../types/tmiReport';
+import { drawExpenseReportSection } from './expensePdfSection';
 
 export type SbtPdfLang = 'es' | 'en';
 
@@ -131,6 +132,13 @@ function getPayload(
     signOff: draft.signOff,
     letterCaptions: draft.letterPhotos.map((p) => ({ id: p.id, caption: p.caption })),
     galleryCaptions: draft.galleryPhotos.map((p) => ({ id: p.id, caption: p.caption })),
+    expenses: (draft.expenses || []).map((e) => ({
+      id: e.id,
+      date: e.date,
+      category: e.category,
+      description: e.description,
+    })),
+    expenseNotes: draft.expenseNotes || '',
   };
 }
 
@@ -709,6 +717,23 @@ export async function generateSbtReportPdf(
       y
     );
   }
+
+  // Financial & Expense Report (Summary Table + Side-by-side Receipts)
+  drawExpenseReportSection({
+    doc,
+    lang,
+    periodLabel: content.periodLabel || draft.periodLabel || '',
+    expenses: draft.expenses || [],
+    currency: draft.expenseCurrency || 'USD',
+    expenseNotes: draft.expenseNotes || '',
+    translatedExpenses: lang === 'en' ? content.expenses : undefined,
+    translatedNotes: lang === 'en' ? content.expenseNotes : undefined,
+    marginX: MARGIN_X,
+    marginTop: MARGIN_TOP,
+    marginBottom: MARGIN_BOTTOM,
+    pageW: PAGE_W,
+    pageH: PAGE_H,
+  });
 
   // Supporting Letters / Documents (full-page each)
   const letterCapMap = new Map(content.letterCaptions.map((c) => [c.id, c.caption]));

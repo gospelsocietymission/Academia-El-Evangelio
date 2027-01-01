@@ -5,6 +5,7 @@ import {
   TmiTranslatablePayload,
 } from '../types/tmiReport';
 import { urlToCompressedJpeg } from './imageCompress';
+import { drawExpenseReportSection } from './expensePdfSection';
 
 export type ReportPdfLang = 'en' | 'es';
 
@@ -167,6 +168,13 @@ function getTextPayload(
       id: p.id,
       caption: p.caption,
     })),
+    expenses: (draft.expenses || []).map((e) => ({
+      id: e.id,
+      date: e.date,
+      category: e.category,
+      description: e.description,
+    })),
+    expenseNotes: draft.expenseNotes || '',
   };
 }
 
@@ -836,6 +844,25 @@ export async function generateTmiReportPdf(
       });
     }
   }
+
+  // ==========================================================
+  // FINANCIAL & EXPENSE REPORT (Summary Table + Receipts)
+  // ==========================================================
+  drawExpenseReportSection({
+    doc,
+    lang,
+    periodLabel: content.periodLabel || draft.periodLabel || '',
+    expenses: draft.expenses || [],
+    currency: draft.expenseCurrency || 'USD',
+    expenseNotes: draft.expenseNotes || '',
+    translatedExpenses: lang === 'en' ? content.expenses : undefined,
+    translatedNotes: lang === 'en' ? content.expenseNotes : undefined,
+    marginX: MARGIN_X,
+    marginTop: MARGIN_TOP,
+    marginBottom: MARGIN_BOTTOM,
+    pageW: PAGE_W,
+    pageH: PAGE_H,
+  });
 
   // ==========================================================
   // ADDITIONAL PHOTOS APPENDIX (Matches sample PDF pp. 22–35)

@@ -87,6 +87,8 @@ interface TranslatablePayload {
   priorities: TranslatablePriority[];
   upcomingActivities: TranslatableUpcoming[];
   appendixCaptions: TranslatableAppendixCaption[];
+  expenses: Array<{ id: string; date: string; category: string; description: string }>;
+  expenseNotes: string;
 }
 
 const MAX_STR = 12000;
@@ -155,6 +157,16 @@ function sanitizePayload(raw: unknown): TranslatablePayload | null {
         caption: clampStr(item.caption, 500),
       };
     }),
+    expenses: (Array.isArray(r.expenses) ? r.expenses.slice(0, 80) : []).map((ex, idx) => {
+      const item = (ex && typeof ex === 'object' ? ex : {}) as Record<string, unknown>;
+      return {
+        id: clampStr(item.id, 80) || `exp-${idx}`,
+        date: clampStr(item.date, 80),
+        category: clampStr(item.category, 120),
+        description: clampStr(item.description, 400),
+      };
+    }),
+    expenseNotes: clampStr(r.expenseNotes, 2000),
   };
 }
 
@@ -232,6 +244,20 @@ const RESPONSE_SCHEMA = {
         required: ['id', 'caption'],
       },
     },
+    expenses: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          date: { type: 'string' },
+          category: { type: 'string' },
+          description: { type: 'string' },
+        },
+        required: ['id', 'date', 'category', 'description'],
+      },
+    },
+    expenseNotes: { type: 'string' },
   },
   required: [
     'periodLabel',
@@ -244,6 +270,8 @@ const RESPONSE_SCHEMA = {
     'priorities',
     'upcomingActivities',
     'appendixCaptions',
+    'expenses',
+    'expenseNotes',
   ],
 };
 
@@ -437,6 +465,16 @@ function sanitizeSbtPayload(raw: unknown) {
       const item = (g && typeof g === 'object' ? g : {}) as Record<string, unknown>;
       return { id: clampStr(item.id, 80) || `gal-${idx}`, caption: clampStr(item.caption, 500) };
     }),
+    expenses: (Array.isArray(r.expenses) ? r.expenses.slice(0, 80) : []).map((ex, idx) => {
+      const item = (ex && typeof ex === 'object' ? ex : {}) as Record<string, unknown>;
+      return {
+        id: clampStr(item.id, 80) || `exp-${idx}`,
+        date: clampStr(item.date, 80),
+        category: clampStr(item.category, 120),
+        description: clampStr(item.description, 400),
+      };
+    }),
+    expenseNotes: clampStr(r.expenseNotes, 2000),
   };
 }
 
@@ -527,6 +565,20 @@ const SBT_RESPONSE_SCHEMA = {
         required: ['id', 'caption'],
       },
     },
+    expenses: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          date: { type: 'string' },
+          category: { type: 'string' },
+          description: { type: 'string' },
+        },
+        required: ['id', 'date', 'category', 'description'],
+      },
+    },
+    expenseNotes: { type: 'string' },
   },
   required: [
     'reportTitle',
@@ -547,6 +599,8 @@ const SBT_RESPONSE_SCHEMA = {
     'signOff',
     'letterCaptions',
     'galleryCaptions',
+    'expenses',
+    'expenseNotes',
   ],
 };
 

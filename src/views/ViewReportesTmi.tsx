@@ -22,6 +22,7 @@ import {
   X,
   User,
   LogOut,
+  Receipt,
 } from 'lucide-react';
 import {
   SponsorId,
@@ -33,8 +34,10 @@ import {
 } from '../types/tmiReport';
 import { compressImageFile, createUid } from '../utils/imageCompress';
 import { generateTmiReportPdf } from '../utils/tmiPdfGenerator';
+import { formatExpenseMoney, parseExpenseAmount } from '../utils/expensePdfSection';
 import { auth } from '../lib/firebase';
 import { SbtReportEditor } from '../components/SbtReportEditor';
+import { ExpenseReportEditor } from '../components/ExpenseReportEditor';
 
 interface ViewReportesTmiProps {
   onBack: () => void;
@@ -43,7 +46,7 @@ interface ViewReportesTmiProps {
   onSignOut?: () => void;
 }
 
-type EditorTab = 'portada' | 'actividades' | 'prioridades' | 'proximas' | 'anexo';
+type EditorTab = 'portada' | 'actividades' | 'prioridades' | 'proximas' | 'gastos' | 'anexo';
 
 const DRAFT_STORAGE_KEY = 'sponsor_report_draft_tmi_v1';
 const TRANSLATION_STORAGE_KEY = 'sponsor_report_translation_tmi_v1';
@@ -93,6 +96,9 @@ function createEmptyDraft(): TmiReportDraft {
         description: '',
       },
     ],
+    expenses: [],
+    expenseCurrency: 'USD',
+    expenseNotes: '',
     appendixPhotos: [],
     appendixLayout: '1-per-page',
     updatedAt: new Date().toISOString(),
@@ -191,6 +197,9 @@ function createSampleGuideDraft(): TmiReportDraft {
           'Inicio formal de enseñanza en la Iglesia Bautista Reformada Gracia sin Fin.',
       },
     ],
+    expenses: [],
+    expenseCurrency: 'USD',
+    expenseNotes: '',
     appendixPhotos: [],
     appendixLayout: '1-per-page',
     updatedAt: new Date().toISOString(),
@@ -232,6 +241,13 @@ function extractTranslatablePayload(draft: TmiReportDraft): TmiTranslatablePaylo
       id: p.id,
       caption: p.caption,
     })),
+    expenses: (draft.expenses || []).map((e) => ({
+      id: e.id,
+      date: e.date,
+      category: e.category,
+      description: e.description,
+    })),
+    expenseNotes: draft.expenseNotes || '',
   };
 }
 
@@ -349,6 +365,7 @@ export const ViewReportesTmi: React.FC<ViewReportesTmiProps> = ({
               ...s,
               activities: s.activities.map((a) => ({ ...a, photos: [] })),
             })),
+            expenses: (draft.expenses || []).map((e) => ({ ...e, receiptPhoto: null })),
             appendixPhotos: [],
             updatedAt: new Date().toISOString(),
           };
@@ -389,15 +406,23 @@ export const ViewReportesTmi: React.FC<ViewReportesTmiProps> = ({
       (draft.bannerPhoto ? 1 : 0) +
       (draft.sideCoverPhoto ? 1 : 0) +
       (draft.portraitPhoto || draft.useDefaultPortrait ? 1 : 0);
+    const expensesList = draft.expenses || [];
+    const expenseReceipts = expensesList.filter((e) => Boolean(e.receiptPhoto)).length;
+    const expenseTotal = expensesList.reduce(
+      (sum, e) => sum + parseExpenseAmount(e.amount),
+      0
+    );
     return {
       sections: draft.sections.length,
       activities: activityCount,
-      photos: coverPhotos + activityPhotos + draft.appendixPhotos.length,
+      photos: coverPhotos + activityPhotos + expenseReceipts + draft.appendixPhotos.length,
       priorities: draft.priorities.filter((p) => p.title.trim() || p.description.trim()).length,
       upcoming: draft.upcomingActivities.filter(
         (u) => u.monthLabel.trim() || u.description.trim()
       ).length,
       appendix: draft.appendixPhotos.length,
+      expenses: expensesList.length,
+      expenseTotal,
     };
   }, [draft]);
 
@@ -796,6 +821,12 @@ export const ViewReportesTmi: React.FC<ViewReportesTmiProps> = ({
       label: 'Próximas Actividades',
       icon: <Calendar className="w-4 h-4" />,
       count: stats.upcoming,
+    },
+    {
+      id: 'gastos',
+      label: 'Gastos',
+      icon: <Receipt className="w-4 h-4" />,
+      count: stats.expenses,
     },
     {
       id: 'anexo',
@@ -1688,7 +1719,27 @@ export const ViewReportesTmi: React.FC<ViewReportesTmiProps> = ({
               </div>
             )}
 
-            {/* TAB 5: ANEXO DE FOTOS */}
+            {/* TAB 5: GASTOS Y RECIBOS */}
+            {activeTab === 'gastos' && (
+              <ExpenseReportEditor
+                sponsorLabel="TMI"
+                expenses={draft.expenses || []}
+                currency={draft.expenseCurrency || 'USD'}
+                expenseNotes={draft.expenseNotes || ''}
+                onChangeExpenses={(next) =>
+                  setDraft((prev) => ({ ...prev, expenses: next }))
+                }
+                onChangeCurrency={(expenseCurrency) =>
+                  setDraft((prev) => ({ ...prev, expenseCurrency }))
+                }
+                onChangeNotes={(expenseNotes) =>
+                  setDraft((prev) => ({ ...prev, expenseNotes }))
+                }
+                onError={(msg) => setErrorMsg(msg)}
+              />
+            )}
+
+            {/* TAB 6: ANEXO DE FOTOS */}
             {activeTab === 'anexo' && (
               <div className="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-3">
@@ -1824,12 +1875,21 @@ export const ViewReportesTmi: React.FC<ViewReportesTmiProps> = ({
                   </div>
                 </div>
                 <div className="rounded-xl bg-slate-900 border border-slate-800 py-2.5 px-1">
-                  <div className="text-lg font-bold text-white">{stats.priorities}</div>
+                  <div className="text-lg font-bold text-white">{stats.expenses}</div>
                   <div className="text-[10px] text-slate-400 uppercase tracking-wide">
-                    Prioridades
+                    Gastos
                   </div>
                 </div>
               </div>
+
+              {stats.expenses > 0 && (
+                <div className="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2 flex items-center justify-between text-xs">
+                  <span className="text-slate-400">Total gastos:</span>
+                  <span className="font-bold text-amber-300 tabular-nums">
+                    {formatExpenseMoney(stats.expenseTotal, draft.expenseCurrency || 'USD')}
+                  </span>
+                </div>
+              )}
 
               {/* Translation Status */}
               <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 text-xs flex items-center justify-between gap-2">

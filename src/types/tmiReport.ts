@@ -1,5 +1,23 @@
 export type SponsorId = 'tmi' | 'sbt';
 
+export type ExpenseCurrency = 'USD' | 'NIO' | 'HNL' | 'GTQ' | 'MXN' | 'EUR';
+
+export interface ExpenseItem {
+  id: string;
+  date: string; // e.g., "14/09/2026" or "14 sep 2026"
+  category: string; // e.g., "Transporte / Combustible"
+  description: string; // e.g., "Combustible viaje a Estelí"
+  amount: string; // Stored as numeric string (e.g., "45.50") for exact editing
+  receiptPhoto: TmiPhotoItem | null; // Lightweight compressed receipt JPEG
+}
+
+export interface TranslatableExpense {
+  id: string;
+  date: string;
+  category: string;
+  description: string;
+}
+
 export interface TmiPhotoItem {
   id: string;
   dataUrl: string; // Compressed JPEG base64 data URL (safe for jsPDF)
@@ -52,6 +70,9 @@ export interface TmiReportDraft {
   sections: TmiReportSection[];
   priorities: TmiPriorityItem[];
   upcomingActivities: TmiUpcomingItem[];
+  expenses: ExpenseItem[];
+  expenseCurrency: ExpenseCurrency;
+  expenseNotes: string;
   appendixPhotos: TmiPhotoItem[];
   appendixLayout: '1-per-page' | '2-per-page';
   updatedAt: string;
@@ -101,6 +122,8 @@ export interface TmiTranslatablePayload {
   priorities: TmiTranslatablePriority[];
   upcomingActivities: TmiTranslatableUpcoming[];
   appendixCaptions: TmiTranslatableAppendixCaption[];
+  expenses?: TranslatableExpense[];
+  expenseNotes?: string;
 }
 
 // ============================================================
@@ -157,6 +180,9 @@ export interface SbtReportDraft {
   prayerItems: SbtPrayerItem[];
   closingStatement: string;
   signOff: string; // e.g., "Atentamente,"
+  expenses: ExpenseItem[];
+  expenseCurrency: ExpenseCurrency;
+  expenseNotes: string;
   letterPhotos: TmiPhotoItem[]; // Full-page supporting letters/receipts
   galleryPhotos: TmiPhotoItem[]; // Photo gallery pages
   galleryLayout: '1-per-page' | '2-per-page';
@@ -198,4 +224,6 @@ export interface SbtTranslatablePayload {
   signOff: string;
   letterCaptions: Array<{ id: string; caption: string }>;
   galleryCaptions: Array<{ id: string; caption: string }>;
+  expenses?: TranslatableExpense[];
+  expenseNotes?: string;
 }

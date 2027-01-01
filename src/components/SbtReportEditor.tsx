@@ -20,6 +20,7 @@ import {
   Eye,
   X,
   FileSignature,
+  Receipt,
 } from 'lucide-react';
 import {
   SbtActivityItem,
@@ -29,13 +30,15 @@ import {
 } from '../types/tmiReport';
 import { compressImageFile, createUid } from '../utils/imageCompress';
 import { generateSbtReportPdf } from '../utils/sbtPdfGenerator';
+import { formatExpenseMoney, parseExpenseAmount } from '../utils/expensePdfSection';
+import { ExpenseReportEditor } from './ExpenseReportEditor';
 import { auth } from '../lib/firebase';
 
 interface SbtReportEditorProps {
   onShowToast?: (msg: string) => void;
 }
 
-type SbtTab = 'portada' | 'actividades' | 'proximos' | 'oracion' | 'anexo';
+type SbtTab = 'portada' | 'actividades' | 'proximos' | 'oracion' | 'gastos' | 'anexo';
 
 const SBT_DRAFT_KEY = 'sponsor_report_draft_sbt_v1';
 const SBT_TRANSLATION_KEY = 'sponsor_report_translation_sbt_v1';
@@ -81,6 +84,9 @@ function createEmptySbtDraft(): SbtReportDraft {
     closingStatement:
       'Seguimos firmes en el compromiso de proclamar la sana doctrina, la suficiencia de las Escrituras y la fidelidad al Texto Recibido, aprovechando cada puerta abierta para edificar a la iglesia en la región.',
     signOff: 'Atentamente,',
+    expenses: [],
+    expenseCurrency: 'USD',
+    expenseNotes: '',
     letterPhotos: [],
     galleryPhotos: [],
     galleryLayout: '2-per-page',
@@ -191,6 +197,9 @@ function createSampleSbtDraft(): SbtReportDraft {
     closingStatement:
       'Seguimos firmes en el compromiso de proclamar la sana doctrina, la suficiencia de las Escrituras y la fidelidad al Texto Recibido, aprovechando cada puerta abierta y permiso institucional para edificar a la iglesia en la región.',
     signOff: 'Atentamente,',
+    expenses: [],
+    expenseCurrency: 'USD',
+    expenseNotes: '',
     letterPhotos: [],
     galleryPhotos: [],
     galleryLayout: '2-per-page',
@@ -238,6 +247,13 @@ function extractSbtPayload(draft: SbtReportDraft): SbtTranslatablePayload {
     signOff: draft.signOff,
     letterCaptions: draft.letterPhotos.map((p) => ({ id: p.id, caption: p.caption })),
     galleryCaptions: draft.galleryPhotos.map((p) => ({ id: p.id, caption: p.caption })),
+    expenses: (draft.expenses || []).map((e) => ({
+      id: e.id,
+      date: e.date,
+      category: e.category,
+      description: e.description,
+    })),
+    expenseNotes: draft.expenseNotes || '',
   };
 }
 
@@ -312,6 +328,7 @@ export const SbtReportEditor: React.FC<SbtReportEditorProps> = ({ onShowToast })
             ...draft,
             coverPhoto: null,
             activities: draft.activities.map((a) => ({ ...a, photos: [] })),
+            expenses: (draft.expenses || []).map((e) => ({ ...e, receiptPhoto: null })),
             letterPhotos: [],
             galleryPhotos: [],
             updatedAt: new Date().toISOString(),
@@ -342,6 +359,12 @@ export const SbtReportEditor: React.FC<SbtReportEditorProps> = ({ onShowToast })
 
   const stats = useMemo(() => {
     const actPhotos = draft.activities.reduce((sum, a) => sum + a.photos.length, 0);
+    const expensesList = draft.expenses || [];
+    const expenseReceipts = expensesList.filter((e) => Boolean(e.receiptPhoto)).length;
+    const expenseTotal = expensesList.reduce(
+      (sum, e) => sum + parseExpenseAmount(e.amount),
+      0
+    );
     return {
       activities: draft.activities.length,
       upcoming: draft.upcomingEvents.filter(
@@ -351,10 +374,13 @@ export const SbtReportEditor: React.FC<SbtReportEditorProps> = ({ onShowToast })
       photos:
         (draft.coverPhoto ? 1 : 0) +
         actPhotos +
+        expenseReceipts +
         draft.letterPhotos.length +
         draft.galleryPhotos.length,
       letters: draft.letterPhotos.length,
       gallery: draft.galleryPhotos.length,
+      expenses: expensesList.length,
+      expenseTotal,
     };
   }, [draft]);
 
@@ -543,6 +569,12 @@ export const SbtReportEditor: React.FC<SbtReportEditorProps> = ({ onShowToast })
       label: 'Oración y Cierre',
       icon: <ListChecks className="w-4 h-4" />,
       count: stats.prayers,
+    },
+    {
+      id: 'gastos',
+      label: 'Gastos',
+      icon: <Receipt className="w-4 h-4" />,
+      count: stats.expenses,
     },
     {
       id: 'anexo',
@@ -1319,7 +1351,25 @@ export const SbtReportEditor: React.FC<SbtReportEditorProps> = ({ onShowToast })
             </div>
           )}
 
-          {/* TAB 5: CARTAS Y FOTOS */}
+          {/* TAB 5: GASTOS Y RECIBOS */}
+          {activeTab === 'gastos' && (
+            <ExpenseReportEditor
+              sponsorLabel="SBT"
+              expenses={draft.expenses || []}
+              currency={draft.expenseCurrency || 'USD'}
+              expenseNotes={draft.expenseNotes || ''}
+              onChangeExpenses={(next) => setDraft((p) => ({ ...p, expenses: next }))}
+              onChangeCurrency={(expenseCurrency) =>
+                setDraft((p) => ({ ...p, expenseCurrency }))
+              }
+              onChangeNotes={(expenseNotes) =>
+                setDraft((p) => ({ ...p, expenseNotes }))
+              }
+              onError={(msg) => setErrorMsg(msg)}
+            />
+          )}
+
+          {/* TAB 6: CARTAS Y FOTOS */}
           {activeTab === 'anexo' && (
             <div className="space-y-5">
               {/* Supporting Letters */}
@@ -1510,10 +1560,19 @@ export const SbtReportEditor: React.FC<SbtReportEditorProps> = ({ onShowToast })
                 <div className="text-[10px] text-slate-400 uppercase">Fotos</div>
               </div>
               <div className="rounded-xl bg-slate-900 border border-slate-800 py-2.5 px-1">
-                <div className="text-lg font-bold text-white">{stats.upcoming}</div>
-                <div className="text-[10px] text-slate-400 uppercase">Próximos</div>
+                <div className="text-lg font-bold text-white">{stats.expenses}</div>
+                <div className="text-[10px] text-slate-400 uppercase">Gastos</div>
               </div>
             </div>
+
+            {stats.expenses > 0 && (
+              <div className="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2 flex items-center justify-between text-xs">
+                <span className="text-slate-400">Total gastos:</span>
+                <span className="font-bold text-amber-300 tabular-nums">
+                  {formatExpenseMoney(stats.expenseTotal, draft.expenseCurrency || 'USD')}
+                </span>
+              </div>
+            )}
 
             <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 text-xs flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
